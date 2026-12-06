@@ -1,0 +1,60 @@
+name: Playwright browser benchmark
+
+on:
+  push:
+    branches: [whdgur5717/ci-playwright-official-image]
+
+permissions:
+  contents: read
+
+jobs:
+  ubuntu:
+    name: Ubuntu (${{ matrix.cache }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        cache: [cold, warm]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/setup
+      - name: Restore browsers
+        id: browsers
+        uses: actions/cache/restore@v5
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-benchmark-1.62.1-${{ matrix.cache == 'cold' && format('cold-{0}-{1}', github.run_id, github.run_attempt) || 'warm' }}
+          fail-on-cache-miss: ${{ matrix.cache == 'warm' && github.run_attempt != '1' }}
+      - name: Install browsers and system dependencies
+        if: steps.browsers.outputs.cache-hit != 'true'
+        run: pnpm --filter @jongh/ui exec playwright install --with-deps
+      - name: Seed warm browser cache
+        if: matrix.cache == 'warm' && steps.browsers.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v5
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ steps.browsers.outputs.cache-primary-key }}
+      - name: Run stories
+        run: pnpm --filter @jongh/ui test
+
+  image:
+    name: Image (${{ matrix.target }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    container:
+      image: mcr.microsoft.com/playwright:v1.62.1-noble
+      options: --user 1001
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [all, chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/setup
+      - name: Run stories
+        env:
+          PROJECT: ${{ matrix.target == 'all' && 'storybook' || format('storybook ({0})', matrix.target) }}
+        run: |
+          pnpm --filter @jongh/ui codegen
+          pnpm --filter @jongh/ui exec vitest run --project="$PROJECT"

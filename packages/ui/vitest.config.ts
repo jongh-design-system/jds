@@ -25,9 +25,9 @@ export default mergeConfig(
           strictPort: true,
         },
         instances: [
-          {
-            browser: "chromium",
-          },
+          { browser: "chromium" },
+          { browser: "firefox" },
+          { browser: "webkit" },
         ],
         provider: playwright(),
         headless: true,
