@@ -1,18 +1,39 @@
 name: ci
 permissions:
   contents: read
-  pull-requests: write
-env:
-  TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
-  TURBO_TEAM: ${{ vars.TURBO_TEAM }}
 on:
+  workflow_dispatch:
   pull_request:
     types: [opened, synchronize, reopened]
   push:
     branches: [dev]
 
 jobs:
+  storybook:
+    name: Storybook tests (${{ matrix.browser }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    container:
+      image: mcr.microsoft.com/playwright:v1.62.1-noble
+      options: --user 1001
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/setup
+      - name: Run Storybook tests
+        run: pnpm --filter @jongh/ui exec vitest run --project="storybook (${{ matrix.browser }})"
+
   version:
+    needs: storybook
+    permissions:
+      contents: read
+      pull-requests: write
+    env:
+      TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
+      TURBO_TEAM: ${{ vars.TURBO_TEAM }}
     timeout-minutes: 15
     runs-on: ubuntu-latest
     steps:
@@ -21,11 +42,10 @@ jobs:
       - name: ci setup
         uses: ./.github/actions/setup
 
-      - name: playwright setup
-        uses: ./.github/actions/playwright
-
-      - name: run ci
-        run: pnpm run ci
+      - name: Lint, check types, and run remaining tests
+        run: |
+          pnpm exec turbo run lint check-type
+          pnpm exec turbo run test --filter='!@jongh/ui'
 
       - name: Build blog
         run: pnpm exec turbo run build --filter=docs-v2
