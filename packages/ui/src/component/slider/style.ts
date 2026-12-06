@@ -1,7 +1,8 @@
-import { defineSlotRecipe } from "@pandacss/dev"
+import { defineSlotRecipe } from "../../../panda/component"
 
 export const sliderRecipe = defineSlotRecipe({
   className: "slider",
+  description: "정해진 범위 안에서 손잡이를 움직여 값을 선택합니다.",
   slots: ["root", "track", "range", "thumb"],
   base: {
     root: {

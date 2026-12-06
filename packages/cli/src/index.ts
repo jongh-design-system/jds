@@ -3,6 +3,7 @@
 import { Command } from "commander"
 
 import { addCommand } from "@/commands/add"
+import { guideCommand } from "@/commands/guide"
 import { initCommand } from "@/commands/init"
 import { codemodCommand } from "@/commands/radix-import"
 
@@ -15,6 +16,7 @@ async function main() {
   cmd
     .addCommand(initCommand)
     .addCommand(addCommand)
+    .addCommand(guideCommand)
     .addCommand(codemodCommand)
     .parse()
 }

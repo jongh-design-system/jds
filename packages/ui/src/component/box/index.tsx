@@ -13,6 +13,7 @@ export type BoxProps = Omit<
 > &
   LayoutStyleProps
 
+/** 여백과 크기 등 레이아웃 속성을 적용하는 기본 컨테이너입니다. */
 export const Box = forwardRef<ComponentRef<typeof Primitive.div>, BoxProps>(
   ({ asChild, ...props }, ref) => {
     const [styleProps, elementProps] = splitCssProps(props)

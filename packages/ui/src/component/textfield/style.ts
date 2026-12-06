@@ -1,7 +1,13 @@
-import { defineSlotRecipe } from "@pandacss/dev"
+import { defineSlotRecipe } from "../../../panda/component"
 
 export const textfieldRecipe = defineSlotRecipe({
   className: "textfield",
+  description: "한 줄의 텍스트를 입력받고 라벨과 보조 문구를 함께 표시합니다.",
+  bestPractices: {
+    do: [
+      "입력 오류를 표시할 때는 negative 상태와 함께 helperText에 수정할 내용을 적습니다.",
+    ],
+  },
   slots: ["root", "heading", "container", "input", "trailingButton", "helper"],
   base: {
     root: {

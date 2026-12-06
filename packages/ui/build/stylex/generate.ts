@@ -1,28 +1,17 @@
-import {
-  colorTokens,
-  durationTokens,
-  easingTokens,
-  fontSizeTokens,
-  fontWeightTokens,
-  gradientTokens,
-  lineHeightTokens,
-  radiusTokens,
-  semanticColorTokens,
-  shadowTokens,
-  spacingTokens,
-} from "../../src/token"
+import { values } from "../../panda/values"
+import { rawColors } from "../../src/token/color"
 
 const tokenTrees = {
-  colors: [colorTokens, semanticColorTokens],
-  durations: [durationTokens],
-  easings: [easingTokens],
-  fontSizes: [fontSizeTokens],
-  fontWeights: [fontWeightTokens],
-  lineHeights: [lineHeightTokens],
-  radii: [radiusTokens],
-  spacing: [spacingTokens],
-  gradients: [gradientTokens],
-  shadows: [shadowTokens],
+  colors: [rawColors, values.colors],
+  durations: [values.durations],
+  easings: [values.easings],
+  fontSizes: [values.fontSizes],
+  fontWeights: [values.fontWeights],
+  lineHeights: [values.lineHeights],
+  radii: [values.radii],
+  spacing: [values.spacing],
+  gradients: [values.gradients],
+  shadows: [values.shadows],
 }
 
 function flattenTokenTree(value: object, path: string[] = []): string[][] {

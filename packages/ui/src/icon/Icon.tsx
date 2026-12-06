@@ -12,6 +12,7 @@ export type IconProps = Omit<
   color?: Extract<ColorToken, `fg.${string}`>
 }
 
+/** SVG를 정해진 크기와 전경색으로 표시하는 장식용 아이콘입니다. */
 export const Icon = ({
   svg: Svg,
   size = 24,

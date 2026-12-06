@@ -1,7 +1,14 @@
-import { defineSlotRecipe } from "@pandacss/dev"
+import { defineSlotRecipe } from "../../../panda/component"
 
 export const dialogRecipe = defineSlotRecipe({
   className: "dialog",
+  description:
+    "현재 화면에서 별도의 대화 영역을 열어 내용을 확인하거나 작업을 수행합니다.",
+  bestPractices: {
+    do: [
+      "Dialog.Title로 목적을 밝힙니다. 추가 설명이 필요할 때 Dialog.Description을 함께 배치합니다.",
+    ],
+  },
   slots: [
     "root",
     "trigger",

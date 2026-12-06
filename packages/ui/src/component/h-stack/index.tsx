@@ -21,6 +21,7 @@ export type HStackProps = Omit<
     children: ReactNode
   }
 
+/** 자식 요소를 가로로 나열하고 요소 사이의 간격과 정렬을 조절합니다. */
 export const HStack = forwardRef<
   ComponentRef<typeof Primitive.div>,
   HStackProps

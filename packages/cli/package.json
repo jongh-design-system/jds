@@ -5,10 +5,9 @@
   "bin": "./dist/index.js",
   "type": "module",
   "scripts": {
-    "build": "tsup",
-    "build:cli": "tsup",
+    "build": "pnpm --filter @jongh/ui codegen && tsup",
+    "build:cli": "pnpm run build",
     "build:registry": "tsx src/build-script.ts --all",
-    "release": "pnpm publish -no-git-checks",
     "lint": "eslint --max-warnings 0 --no-warn-ignored --fix",
     "check-type": "tsgo --noEmit",
     "test": "vitest run"
@@ -56,6 +55,7 @@
   "devDependencies": {
     "@jongh/eslint": "workspace:*",
     "@jongh/tsconfig": "workspace:*",
+    "@pandacss/dev": "catalog:",
     "@types/babel__generator": "^7.6.8",
     "@types/fs-extra": "^11.0.4",
     "@types/node": "^22.8.6",
@@ -63,6 +63,7 @@
     "ts-node": "^10.9.2",
     "tsup": "^8.3.0",
     "tsx": "^4.19.2",
+    "typescript": "^6",
     "vitest": "catalog:"
   }
 }

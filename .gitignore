@@ -7,6 +7,7 @@ packages/ui/src/icon/generated/
 styled-system
 styled-system-static
 panda
+!packages/ui/panda/
 panda-static
 outdir
 ts-import-map-outdir
@@ -37,7 +38,6 @@ lerna-debug.log*
 # Environment
 *.local
 *.env
-.release-work/
 
 # IDE and Editor
 .vscode/*

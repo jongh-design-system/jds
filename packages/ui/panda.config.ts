@@ -1,22 +1,9 @@
 import { defineConfig } from "@pandacss/dev"
 
+import { values } from "./panda/values"
 import { breakpoints } from "./src/layout"
 import { recipes, slotRecipes } from "./src/recipes"
-import {
-  colorThemes,
-  colorTokens,
-  durationTokens,
-  easingTokens,
-  fontSizeTokens,
-  fontWeightTokens,
-  gradientTokens,
-  lineHeightTokens,
-  radiusTokens,
-  semanticColorTokens,
-  shadowTokens,
-  spacingTokens,
-  textStyleTokens,
-} from "./src/token"
+import { colorThemes, rawColors } from "./src/token/color"
 
 export default defineConfig({
   preflight: true,
@@ -144,21 +131,21 @@ export default defineConfig({
           to: { transform: "translateZ(0)" },
         },
       },
-      textStyles: textStyleTokens,
+      textStyles: values.textStyles,
       tokens: {
-        colors: colorTokens,
-        durations: durationTokens,
-        easings: easingTokens,
-        fontSizes: fontSizeTokens,
-        fontWeights: fontWeightTokens,
-        lineHeights: lineHeightTokens,
-        radii: radiusTokens,
-        spacing: spacingTokens,
+        colors: rawColors,
+        durations: values.durations,
+        easings: values.easings,
+        fontSizes: values.fontSizes,
+        fontWeights: values.fontWeights,
+        lineHeights: values.lineHeights,
+        radii: values.radii,
+        spacing: values.spacing,
       },
       semanticTokens: {
-        colors: semanticColorTokens,
-        gradients: gradientTokens,
-        shadows: shadowTokens,
+        colors: values.colors,
+        gradients: values.gradients,
+        shadows: values.shadows,
       },
       recipes,
       slotRecipes,

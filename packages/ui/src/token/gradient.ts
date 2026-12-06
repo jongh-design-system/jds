@@ -1,6 +1,31 @@
-import { defineSemanticTokens } from "@pandacss/dev"
+import { defineSemanticTokens } from "../../panda/token"
 
-export const gradientTokens = defineSemanticTokens.gradients({
+export const gradients = defineSemanticTokens.gradients({
+  description: [
+    "### Effect",
+    "",
+    "- `glow.magic` — AI 기능의 배경을 은은하게 물들이는 그라디언트입니다.",
+    "- `highlight.magic` — AI 기능의 아이콘이나 도형을 채우는 그라디언트입니다.",
+    "- `shimmer.neutral` — 일반 콘텐츠를 불러오는 동안 스켈레톤 위를 지나는 빛입니다.",
+    "- `shimmer.magic` — AI 결과를 기다리는 동안 스켈레톤 위를 지나는 빛입니다.",
+    "",
+    "### State",
+    "",
+    "`glow.magic`과 `highlight.magic`에는 두 상태가 있습니다.",
+    "",
+    "- `DEFAULT` — 평소에 보이는 그라디언트입니다.",
+    "- `pressed` — 요소를 누르고 있는 동안 보이는 그라디언트입니다.",
+    "",
+    "### Mode",
+    "",
+    "`light`와 `dark` 각각에 그라디언트의 방향과 색이 바뀌는 지점이 정해져 있습니다.",
+  ].join("\n"),
+  bestPractices: {
+    do: [
+      "AI 기능을 배경에서 드러낼 때는 glow.magic, 아이콘이나 도형 자체에 색을 입힐 때는 highlight.magic을 고릅니다.",
+      "로딩 중인 스켈레톤에는 shimmer.neutral을 쓰고, 기다리고 있는 대상이 AI 기능의 결과라면 shimmer.magic을 고릅니다.",
+    ],
+  },
   glow: {
     magic: {
       DEFAULT: {

@@ -50,6 +50,7 @@ const toGridTemplate = (
   )
 }
 
+/** 행과 열을 정의해 자식 요소를 격자로 배치합니다. */
 export const Grid = forwardRef<ComponentRef<typeof Primitive.div>, GridProps>(
   (
     {
