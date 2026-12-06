@@ -15,8 +15,25 @@ jobs:
     env:
       TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
       TURBO_TEAM: ${{ vars.TURBO_TEAM }}
+    outputs:
+      storybook_key: ${{ steps.inputs.outputs.key }}
+      storybook_cached: ${{ steps.storybook_cache.outputs.cache-hit }}
     steps:
       - uses: actions/checkout@v5
+      - name: Identify Storybook inputs
+        id: inputs
+        shell: bash
+        run: |
+          inputs=$(git ls-tree HEAD -- packages/ui configs patches .github/actions/setup .github/workflows/ci.yml \
+            .npmrc .nvmrc .prettierrc .prettierignore package.json pnpm-lock.yaml pnpm-workspace.yaml | git hash-object --stdin)
+          echo "key=storybook-${inputs}" >> "$GITHUB_OUTPUT"
+      - name: Check for a passing Storybook run
+        id: storybook_cache
+        uses: actions/cache/restore@v5
+        with:
+          path: .github/workflows/ci.yml
+          key: ${{ steps.inputs.outputs.key }}
+          lookup-only: true
       - uses: ./.github/actions/setup
       - name: Lint and check types
         run: pnpm exec turbo run lint check-type
@@ -26,6 +43,7 @@ jobs:
   storybook:
     name: Storybook tests (${{ matrix.browser }})
     needs: checks
+    if: needs.checks.outputs.storybook_cached != 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     container:
@@ -42,7 +60,11 @@ jobs:
         run: pnpm --filter @jongh/ui exec vitest run --project="storybook (${{ matrix.browser }})"
 
   version:
-    needs: storybook
+    needs: [checks, storybook]
+    if: >-
+      !cancelled() && needs.checks.result == 'success' &&
+      (needs.storybook.result == 'success' ||
+      (needs.storybook.result == 'skipped' && needs.checks.outputs.storybook_cached == 'true'))
     permissions:
       contents: read
       pull-requests: write
@@ -53,6 +75,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+
+      # Only the existence of this exact key is used on later runs.
+      - name: Record passing Storybook tests
+        if: needs.storybook.result == 'success'
+        uses: actions/cache/save@v5
+        continue-on-error: true
+        with:
+          path: .github/workflows/ci.yml
+          key: ${{ needs.checks.outputs.storybook_key }}
 
       - name: ci setup
         uses: ./.github/actions/setup
