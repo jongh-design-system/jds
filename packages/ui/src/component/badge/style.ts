@@ -1,7 +1,11 @@
-import { defineSlotRecipe } from "@pandacss/dev"
+import { defineSlotRecipe } from "../../../panda/component"
 
 export const badgeRecipe = defineSlotRecipe({
   className: "badge",
+  description: "항목 옆에 짧은 분류나 상태를 표시합니다.",
+  bestPractices: {
+    do: ["상태는 라벨로 명시하고, tone은 그 의미를 보강하는 데 사용합니다."],
+  },
   slots: ["root", "label"],
   base: {
     root: {

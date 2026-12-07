@@ -1,13 +1,24 @@
-import { defineTextStyles, defineTokens } from "@pandacss/dev"
+import { defineTextStyles, defineTokens } from "../../panda/token"
 
-/**
- * font-size 스케일이다. t1~t5는 본문 및 장식적 텍스트 범위, t6~t10은 제목 및
- * 주요 텍스트 범위, t11~t14는 sm 이상에서 사용하는 대형 제목 범위다. 스케일은
- * 시각적 크기만 나타내며 특정 컴포넌트나 콘텐츠 역할을 포함하지 않는다.
- * DEFAULT는 rem 단위로 사용자 폰트 크기 설정에 반응하고, static은 같은 시각 크기를
- * px 단위로 고정하여 폰트 스케일링에 반응하지 않는다.
- */
-export const fontSizeTokens = defineTokens.fontSizes({
+export const fontSizes = defineTokens.fontSizes({
+  description: [
+    "### Scale",
+    "",
+    "- `t1`–`t5` — 본문과 보조 텍스트에 쓰는 크기입니다.",
+    "- `t6`–`t10` — 제목과 주요 텍스트에 쓰는 크기입니다.",
+    "- `t11`–`t14` — 큰 제목에 쓰는 크기입니다.",
+    "",
+    "### Unit",
+    "",
+    "- `DEFAULT` — 단계 이름만 쓰면 적용되는 `rem` 값입니다. 루트 글자 크기에 비례합니다.",
+    "- `static` — 같은 단계의 크기를 `px`로 고정합니다.",
+  ].join("\n"),
+  bestPractices: {
+    do: [
+      "사용자의 글자 크기 설정에 맞춰 커져야 하는 텍스트에는 기본 단계를 사용합니다. 크기를 고정해야 할 때만 `static`을 선택합니다.",
+      "`sm` 이상 화면에서 큰 제목이 필요하면 `t11`–`t14`도 고려합니다.",
+    ],
+  },
   t1: {
     DEFAULT: {
       description:
@@ -178,13 +189,23 @@ export const fontSizeTokens = defineTokens.fontSizes({
   },
 })
 
-/**
- * font-size 스케일에 대응하는 line-height다. 같은 번호의 font-size와 line-height가
- * 스케일 텍스트 스타일의 기본 조합이다. 시맨틱 텍스트 스타일은 콘텐츠 역할에 필요한
- * 가독성에 따라 서로 다른 단계의 값을 조합할 수 있다. DEFAULT는 rem 단위로 사용자
- * 폰트 크기 설정에 반응하고, static은 px 단위로 고정한다.
- */
-export const lineHeightTokens = defineTokens.lineHeights({
+export const lineHeights = defineTokens.lineHeights({
+  description: [
+    "### Scale",
+    "",
+    "`t1`–`t14`는 텍스트 한 줄의 높이입니다. 숫자가 클수록 한 줄이 차지하는 공간이 커집니다. 각 단계는 같은 번호의 글자 크기와 짝을 이룹니다.",
+    "",
+    "### Unit",
+    "",
+    "- `DEFAULT` — 단계 이름만 쓰면 적용되는 `rem` 값입니다. 줄 높이가 루트 글자 크기에 비례합니다.",
+    "- `static` — 줄 높이를 `px`로 고정합니다.",
+  ].join("\n"),
+  bestPractices: {
+    do: [
+      "글자 크기와 줄 높이를 직접 조합할 때는 같은 번호에서 시작합니다.",
+      "`article.body`와 `article.note`는 여러 줄의 글을 읽기 쉽도록 글자 크기보다 한 단계 높은 줄 높이를 씁니다. 이 스타일을 적용할 때는 지정된 줄 높이를 유지합니다.",
+    ],
+  },
   t1: {
     DEFAULT: {
       description:
@@ -355,11 +376,22 @@ export const lineHeightTokens = defineTokens.lineHeights({
   },
 })
 
-/**
- * font-weight의 굵기 대비 단계다. regular(400), medium(500), bold(700)를 제공한다.
- * 굵기는 시각적 강조 수준만 나타내며 특정 컴포넌트나 콘텐츠 역할을 포함하지 않는다.
- */
-export const fontWeightTokens = defineTokens.fontWeights({
+export const fontWeights = defineTokens.fontWeights({
+  description: [
+    "### Weight",
+    "",
+    "같은 글자 크기에서 선택할 수 있는 세 가지 굵기입니다.",
+    "",
+    "- `regular` — 기본 굵기입니다.",
+    "- `medium` — `regular`보다 한 단계 굵습니다.",
+    "- `bold` — 세 단계 중 가장 굵습니다.",
+  ].join("\n"),
+  bestPractices: {
+    do: [
+      "본문 안에서 일부만 가볍게 강조할 때는 `medium`을 사용합니다.",
+      "주변 텍스트와 크기가 같아도 뚜렷하게 구분해야 할 때는 `bold`를 사용합니다.",
+    ],
+  },
   regular: {
     description:
       "400 font-weight입니다. 기본 굵기이며 별도의 강조를 추가하지 않습니다.",
@@ -377,13 +409,29 @@ export const fontWeightTokens = defineTokens.fontWeights({
   },
 })
 
-/**
- * 시맨틱 텍스트 스타일은 콘텐츠 역할을 이름으로 나타낸다. 스케일 텍스트 스타일은
- * t5.regular처럼 font-size, line-height, font-weight의 조합만 나타내며 특정
- * 컴포넌트나 콘텐츠 역할을 포함하지 않는다. static 스케일 텍스트 스타일은 같은
- * 조합을 px 단위로 고정하여 사용자 폰트 크기 설정에 반응하지 않는다.
- */
-export const textStyleTokens = defineTextStyles({
+export const textStyles = defineTextStyles({
+  description: [
+    "텍스트 스타일 하나에 `fontSize`, `lineHeight`, `fontWeight`가 함께 정해져 있습니다.",
+    "",
+    "### Role",
+    "",
+    "- `screen.title` — 한 화면을 대표하는 제목입니다.",
+    "- `article.body` — 여러 문장으로 이어지는 본문입니다.",
+    "- `article.note` — 본문을 보충하는 주석이나 참고 사항입니다.",
+    "",
+    "### Scale",
+    "",
+    "`t1`–`t14`의 각 단계에는 `regular`, `medium`, `bold`가 있습니다. 아래는 같은 단계와 굵기를 고른 예입니다.",
+    "",
+    "- `t5.regular` — 글자 크기와 줄 높이가 모두 루트 글자 크기에 비례합니다.",
+    "- `t5.static.regular` — 글자 크기와 줄 높이를 모두 `px`로 고정합니다.",
+  ].join("\n"),
+  bestPractices: {
+    do: [
+      "화면 제목·본문·주석처럼 역할이 정해진 글에는 해당 역할의 스타일을 사용합니다.",
+      "그 밖의 텍스트는 필요한 크기 단계와 굵기를 조합해 선택합니다.",
+    ],
+  },
   screen: {
     title: {
       description:

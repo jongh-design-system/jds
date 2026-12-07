@@ -1,2 +1,2 @@
-export { colorTokens } from "./raw"
-export { colorThemes, semanticColorTokens } from "./semantic"
+export { rawColors } from "./raw"
+export { colors, colorThemes } from "./semantic"

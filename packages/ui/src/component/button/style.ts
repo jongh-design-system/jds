@@ -1,7 +1,13 @@
-import { defineRecipe } from "@pandacss/dev"
+import { defineRecipe } from "../../../panda/component"
 
 export const buttonRecipe = defineRecipe({
   className: "button",
+  description: "저장, 삭제처럼 사용자가 요청한 동작을 실행합니다.",
+  bestPractices: {
+    do: [
+      "같은 영역에 저장과 취소가 함께 있으면 주요 동작인 저장에 `primary`, 취소에 `secondary`를 사용합니다.",
+    ],
+  },
   base: {
     alignItems: "center",
     cursor: "pointer",

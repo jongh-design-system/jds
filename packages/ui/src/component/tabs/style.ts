@@ -1,7 +1,12 @@
-import { defineSlotRecipe } from "@pandacss/dev"
+import { defineSlotRecipe } from "../../../panda/component"
 
 export const tabsRecipe = defineSlotRecipe({
   className: "tabs",
+  description:
+    "같은 영역에 여러 패널을 두고 선택한 탭에 해당하는 내용을 표시합니다.",
+  bestPractices: {
+    do: ["각 Tabs.Trigger와 대응하는 Tabs.Content에 같은 value를 지정합니다."],
+  },
   slots: ["root", "list", "trigger", "indicator", "content"],
   base: {
     list: {

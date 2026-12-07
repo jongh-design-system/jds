@@ -1,7 +1,13 @@
-import { defineSlotRecipe } from "@pandacss/dev"
+import { defineSlotRecipe } from "../../../panda/component"
 
 export const selectRecipe = defineSlotRecipe({
   className: "select",
+  description: "목록을 열어 여러 후보 중 하나를 선택합니다.",
+  bestPractices: {
+    do: [
+      "선택 전 안내는 Select.Value의 placeholder에, 선택 후 표시할 값은 각 Select.Item에 둡니다.",
+    ],
+  },
   slots: [
     "root",
     "group",

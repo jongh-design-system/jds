@@ -1,7 +1,8 @@
-import { defineSlotRecipe } from "@pandacss/dev"
+import { defineSlotRecipe } from "../../../panda/component"
 
 export const calendarRecipe = defineSlotRecipe({
   className: "calendar",
+  description: "달력에서 날짜를 확인하고 한 날짜 또는 기간을 선택합니다.",
   slots: [
     "root",
     "header",

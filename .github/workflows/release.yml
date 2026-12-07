@@ -2,39 +2,59 @@ name: npm release
 
 on:
   push:
-    branches:
-      - dev
+    branches: [dev]
     paths:
+      - ".changeset/**"
       - "packages/*/CHANGELOG.md"
 
-permissions:
-  contents: write
-  id-token: write
+permissions: {}
 
 concurrency:
   group: npm-release-dev
   cancel-in-progress: false
 
-env:
-  CI: true
-  TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
-  TURBO_TEAM: ${{ vars.TURBO_TEAM }}
-
 jobs:
-  publish:
+  prepare:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
+    outputs:
+      mode: ${{ steps.changesets.outputs.mode }}
 
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: ${{ github.sha }}
           fetch-depth: 0
 
-      - name: Set up the workspace
-        uses: ./.github/actions/setup
+      - uses: ./.github/actions/setup
+
+      - id: changesets
+        uses: changesets/action/select-mode@v2.1.1
+
+      - name: Open or update the release PR
+        if: steps.changesets.outputs.mode == 'version'
+        uses: changesets/action/version@v2.1.1
         with:
-          use-cache: "false"
+          script: pnpm run ci:version
+          pr-title: Release UI and CLI
+
+  publish:
+    needs: prepare
+    if: needs.prepare.outputs.mode == 'publish'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      id-token: write
+
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - uses: ./.github/actions/setup
 
       - name: Configure npm trusted publishing
         uses: actions/setup-node@v5
@@ -43,12 +63,11 @@ jobs:
           registry-url: https://registry.npmjs.org
           package-manager-cache: false
 
-      - name: Build publishable packages
-        run: pnpm turbo build
+      - name: Build UI and CLI and check their release version
+        run: |
+          pnpm --filter @jongh/ui build
+          pnpm --filter @jongh/cli build
+          test "$(node packages/cli/dist/index.js --version)" = "$(node -p "require('./packages/ui/package.json').version")"
 
-      - name: Publish the approved versions
-        uses: changesets/action@v2.1.1
-        with:
-          github-token: ${{ github.token }}
-          publish-script: pnpm ci:publish
-          create-github-releases: true
+      - name: Publish with Changesets
+        uses: changesets/action/publish@v2.1.1

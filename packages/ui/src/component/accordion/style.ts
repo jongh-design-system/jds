@@ -1,7 +1,11 @@
-import { defineSlotRecipe } from "@pandacss/dev"
+import { defineSlotRecipe } from "../../../panda/component"
 
 export const accordionRecipe = defineSlotRecipe({
   className: "accordion",
+  description: "한 목록 안에서 항목별 설명을 펼치거나 접습니다.",
+  bestPractices: {
+    do: ['여러 항목을 펼쳐 놓고 비교해야 하면 `type="multiple"`을 선택합니다.'],
+  },
   slots: ["root", "item", "header", "trigger", "content", "contentWrapper"],
   base: {
     root: {},

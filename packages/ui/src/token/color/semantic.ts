@@ -1,9 +1,10 @@
-import { defineSemanticTokens, defineThemeVariant } from "@pandacss/dev"
+import { defineThemeVariant } from "@pandacss/dev"
 
-import { colorTokens } from "./raw"
+import { defineSemanticTokens } from "../../../panda/token"
+import { rawColors } from "./raw"
 
 const palette = Object.fromEntries(
-  Object.entries(colorTokens.palette.light).map(([color, steps]) => [
+  Object.entries(rawColors.palette.light).map(([color, steps]) => [
     color,
     Object.fromEntries(
       Object.keys(steps).map((step) => [
@@ -19,7 +20,7 @@ const palette = Object.fromEntries(
   ]),
 )
 
-const semanticColorTokensByScheme = defineSemanticTokens.colors({
+const colorSchemes = defineSemanticTokens.colors({
   scheme: {
     carrot: {
       fg: {
@@ -388,7 +389,7 @@ const semanticColorTokensByScheme = defineSemanticTokens.colors({
             alpha: {
               DEFAULT: {
                 description:
-                  "일반적인 콘텐츠에 사용되는 기본 색상입니다. (weak-alpha) `$color.layer.basement` 위에서 컴포넌트의 가시성을 보장하기 위해 사용됩니다.",
+                  "일반적인 콘텐츠에 사용되는 기본 색상입니다. (weak-alpha) `bg.layer.basement` 위에서 컴포넌트의 가시성을 보장하기 위해 사용됩니다.",
                 value: {
                   base: "{colors.palette.static.black.alpha.200}",
                   _dark: "{colors.palette.static.white.alpha.200}",
@@ -396,7 +397,7 @@ const semanticColorTokensByScheme = defineSemanticTokens.colors({
               },
               pressed: {
                 description:
-                  "일반적인 콘텐츠에 사용되는 기본 색상입니다. (weak-alpha-pressed) `$color.layer.basement` 위에서 컴포넌트의 가시성을 보장하기 위해 사용됩니다.",
+                  "일반적인 콘텐츠에 사용되는 기본 색상입니다. (weak-alpha-pressed) `bg.layer.basement` 위에서 컴포넌트의 가시성을 보장하기 위해 사용됩니다.",
                 value: {
                   base: "{colors.palette.static.black.alpha.300}",
                   _dark: "{colors.palette.static.white.alpha.300}",
@@ -1041,7 +1042,7 @@ const semanticColorTokensByScheme = defineSemanticTokens.colors({
             alpha: {
               DEFAULT: {
                 description:
-                  "일반적인 콘텐츠에 사용되는 기본 색상입니다. (weak-alpha) `$color.layer.basement` 위에서 컴포넌트의 가시성을 보장하기 위해 사용됩니다.",
+                  "일반적인 콘텐츠에 사용되는 기본 색상입니다. (weak-alpha) `bg.layer.basement` 위에서 컴포넌트의 가시성을 보장하기 위해 사용됩니다.",
                 value: {
                   base: "{colors.palette.static.black.alpha.200}",
                   _dark: "{colors.palette.static.white.alpha.200}",
@@ -1049,7 +1050,7 @@ const semanticColorTokensByScheme = defineSemanticTokens.colors({
               },
               pressed: {
                 description:
-                  "일반적인 콘텐츠에 사용되는 기본 색상입니다. (weak-alpha-pressed) `$color.layer.basement` 위에서 컴포넌트의 가시성을 보장하기 위해 사용됩니다.",
+                  "일반적인 콘텐츠에 사용되는 기본 색상입니다. (weak-alpha-pressed) `bg.layer.basement` 위에서 컴포넌트의 가시성을 보장하기 위해 사용됩니다.",
                 value: {
                   base: "{colors.palette.static.black.alpha.300}",
                   _dark: "{colors.palette.static.white.alpha.300}",
@@ -1694,7 +1695,7 @@ const semanticColorTokensByScheme = defineSemanticTokens.colors({
             alpha: {
               DEFAULT: {
                 description:
-                  "일반적인 콘텐츠에 사용되는 기본 색상입니다. (weak-alpha) `$color.layer.basement` 위에서 컴포넌트의 가시성을 보장하기 위해 사용됩니다.",
+                  "일반적인 콘텐츠에 사용되는 기본 색상입니다. (weak-alpha) `bg.layer.basement` 위에서 컴포넌트의 가시성을 보장하기 위해 사용됩니다.",
                 value: {
                   base: "{colors.palette.static.black.alpha.200}",
                   _dark: "{colors.palette.static.white.alpha.200}",
@@ -1702,7 +1703,7 @@ const semanticColorTokensByScheme = defineSemanticTokens.colors({
               },
               pressed: {
                 description:
-                  "일반적인 콘텐츠에 사용되는 기본 색상입니다. (weak-alpha-pressed) `$color.layer.basement` 위에서 컴포넌트의 가시성을 보장하기 위해 사용됩니다.",
+                  "일반적인 콘텐츠에 사용되는 기본 색상입니다. (weak-alpha-pressed) `bg.layer.basement` 위에서 컴포넌트의 가시성을 보장하기 위해 사용됩니다.",
                 value: {
                   base: "{colors.palette.static.black.alpha.300}",
                   _dark: "{colors.palette.static.white.alpha.300}",
@@ -1981,22 +1982,65 @@ const semanticColorTokensByScheme = defineSemanticTokens.colors({
       },
     },
   },
-})
+}).scheme
 
-export const semanticColorTokens = defineSemanticTokens.colors({
+const { carrot, ...variants } = colorSchemes
+
+export const colors = defineSemanticTokens.colors({
+  themes: colorSchemes,
+  description: [
+    "### Property",
+    "",
+    "- `fg` — 텍스트와 아이콘",
+    "- `bg` — 배경",
+    "- `stroke` — 윤곽선과 구분선",
+    "",
+    "### Role",
+    "",
+    "`fg`, `bg`, `stroke`에서 공통으로 사용하는 역할입니다.",
+    "",
+    "- `neutral` — 일반 콘텐츠의 기본색입니다.",
+    "- `brand` — 브랜드를 드러내는 요소의 색입니다.",
+    "- `informative` — 정보나 진행 상황을 알려 주는 색입니다.",
+    "- `positive` — 성공이나 완료를 나타내는 색입니다.",
+    "- `warning` — 주의가 필요한 상황을 나타내는 색입니다.",
+    "- `critical` — 오류나 심각한 문제를 나타내는 색입니다.",
+    "",
+    "### Layer",
+    "",
+    "- `bg.layer.basement` — 화면 맨 아래에 깔리는 바탕입니다.",
+    "- `bg.layer` — 바탕 위에 본문과 목록 같은 콘텐츠가 놓이는 기본 면입니다.",
+    "- `bg.layer.floating` — 콘텐츠 위에 잠시 떠 있는 면입니다.",
+    "",
+    "### State",
+    "",
+    "- `pressed` — 요소를 누르고 있는 동안의 상태입니다. 손을 떼면 끝납니다.",
+    "- `selected` — 항목이 선택된 상태입니다. 누르고 있지 않아도 선택은 유지될 수 있습니다.",
+    "- `disabled` — 요소가 비활성화되어 조작할 수 없는 상태입니다.",
+    "- `focus` — 요소에 포커스가 있는 상태입니다.",
+    "",
+    "이미 선택된 항목을 누르는 동안에는 `selected`와 `pressed`가 동시에 적용됩니다. 이때의 배경색은 `bg.transparent.selected.pressed`에 정의되어 있습니다.",
+    "",
+    "### Theme",
+    "",
+    "테마가 바뀌어도 같은 역할 이름을 사용합니다.",
+    "",
+    "- `carrot` — 주황색을 브랜드 색으로 사용합니다.",
+    "- `blue` — 파란색을 브랜드 색으로 사용합니다.",
+    "- `purple` — 보라색을 브랜드 색으로 사용합니다.",
+    "",
+    "### Mode",
+    "",
+    "- `light` — 밝은 화면에서 쓰는 역할별 색상입니다.",
+    "- `dark` — 어두운 화면에서 쓰는 역할별 색상입니다.",
+  ].join("\n"),
   ...palette,
-  ...semanticColorTokensByScheme.scheme.carrot,
+  ...carrot,
 })
 
-export const colorThemes = {
-  blue: defineThemeVariant({
-    semanticTokens: {
-      colors: semanticColorTokensByScheme.scheme.blue,
-    },
-  }),
-  purple: defineThemeVariant({
-    semanticTokens: {
-      colors: semanticColorTokensByScheme.scheme.purple,
-    },
-  }),
-}
+export const colorThemes = Object.fromEntries(
+  Object.entries(variants).map(([name, colors]) => [
+    name,
+    defineThemeVariant({ semanticTokens: { colors } }),
+  ]),
+)

@@ -249,6 +249,9 @@ importers:
       '@jongh/tsconfig':
         specifier: workspace:*
         version: link:../../configs/tsconfig
+      '@pandacss/dev':
+        specifier: 'catalog:'
+        version: 1.10.0(supports-color@10.2.2)(typescript@6.0.2)
       '@types/babel__generator':
         specifier: ^7.6.8
         version: 7.27.0
@@ -270,6 +273,9 @@ importers:
       tsx:
         specifier: ^4.19.2
         version: 4.21.0
+      typescript:
+        specifier: ^6
+        version: 6.0.2
       vitest:
         specifier: 'catalog:'
         version: 4.1.11(@types/node@22.19.17)(@vitest/browser-playwright@4.1.11)(esbuild@0.27.7)(tsx@4.21.0)(yaml@2.9.0)
@@ -385,6 +391,9 @@ importers:
       vitest:
         specifier: 'catalog:'
         version: 4.1.11(@types/node@22.19.17)(@vitest/browser-playwright@4.1.11)(esbuild@0.28.2)(tsx@4.21.0)(yaml@2.9.0)
+      zod:
+        specifier: ^3.24.1
+        version: 3.25.76
 
 packages:
 

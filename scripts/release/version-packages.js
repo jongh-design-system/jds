@@ -34,40 +34,9 @@ const dateFields = Object.fromEntries(
 )
 const date = `${dateFields.year}${dateFields.month}${dateFields.day}`
 
-// Changesets가 계산한 배포 대상과 호환성 수준은 유지하고, 버전 숫자만 날짜 규칙으로 교체한다.
 for (const release of releasePlan.releases) {
-  if (release.type === "none") continue
-
-  const response = await fetch(
-    `https://registry.npmjs.org/${encodeURIComponent(release.name)}`,
-  )
-  if (response.status === 404) {
-    release.newVersion = nextDateVersion({
-      latestVersion: release.oldVersion,
-      publishedVersions: [],
-      releaseType: release.type,
-      date,
-    })
-    continue
-  }
-  if (!response.ok) {
-    throw new Error(
-      `npm registry returned ${response.status} while versioning ${release.name}`,
-    )
-  }
-
-  const metadata = await response.json()
-  const latestVersion = metadata["dist-tags"]?.latest
-  if (!latestVersion || !metadata.versions) {
-    throw new Error(`${release.name} registry metadata has no latest version`)
-  }
-
-  release.newVersion = nextDateVersion({
-    latestVersion,
-    publishedVersions: Object.keys(metadata.versions),
-    releaseType: release.type,
-    date,
-  })
+  if (release.type !== "none")
+    release.newVersion = nextDateVersion(release, date)
 }
 
 await applyReleasePlan(releasePlan, packages, config)

@@ -1,4 +1,4 @@
-import { defineSlotRecipe } from "@pandacss/dev"
+import { defineSlotRecipe } from "../../../panda/component"
 
 const checkmark = {
   checked:
@@ -9,6 +9,12 @@ const checkmark = {
 
 export const checkboxRecipe = defineSlotRecipe({
   className: "checkbox",
+  description: "독립적으로 켜거나 끌 수 있는 선택 항목입니다.",
+  bestPractices: {
+    do: [
+      "전체 선택 항목에서 하위 항목 중 일부만 선택되면 `indeterminate`를 사용합니다.",
+    ],
+  },
   slots: ["root", "label", "input", "text"],
   base: {
     root: {

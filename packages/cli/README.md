@@ -1,5 +1,18 @@
 ## ⚡ 주요 기능
 
+### guide component
+
+공개 컴포넌트의 선택 기준과 API를 조회합니다. 컴포넌트 이름만 입력하면 조회 가능한 섹션을 볼 수 있습니다.
+
+```bash
+npx @jongh/cli guide component
+npx @jongh/cli guide component Button props
+npx @jongh/cli guide component Checkbox best-practices
+npx @jongh/cli guide component Select parts
+npx @jongh/cli guide component Select.Item props
+npx @jongh/cli guide component Select examples
+```
+
 ### init
 
 ```bash

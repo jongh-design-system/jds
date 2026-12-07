@@ -1,12 +1,7 @@
-export { colorThemes, colorTokens, semanticColorTokens } from "./color"
-export { gradientTokens } from "./gradient"
-export { durationTokens, easingTokens } from "./motion"
-export { radiusTokens } from "./radius"
-export { shadowTokens } from "./shadow"
-export { spacingTokens } from "./spacing"
-export {
-  fontSizeTokens,
-  fontWeightTokens,
-  lineHeightTokens,
-  textStyleTokens,
-} from "./typography"
+export { colors } from "./color"
+export * from "./gradient"
+export * from "./motion"
+export * from "./radius"
+export * from "./shadow"
+export * from "./spacing"
+export * from "./typography"
