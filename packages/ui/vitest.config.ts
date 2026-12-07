@@ -16,7 +16,7 @@ export default mergeConfig(
       }),
     ],
     test: {
-      name: "storybook",
+      name: "ui-components",
       browser: {
         enabled: true,
         api: {
