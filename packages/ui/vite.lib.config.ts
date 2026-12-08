@@ -5,6 +5,7 @@ import react from "@vitejs/plugin-react"
 import { defineConfig } from "vite"
 import dts from "vite-plugin-dts"
 
+import { buildDocs } from "./build/docs"
 import { generateStylexTokens } from "./build/stylex/generate"
 
 export default defineConfig({
@@ -13,6 +14,14 @@ export default defineConfig({
     tsconfigPaths: true,
   },
   plugins: [
+    {
+      name: "ui-docs",
+      async buildStart() {
+        for (const [path, source] of await buildDocs(import.meta.dirname)) {
+          this.emitFile({ type: "asset", fileName: `docs/${path}`, source })
+        }
+      },
+    },
     {
       name: "stylex-tokens",
       buildStart() {
