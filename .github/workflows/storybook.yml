@@ -28,3 +28,9 @@ jobs:
           CHROMATIC_BRANCH: ${{ github.head_ref || github.ref_name }}
           CHROMATIC_SLUG: ${{ github.repository }}
           CHROMATIC_PROJECT_TOKEN: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
+      - name: Save failed Chromatic test results
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: chromatic-results
+          path: packages/ui/chromatic-build-*.xml
