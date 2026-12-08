@@ -1,0 +1,36 @@
+name: Chromatic visual regression
+
+on:
+  pull_request:
+  push:
+    branches: [dev]
+
+permissions:
+  contents: read
+
+jobs:
+  visual:
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      TURBO_SCM_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+      TURBO_SCM_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          ref: ${{ env.TURBO_SCM_HEAD }}
+      - uses: ./.github/actions/setup
+      - run: pnpm exec turbo run chromatic --affected --log-order=stream
+        env:
+          CHROMATIC_SHA: ${{ env.TURBO_SCM_HEAD }}
+          CHROMATIC_BRANCH: ${{ github.head_ref || github.ref_name }}
+          CHROMATIC_SLUG: ${{ github.repository }}
+          CHROMATIC_PROJECT_TOKEN: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
+      - name: Save failed Chromatic test results
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: chromatic-results
+          path: packages/ui/chromatic-build-*.xml

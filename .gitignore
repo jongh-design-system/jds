@@ -34,6 +34,7 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 *storybook.log
+/packages/ui/chromatic-build-*.xml
 
 # Environment
 *.local

@@ -14,6 +14,7 @@
     "test-storybook": "pnpm codegen && vitest run --project=storybook",
     "storybook": "pnpm codegen && storybook dev -p 6006",
     "build": "pnpm codegen && panda cssgen --splitting && vite build --config vite.lib.config.ts",
+    "chromatic": "pnpm run build:storybook && chromatic",
     "build:storybook": "pnpm codegen && storybook build",
     "check-type": "pnpm codegen && tsgo --noEmit"
   },
