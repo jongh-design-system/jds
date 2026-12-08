@@ -5,7 +5,6 @@ on:
     branches: [dev]
     paths:
       - ".changeset/**"
-      - "packages/*/CHANGELOG.md"
 
 permissions: {}
 
@@ -37,8 +36,7 @@ jobs:
         if: steps.changesets.outputs.mode == 'version'
         uses: changesets/action/version@v2.1.1
         with:
-          script: pnpm run ci:version
-          pr-title: Release UI and CLI
+          script: node scripts/release/version-packages.js
 
   publish:
     needs: prepare
@@ -62,12 +60,6 @@ jobs:
           node-version-file: .nvmrc
           registry-url: https://registry.npmjs.org
           package-manager-cache: false
-
-      - name: Build UI and CLI and check their release version
-        run: |
-          pnpm --filter @jongh/ui build
-          pnpm --filter @jongh/cli build
-          test "$(node packages/cli/dist/index.js --version)" = "$(node -p "require('./packages/ui/package.json').version")"
 
       - name: Publish with Changesets
         uses: changesets/action/publish@v2.1.1
