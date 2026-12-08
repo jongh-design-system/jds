@@ -221,8 +221,11 @@ export default defineConfig({
     react(),
     dts({
       bundleTypes: true,
-      exclude: ["src/**/*.stories.tsx"],
-      include: ["src"],
+      // Panda augments authoring APIs in global.d.ts; consumers only need the component types.
+      exclude: ["src/**/*.stories.tsx", "styled-system/types/global.d.ts"],
+      entryRoot: ".",
+      copyDtsFiles: true,
+      include: ["src", "styled-system/**/*.d.ts"],
     }),
   ],
   build: {
