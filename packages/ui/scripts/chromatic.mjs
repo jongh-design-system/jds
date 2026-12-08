@@ -15,5 +15,5 @@ const externals = [path, ...dependencies]
   .map((file) => relative(root, resolve(cwd, file)).replaceAll("\\", "/"))
   .filter((file) => !file.split("/").includes("node_modules"))
 
-const build = await run({ flags: { externals } })
-process.exitCode = build.exitCode ?? 1
+const { code } = await run({ flags: { externals } })
+process.exit(code ?? 1)

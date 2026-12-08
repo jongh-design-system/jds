@@ -12,7 +12,7 @@
     },
     "@jongh/ui#chromatic": {
       "cache": false,
-      "passThroughEnv": ["CHROMATIC_PROJECT_TOKEN", "GITHUB_*", "CI"]
+      "passThroughEnv": ["CHROMATIC_*", "GITHUB_*", "CI"]
     },
     "check-type": {},
     "docs-v2#check-type": {
