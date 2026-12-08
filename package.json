@@ -7,11 +7,10 @@
   "scripts": {
     "test": "turbo run test",
     "lint": "eslint . --ignore-pattern 'styled-system/'",
-    "ci:version": "node scripts/release/version-packages.js",
     "preinstall": "npx only-allow pnpm",
     "prepare": "husky",
     "lint-staged": "lint-staged",
-    "ci": "node --test scripts/release/*.test.js && turbo run lint check-type test"
+    "ci": "turbo run lint check-type test"
   },
   "devDependencies": {
     "@changesets/apply-release-plan": "^8.0.0",

@@ -9,6 +9,7 @@
     "build:cli": "pnpm run build",
     "build:registry": "tsx src/build-script.ts --all",
     "lint": "eslint --max-warnings 0 --no-warn-ignored --fix",
+    "prepack": "pnpm build",
     "check-type": "tsgo --noEmit",
     "test": "vitest run"
   },
