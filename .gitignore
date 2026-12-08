@@ -50,3 +50,5 @@ lerna-debug.log*
 *.sln
 *.sw?
 //
+
+/app/eval/results/
