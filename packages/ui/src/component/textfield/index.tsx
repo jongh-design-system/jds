@@ -6,8 +6,6 @@ import {
 import type { ComponentPropsWithoutRef, ReactNode } from "react"
 import { forwardRef } from "react"
 
-const getHelperText = (id: string) => `${id}-helper-text`
-
 export type TextFieldProps = Omit<
   ComponentPropsWithoutRef<"input">,
   "size" | "width"
@@ -26,6 +24,7 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
       textfieldRecipe.splitVariantProps(props)
 
     const {
+      "aria-describedby": describedBy,
       className,
       leadingAddon,
       trailingAddon,
@@ -36,6 +35,7 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
       ...rest
     } = componentProps
 
+    const helperId = helperText ? `${id}-helper-text` : undefined
     const styles = textfieldRecipe(variantProps)
     return (
       <div className={styles.root}>
@@ -58,7 +58,9 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
             className={cx(styles.input, className)}
             required={required}
             id={id}
-            aria-describedby={getHelperText(id)}
+            aria-describedby={
+              [describedBy, helperId].filter(Boolean).join(" ") || undefined
+            }
             aria-invalid={variantProps.status === "negative" ? true : false}
             {...rest}
           />
@@ -69,11 +71,7 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
         </div>
 
         {helperText && (
-          <div
-            className={styles.helper}
-            id={getHelperText(id)}
-            aria-live="polite"
-          >
+          <div className={styles.helper} id={helperId} aria-live="polite">
             {helperText}
           </div>
         )}
