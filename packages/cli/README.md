@@ -1,5 +1,7 @@
 ## ⚡ 주요 기능
 
+`guide`는 명령을 실행한 프로젝트에 설치된 `@jongh/ui`에서 토큰, 컴포넌트, 공통 패턴을 읽습니다. 패키지에 `dist/docs/` 조회 데이터가 포함된 버전이 필요합니다.
+
 ### guide component
 
 공개 컴포넌트의 선택 기준과 API를 조회합니다. 컴포넌트 이름만 입력하면 조회 가능한 섹션을 볼 수 있습니다.
@@ -49,3 +51,16 @@ import * as AccordionPrimitive from "@radix-ui/react-accordion"
 // after
 import { Accordion as AccordionPrimitive } from "radix-ui"
 ```
+
+### guide pattern
+
+여러 컴포넌트로 한 작업을 완성할 때 참고할 선택 기준과 사용 흐름을 조회합니다.
+
+```bash
+npx @jongh/cli guide pattern
+npx @jongh/cli guide pattern edit-in-dialog
+npx @jongh/cli guide pattern --project ./app/docs-v2
+npx @jongh/cli guide pattern patterns/post-list --project ./app/docs-v2
+```
+
+공통 패턴은 설치된 UI 패키지의 `dist/docs/patterns/**/*.md`에서 읽습니다. 프로덕트 패턴은 지정한 프로젝트의 `src/**/*.pattern.md`에서 읽습니다. 파일의 첫 제목은 목록에 표시되고 파일 경로는 조회 이름이 됩니다. 프로덕트 메모를 수정하면 다음 조회에서 바로 반영됩니다.

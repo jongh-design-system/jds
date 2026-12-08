@@ -5,10 +5,9 @@
     "rootDir": "..",
     "types": ["node"],
     "paths": {
-      "@/*": ["./src/*"],
-      "@styled-system/*": ["../ui/styled-system/*"]
+      "@/*": ["./src/*"]
     }
   },
-  "include": ["src", "build", "tsup.config.ts"],
+  "include": ["src", "tsup.config.ts"],
   "exclude": ["src/test/fixture/*"]
 }

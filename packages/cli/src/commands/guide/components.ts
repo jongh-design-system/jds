@@ -1,26 +1,7 @@
-import { readFileSync } from "node:fs"
-
 import { Command } from "commander"
 
-import { formatPractices } from "./data"
-
-export type Prop = {
-  type: string
-  required: boolean
-  options?: string[]
-  default?: unknown
-}
-export type Props = Array<Record<string, Prop>>
-export type StoryExample = { name: string; source: string; code: string }
-export type ComponentEntry = {
-  overview: string
-  props?: Props
-  parts?: Record<string, Props>
-  slots?: string[]
-  "best-practices"?: Record<string, string[]>
-  examples?: StoryExample[]
-}
-export type ComponentGuide = Record<string, ComponentEntry>
+import type { Props } from "../../../../ui/build/docs/data"
+import { formatPractices, readUiData } from "./data"
 
 function publicProps(props: Props) {
   return props.length === 1 ? props[0] : props
@@ -34,9 +15,7 @@ export const componentCommand = new Command("component")
     "overview, props, parts, slots, best-practices, examples",
   )
   .action((name?: string, section?: string) => {
-    const guide: ComponentGuide = JSON.parse(
-      readFileSync(new URL("./components.json", import.meta.url), "utf8"),
-    )
+    const guide = readUiData("components.json")
     if (!name) {
       console.log(Object.keys(guide).join("\n"))
       return
