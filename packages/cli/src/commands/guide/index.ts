@@ -1,11 +1,13 @@
 import { Command } from "commander"
 
 import { componentCommand } from "./components"
-import { formatPractices, readTokenGuide } from "./data"
+import { formatPractices, readUiData } from "./data"
+import { patternCommand } from "./patterns"
 
 export const guideCommand = new Command("guide")
-  .description("토큰과 컴포넌트 가이드를 조회합니다.")
+  .description("토큰, 컴포넌트, 패턴을 조회합니다.")
   .addCommand(componentCommand)
+  .addCommand(patternCommand)
   .argument("[category]", "토큰 카테고리")
   .argument("[section]", "overview, scale, best-practices")
   .option("--theme <name>", "scale에 적용할 테마")
@@ -15,7 +17,7 @@ export const guideCommand = new Command("guide")
       section: string | undefined,
       options: { theme?: string },
     ) => {
-      const guide = readTokenGuide()
+      const guide = readUiData("tokens.json")
       if (options.theme && section !== "scale") {
         guideCommand.error("--theme은 scale 조회에서 사용할 수 있습니다.")
       }

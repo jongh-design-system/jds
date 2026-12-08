@@ -249,9 +249,6 @@ importers:
       '@jongh/tsconfig':
         specifier: workspace:*
         version: link:../../configs/tsconfig
-      '@pandacss/dev':
-        specifier: 'catalog:'
-        version: 1.10.0(supports-color@10.2.2)(typescript@6.0.2)
       '@types/babel__generator':
         specifier: ^7.6.8
         version: 7.27.0
