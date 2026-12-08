@@ -1,5 +1,11 @@
 # @jongh/cli
 
+## 6.20261208.1
+
+### Major Changes
+
+- 179a965: Read token and component references and shared patterns from the @jongh/ui package installed in the current project. To use these guide commands, install a UI release that includes dist/docs lookup data. Project-local patterns remain available with --project.
+
 ## 5.20261207.1
 
 ### Minor Changes
