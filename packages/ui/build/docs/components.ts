@@ -2,13 +2,9 @@ import { dirname, join, relative, resolve, sep } from "node:path"
 
 import ts from "typescript"
 
-import { ComponentGuideSchema } from "../../ui/panda/component"
-import { recipes, slotRecipes } from "../../ui/src/recipes"
-import type {
-  ComponentEntry,
-  ComponentGuide,
-  Props,
-} from "../src/commands/guide/components"
+import { ComponentGuideSchema } from "../../panda/component"
+import { recipes, slotRecipes } from "../../src/recipes"
+import type { ComponentEntry, ComponentGuide, Prop, Props } from "./data"
 import { addStoryExamples } from "./stories"
 
 type Style = Partial<ComponentGuideSchema> & {
@@ -54,6 +50,7 @@ function componentStyle(
 function componentProps(
   checker: ts.TypeChecker,
   symbol: ts.Symbol,
+  markdownProps: Set<Prop>,
   style?: Style,
 ): Props {
   const decl = symbol.valueDeclaration
@@ -84,28 +81,38 @@ function componentProps(
       checker.getPropertiesOfType(branch).map((prop) => {
         const name = prop.getName()
         const options = style?.variants?.[name]
-        return [
-          name,
-          {
-            type: checker.typeToString(
-              checker.getTypeOfSymbolAtLocation(prop, decl),
-              decl,
-              ts.TypeFormatFlags.NoTruncation |
-                ts.TypeFormatFlags.UseAliasDefinedOutsideCurrentScope,
-            ),
-            required: !(prop.flags & ts.SymbolFlags.Optional),
-            ...(options && {
-              options: Object.keys(options),
-              default: style?.defaultVariants?.[name],
-            }),
-          },
-        ]
+        const field: Prop = {
+          type: checker.typeToString(
+            checker.getTypeOfSymbolAtLocation(prop, decl),
+            decl,
+            ts.TypeFormatFlags.NoTruncation |
+              ts.TypeFormatFlags.UseAliasDefinedOutsideCurrentScope,
+          ),
+          required: !(prop.flags & ts.SymbolFlags.Optional),
+          ...(options && {
+            options: Object.keys(options),
+            default: style?.defaultVariants?.[name],
+          }),
+        }
+        // Markdown lists component-specific props. JSON exposes the complete public API.
+        if (
+          options ||
+          prop.declarations?.some((declaration) => {
+            const file = declaration.getSourceFile().fileName
+            return (
+              !file.includes("/@types/react/") &&
+              !file.includes("/styled-system/")
+            )
+          })
+        )
+          markdownProps.add(field)
+        return [name, field]
       }),
     ),
   )
 }
 
-export function createComponentGuide(uiRoot: string): ComponentGuide {
+export function createComponentGuide(uiRoot: string) {
   const path = join(uiRoot, "tsconfig.json")
   const config = ts.readConfigFile(path, ts.sys.readFile)
   if (config.error)
@@ -135,6 +142,7 @@ export function createComponentGuide(uiRoot: string): ComponentGuide {
   const checker = program.getTypeChecker()
   const entry = program.getSourceFile(entryPath)!
   const guide: ComponentGuide = {}
+  const markdownProps = new Set<Prop>()
   const publicNames = new Map<ts.Symbol, string>()
 
   for (const exported of checker.getExportsOfModule(
@@ -176,13 +184,14 @@ export function createComponentGuide(uiRoot: string): ComponentGuide {
         const props = componentProps(
           checker,
           part,
+          markdownProps,
           member.name === "Root" ? style : undefined,
         )
         if (props.length) item.parts[member.name] = props
       }
       if (!Object.keys(item.parts).length) continue
     } else {
-      item.props = componentProps(checker, symbol, style)
+      item.props = componentProps(checker, symbol, markdownProps, style)
       if (!item.props.length) continue
     }
     if (!overview) throw new Error(`Missing component description: ${name}`)
@@ -197,5 +206,5 @@ export function createComponentGuide(uiRoot: string): ComponentGuide {
     stories.map((path) => program.getSourceFile(path)!),
     uiRoot,
   )
-  return guide
+  return { components: guide, markdownProps }
 }

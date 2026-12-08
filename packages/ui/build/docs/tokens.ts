@@ -1,5 +1,5 @@
-import { type TokenGroupSchema, tokenValues } from "../../ui/panda/token"
-import type { ScaleEntry, TokenGuide } from "../src/commands/guide/data"
+import { type TokenGroupSchema, tokenValues } from "../../panda/token"
+import type { ScaleEntry, TokenGuide } from "./data"
 
 function readScale(tree: object, path: string[] = []): ScaleEntry[] {
   if ("value" in tree) {

@@ -27,6 +27,14 @@ jobs:
       - name: run ci
         run: pnpm run ci
 
+      - name: Save consumer evaluation results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: consumer-evaluation
+          path: app/eval/results/
+          if-no-files-found: ignore
+
       - name: Build blog
         run: pnpm exec turbo run build --filter=docs-v2
 

@@ -130,6 +130,39 @@ importers:
         specifier: ^4.131.1
         version: 4.131.1(@types/node@20.19.43)
 
+  app/eval:
+    devDependencies:
+      '@jongh/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      '@types/node':
+        specifier: ^22.8.6
+        version: 22.19.17
+      '@types/react':
+        specifier: 18.3.28
+        version: 18.3.28
+      '@types/react-dom':
+        specifier: 18.3.7
+        version: 18.3.7(@types/react@18.3.28)
+      axe-core:
+        specifier: 4.11.3
+        version: 4.11.3
+      playwright:
+        specifier: 'catalog:'
+        version: 1.62.1
+      react:
+        specifier: 18.3.1
+        version: 18.3.1
+      react-dom:
+        specifier: 18.3.1
+        version: 18.3.1(react@18.3.1)
+      typescript:
+        specifier: ^6
+        version: 6.0.2
+      vite:
+        specifier: 8.2.2
+        version: 8.2.2(@types/node@22.19.17)(esbuild@0.28.2)(tsx@4.21.0)(yaml@2.9.0)
+
   configs/eslint:
     devDependencies:
       '@eslint/compat':
@@ -249,9 +282,6 @@ importers:
       '@jongh/tsconfig':
         specifier: workspace:*
         version: link:../../configs/tsconfig
-      '@pandacss/dev':
-        specifier: 'catalog:'
-        version: 1.10.0(supports-color@10.2.2)(typescript@6.0.2)
       '@types/babel__generator':
         specifier: ^7.6.8
         version: 7.27.0
@@ -379,6 +409,9 @@ importers:
       storybook:
         specifier: 10.5.10
         version: 10.5.10(@types/react@18.3.28)(prettier@3.8.3)(react@18.3.1)
+      typescript:
+        specifier: ^6
+        version: 6.0.2
       vite:
         specifier: 8.2.2
         version: 8.2.2(@types/node@22.19.17)(esbuild@0.27.7)(tsx@4.21.0)(yaml@2.8.3)

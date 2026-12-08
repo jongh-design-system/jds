@@ -1,4 +1,5 @@
 name: playwright-install
+description: Restore or install the Playwright browsers used by UI tests
 
 runs:
   using: composite

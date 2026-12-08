@@ -35,7 +35,8 @@
       "import": "./dist/tokens.stylex.js"
     },
     "./theme/blue.css": "./dist/blue.css",
-    "./theme/purple.css": "./dist/purple.css"
+    "./theme/purple.css": "./dist/purple.css",
+    "./docs/*": "./dist/docs/*"
   },
   "dependencies": {
     "radix-ui": "^1.1.2"
@@ -72,6 +73,7 @@
     "react-dom": "18.3.1",
     "react-hook-form": "^7.56.3",
     "storybook": "10.5.10",
+    "typescript": "^6",
     "vite": "8.2.2",
     "vite-bundle-visualizer": "^1.2.1",
     "vite-plugin-dts": "5.0.3",

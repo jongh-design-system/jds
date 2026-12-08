@@ -2,7 +2,7 @@ import { relative } from "node:path"
 
 import ts from "typescript"
 
-import type { ComponentGuide } from "../src/commands/guide/components"
+import type { ComponentGuide } from "./data"
 
 function symbolFor(checker: ts.TypeChecker, node: ts.Node) {
   const symbol = checker.getSymbolAtLocation(node)
@@ -46,6 +46,8 @@ function exampleSetup(
   checker: ts.TypeChecker,
   publicNames: Map<ts.Symbol, string>,
   rendered: Set<string>,
+  internalImports: Set<string>,
+  uiRoot: string,
 ) {
   const statements = new Set<ts.Node>()
   function visit(node: ts.Node) {
@@ -99,7 +101,14 @@ function exampleSetup(
       for (const name of names) {
         const symbol = symbolFor(checker, name)
         const exported = symbol && publicNames.get(symbol)
-        if (!exported) return node.getText(file)
+        if (!exported) {
+          const module = checker.getSymbolAtLocation(node.moduleSpecifier)
+          const source = module?.declarations?.[0]?.getSourceFile()
+          if (source && source.fileName.startsWith(uiRoot + "/")) {
+            internalImports.add((node.moduleSpecifier as ts.StringLiteral).text)
+          }
+          return node.getText(file)
+        }
         const typeOnly =
           node.importClause.isTypeOnly ||
           (ts.isImportSpecifier(name.parent) && name.parent.isTypeOnly)
@@ -183,14 +192,26 @@ export function addStoryExamples(
         )
         const name = decl.name.getText()
         const rendered = new Set<string>()
+        const internalImports = new Set<string>()
         const code = [
-          ...exampleSetup(nodes, file, checker, publicNames, rendered),
+          ...exampleSetup(
+            nodes,
+            file,
+            checker,
+            publicNames,
+            rendered,
+            internalImports,
+            uiRoot,
+          ),
           `export const ${name} = {\n  ${fields.join(",\n  ")}\n}`,
         ].join("\n\n")
         const example = {
           name,
           source: relative(uiRoot, file.fileName).replaceAll("\\", "/"),
           code,
+          ...(internalImports.size && {
+            internalImports: [...internalImports],
+          }),
         }
         for (const owner of owners.size ? owners : rendered) {
           if (Object.hasOwn(guide, owner))
