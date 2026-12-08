@@ -1,4 +1,4 @@
-# @jongh/cli - PandaCSS 기반 컴포넌트 CLI
+# JDS · @jongh/ui
 
 ## 프로젝트 소개
 
@@ -61,10 +61,9 @@
 - 핵심 기능은 UX 가이드라인을 참고
 - customize를 위해 합성 컴포넌트, custom hook 등 리액트의 다양한 패턴을 통해 구현
 
-### CLI를 통한 컴포넌트 코드 제공
+### 설치한 버전의 문서
 
-- pandacss의 특성상 npm 패키지로 제공하기에는 복잡한 빌드 설정과 사용자 입장에서도 많은 설정이 요구됨
-- shadcn에서 영감을 받아, CLI를 통해 필요한 컴포넌트 코드만 일부 제공하는 방식으로 변경
+`@jongh/ui`를 설치하고 `node_modules/@jongh/ui/dist/docs/index.md`를 열면 토큰 값과 선택 기준, 컴포넌트 API와 Storybook 예제, 공통 화면 패턴을 볼 수 있습니다. 구현과 문서는 하나의 UI 버전으로 배포합니다.
 
 ### storybook driven development
 
