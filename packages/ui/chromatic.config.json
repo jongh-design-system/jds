@@ -3,7 +3,5 @@
   "projectId": "Project:6683c8acf34b923f7227be4a",
   "storybookBaseDir": "packages/ui",
   "zip": true,
-  "storybookBuildDir": "storybook-static",
-  "buildCommand": "pnpm run build:storybook",
-  "outputDir": "storybook-static"
+  "storybookBuildDir": "storybook-static"
 }

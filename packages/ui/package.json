@@ -14,6 +14,7 @@
     "test-storybook": "pnpm codegen && vitest run --project=storybook",
     "storybook": "pnpm codegen && storybook dev -p 6006",
     "build": "pnpm codegen && panda cssgen --splitting && vite build --config vite.lib.config.ts",
+    "chromatic": "pnpm run build:storybook --stats-json && node scripts/chromatic.mjs",
     "build:storybook": "pnpm codegen && storybook build",
     "check-type": "pnpm codegen && tsgo --noEmit"
   },
@@ -44,6 +45,7 @@
     "@jongh/eslint": "workspace:*",
     "@jongh/tsconfig": "workspace:*",
     "@microsoft/api-extractor": "7.59.0",
+    "@pandacss/config": "^1.10.0",
     "@pandacss/dev": "catalog:",
     "@stylexjs/stylex": "^0.19.0",
     "@storybook/addon-a11y": "10.5.10",
