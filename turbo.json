@@ -25,9 +25,6 @@
     "dev": {
       "persistent": true,
       "cache": false
-    },
-    "jds-eval#test": {
-      "cache": false
     }
   }
 }
