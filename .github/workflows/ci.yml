@@ -25,7 +25,7 @@ jobs:
         uses: ./.github/actions/playwright
 
       - name: run ci
-        run: pnpm run ci
+        run: pnpm exec turbo run lint check-type test:unit test:browser
 
       - name: Build blog
         run: pnpm exec turbo run build --filter=docs-v2

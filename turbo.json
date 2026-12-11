@@ -19,8 +19,9 @@
       "dependsOn": ["^build"]
     },
     "lint": {},
-    "test": {
-      "dependsOn": ["check-type", "lint"]
+    "test:unit": {},
+    "test:browser": {
+      "passThroughEnv": ["PLAYWRIGHT_BROWSERS_PATH"]
     },
     "dev": {
       "persistent": true,

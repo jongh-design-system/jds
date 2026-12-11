@@ -5,12 +5,11 @@
   "type": "module",
   "packageManager": "pnpm@11.25.0",
   "scripts": {
-    "test": "turbo run test",
+    "test": "turbo run test:unit test:browser",
     "lint": "eslint . --ignore-pattern 'styled-system/'",
     "preinstall": "npx only-allow pnpm",
     "prepare": "husky",
-    "lint-staged": "lint-staged",
-    "ci": "turbo run lint check-type test"
+    "lint-staged": "lint-staged"
   },
   "devDependencies": {
     "@changesets/apply-release-plan": "^8.0.0",

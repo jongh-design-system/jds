@@ -11,7 +11,7 @@
     "lint": "eslint --max-warnings 0 --no-warn-ignored --fix",
     "prepack": "pnpm build",
     "check-type": "tsgo --noEmit",
-    "test": "vitest run"
+    "test:unit": "vitest run"
   },
   "keywords": [],
   "author": "",
