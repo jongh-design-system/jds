@@ -1,10 +1,6 @@
 name: ci
 permissions:
   contents: read
-  pull-requests: write
-env:
-  TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
-  TURBO_TEAM: ${{ vars.TURBO_TEAM }}
 on:
   pull_request:
     types: [opened, synchronize, reopened]
@@ -12,20 +8,52 @@ on:
     branches: [dev]
 
 jobs:
-  version:
+  checks:
+    name: Code checks and unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
+      TURBO_TEAM: ${{ vars.TURBO_TEAM }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/setup
+      - name: Run code checks and unit tests
+        run: pnpm exec turbo run lint check-type test:unit
+
+  ui-tests:
+    name: UI component tests (${{ matrix.browser }})
+    needs: checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    container:
+      image: mcr.microsoft.com/playwright:v1.62.1-noble
+      options: --user 1001
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/setup
+      - name: Run UI component tests
+        run: pnpm exec turbo run test:browser -- --browser.name=${{ matrix.browser }}
+
+  build-and-deploy:
+    name: Build and deploy blog
+    needs: ui-tests
+    permissions:
+      contents: read
+      pull-requests: write
+    env:
+      TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
+      TURBO_TEAM: ${{ vars.TURBO_TEAM }}
     timeout-minutes: 15
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
 
-      - name: ci setup
-        uses: ./.github/actions/setup
-
-      - name: playwright setup
-        uses: ./.github/actions/playwright
-
-      - name: run ci
-        run: pnpm exec turbo run lint check-type test:unit test:browser
+      - uses: ./.github/actions/setup
 
       - name: Build blog
         run: pnpm exec turbo run build --filter=docs-v2

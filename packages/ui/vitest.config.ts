@@ -31,7 +31,11 @@ export default defineConfig({
               port: 63315,
               strictPort: true,
             },
-            instances: [{ browser: "chromium" }],
+            instances: [
+              { browser: "chromium" },
+              { browser: "firefox" },
+              { browser: "webkit" },
+            ],
             provider: playwright(),
             headless: true,
           },
