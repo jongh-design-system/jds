@@ -3,7 +3,7 @@
   "private": false,
   "version": "1.0.0",
   "type": "module",
-  "packageManager": "pnpm@11.25.0",
+  "packageManager": "pnpm@12.29.0",
   "scripts": {
     "test": "turbo run test:unit test:browser",
     "lint": "turbo run lint",
@@ -22,7 +22,7 @@
     "lefthook": "^2.3.2",
     "oxfmt": "0.82.0",
     "oxlint": "1.97.0",
-    "turbo": "^2.0.9",
+    "turbo": "^2.11.14",
     "typescript": "^6"
   },
   "workspaces": [
