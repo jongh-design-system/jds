@@ -8,7 +8,7 @@ catalog:
   "@pandacss/dev": ^1
   "@vitest/browser-playwright": 4.1.11
   playwright: 1.62.1
-  tsdown: ^0.21.0
+  tsdown: ^0.23.10
   vitest: 4.1.11
 
 catalogs:

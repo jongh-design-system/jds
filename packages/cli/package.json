@@ -5,8 +5,7 @@
   "bin": "./dist/index.js",
   "type": "module",
   "scripts": {
-    "build": "tsup",
-    "build:cli": "pnpm run build",
+    "build": "tsdown",
     "build:registry": "tsx src/build-script.ts --all",
     "lint": "oxlint --deny-warnings --no-error-on-unmatched-pattern",
     "prepack": "pnpm build",
@@ -62,7 +61,7 @@
     "@types/yargs": "^17.0.33",
     "@typescript/native": "catalog:ts7",
     "ts-node": "^10.9.2",
-    "tsup": "^8.3.0",
+    "tsdown": "catalog:",
     "tsx": "^4.19.2",
     "typescript": "catalog:ts6",
     "vitest": "catalog:"
