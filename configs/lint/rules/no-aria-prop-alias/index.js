@@ -2,6 +2,7 @@ import { getTokenAtPosition } from "@typescript/native/ast"
 import { createFileSystemLayer } from "@typescript/native/fs"
 import { API, SymbolFlags } from "@typescript/native/sync"
 
+const api = new API()
 let snapshot
 
 export default {
@@ -20,9 +21,7 @@ export default {
       fileSystem: createFileSystemLayer([[filename, sourceCode.text]]),
     }
     const previous = snapshot
-    snapshot = previous
-      ? previous.update(changes)
-      : new API().createSnapshot(changes)
+    snapshot = previous ? previous.update(changes) : api.createSnapshot(changes)
     if (previous !== snapshot) previous?.dispose()
 
     const { program, checker } = snapshot.operation.openedFiles[0].project

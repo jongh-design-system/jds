@@ -27,7 +27,8 @@ export default defineConfig({
     },
     {
       files: ["**/*.{ts,tsx}"],
-      rules: { "custom/no-aria-prop-alias": "error" },
+      jsPlugins: [fileURLToPath(import.meta.resolve("./rules/typed.js"))],
+      rules: { "typed/no-aria-prop-alias": "error" },
     },
     {
       files: ["**/hooks/**"],
