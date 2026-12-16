@@ -17,7 +17,6 @@
     "@jongh/tsconfig": "workspace:*",
     "@types/node": "^22.8.6",
     "@types/react": "catalog:react18",
-    "@typescript-eslint/project-service": "^8.67.0",
     "@typescript/native": "catalog:ts7",
     "eslint-plugin-simple-import-sort": "^12.1.1",
     "eslint-plugin-storybook": "10.5.10",
