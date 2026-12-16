@@ -28,6 +28,8 @@ jobs:
           fetch-depth: 0
 
       - uses: pnpm/setup@v3
+        with:
+          cache: true
 
       - id: changesets
         uses: changesets/action/select-mode@v2.1.1
@@ -62,6 +64,8 @@ jobs:
           fetch-depth: 0
 
       - uses: pnpm/setup@v3
+        with:
+          cache: true
 
       - name: Configure npm trusted publishing
         uses: actions/setup-node@v7
