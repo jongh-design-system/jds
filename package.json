@@ -6,7 +6,7 @@
   "packageManager": "pnpm@11.25.0",
   "scripts": {
     "test": "turbo run test:unit test:browser",
-    "lint": "eslint . --ignore-pattern 'styled-system/'",
+    "lint": "turbo run lint",
     "preinstall": "npx only-allow pnpm",
     "prepare": "husky",
     "lint-staged": "lint-staged"
@@ -17,16 +17,18 @@
     "@changesets/cli": "^3.0.1",
     "@changesets/config": "^4.0.0",
     "@changesets/read": "^1.0.0",
+    "@jongh/lint": "workspace:*",
     "@manypkg/get-packages": "^3.1.0",
     "@typescript/native-preview": "^7.0.0-dev.20260326.1",
-    "eslint": "^9.20.1",
     "husky": "^9.1.4",
     "lint-staged": "^15.2.7",
+    "oxlint": "1.97.0",
     "prettier": "^3.5.2",
     "turbo": "^2.0.9",
     "typescript": "^6"
   },
   "workspaces": [
+    "code-review",
     "packages/*",
     "app/*",
     "configs/*"

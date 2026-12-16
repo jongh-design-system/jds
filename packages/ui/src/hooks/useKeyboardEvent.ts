@@ -1,4 +1,4 @@
-/* eslint-disable react-hooks/exhaustive-deps */
+/* oxlint-disable react/exhaustive-deps */
 import { KeyboardEvent, useCallback, useRef } from "react"
 
 type UseKeybaordEvent = {

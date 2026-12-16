@@ -7,7 +7,7 @@
   "scripts": {
     "codegen": "panda codegen",
     "generate:icons": "node scripts/generate-icons.mjs && prettier --write src/icon/generated",
-    "lint": "eslint --max-warnings 0 --no-warn-ignored --fix",
+    "lint": "oxlint --deny-warnings --no-error-on-unmatched-pattern",
     "prepare": "pnpm codegen && pnpm generate:icons",
     "prepack": "pnpm build",
     "test:unit": "vitest run --project=unit",
@@ -43,7 +43,7 @@
   },
   "devDependencies": {
     "@chromatic-com/storybook": "5.1.1",
-    "@jongh/eslint": "workspace:*",
+    "@jongh/lint": "workspace:*",
     "@jongh/tsconfig": "workspace:*",
     "@microsoft/api-extractor": "7.59.0",
     "@pandacss/dev": "catalog:",
@@ -66,7 +66,6 @@
     "@vitest/browser-playwright": "catalog:",
     "axe-playwright": "^2.0.1",
     "chromatic": "^11.5.4",
-    "eslint-plugin-storybook": "10.5.10",
     "motion": "^13.1.0",
     "playwright": "catalog:",
     "react": "18.3.1",

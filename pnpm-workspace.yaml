@@ -1,4 +1,5 @@
 packages:
+  - "code-review"
   - "packages/*"
   - "app/*"
   - "configs/*"
@@ -33,9 +34,6 @@ packageExtensions:
 
 autoInstallPeers: false
 hoist: false
-publicHoistPattern:
-  - "*eslint*"
-  - "*prettier*"
 allowBuilds:
   esbuild: true
   sharp: true

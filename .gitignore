@@ -13,7 +13,6 @@ outdir
 ts-import-map-outdir
 !packages/ui/src/component/**/panda/
 !packages/ui/src/component/**/panda/**
-.eslintcache
 tsconfig.tsbuildinfo
 **/.velite/
 # Dependencies

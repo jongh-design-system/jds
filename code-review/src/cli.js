@@ -1,15 +1,15 @@
 #!/usr/bin/env node
 
-import { readPullRequestContextFromGitHubEvent } from "./github-actions-event.js"
+import { runCodexReconcile, runCodexReviewPacket } from "./codex-runner.js"
 import { readCommitsFromLocalGit } from "./git-commit-reader.js"
 import { readFileDiffsFromLocalGit } from "./git-diff-reader.js"
+import { readPullRequestContextFromGitHubEvent } from "./github-actions-event.js"
 import {
   keepCommentsOnReviewableLines,
   postPullRequestReview,
 } from "./github-review.js"
-import { filterReviewTargets } from "./review-targets.js"
 import { buildReviewPackets } from "./review-packets.js"
-import { runCodexReconcile, runCodexReviewPacket } from "./codex-runner.js"
+import { filterReviewTargets } from "./review-targets.js"
 
 async function main() {
   const options = parseArgs(process.argv.slice(2))

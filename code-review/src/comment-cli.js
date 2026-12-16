@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 
+import { runCodexReconcile, runCodexReviewPacket } from "./codex-runner.js"
 import { readCodexReviewCommentCommand } from "./comment-command-event.js"
 import { readPullRequestReviewDataFromGitHub } from "./github-api-reader.js"
 import {
   keepCommentsOnReviewableLines,
   postPullRequestReview,
 } from "./github-review.js"
-import { filterReviewTargets } from "./review-targets.js"
 import { buildReviewPackets } from "./review-packets.js"
-import { runCodexReconcile, runCodexReviewPacket } from "./codex-runner.js"
+import { filterReviewTargets } from "./review-targets.js"
 
 async function main() {
   const options = parseArgs(process.argv.slice(2))

@@ -15,6 +15,6 @@ export function composeRefs<T>(...refs: Array<PossibleRef<T>>) {
 }
 
 export function useComposedRefs<T>(...refs: Array<PossibleRef<T>>) {
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+  // oxlint-disable-next-line react/exhaustive-deps
   return useCallback(composeRefs(...refs), refs)
 }

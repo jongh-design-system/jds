@@ -8,7 +8,7 @@
     "build": "tsup",
     "build:cli": "pnpm run build",
     "build:registry": "tsx src/build-script.ts --all",
-    "lint": "eslint --max-warnings 0 --no-warn-ignored --fix",
+    "lint": "oxlint --deny-warnings --no-error-on-unmatched-pattern",
     "prepack": "pnpm build",
     "check-type": "tsgo --noEmit",
     "test:unit": "vitest run"
@@ -54,7 +54,7 @@
     "zod-to-json-schema": "^3.24.5"
   },
   "devDependencies": {
-    "@jongh/eslint": "workspace:*",
+    "@jongh/lint": "workspace:*",
     "@jongh/tsconfig": "workspace:*",
     "@types/babel__generator": "^7.6.8",
     "@types/fs-extra": "^11.0.4",
