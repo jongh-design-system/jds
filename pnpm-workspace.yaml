@@ -22,6 +22,10 @@ catalogs:
     react-dom: ^19.2.0
     "@types/react": ^19.2.14
     "@types/react-dom": ^19.2.3
+  ts6:
+    typescript: npm:@typescript/typescript6@^6.0.2
+  ts7:
+    "@typescript/native": npm:typescript@7.1.1-rc
 
 overrides:
   "@storybook/addon-docs>react": 18.3.1

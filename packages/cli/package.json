@@ -10,7 +10,7 @@
     "build:registry": "tsx src/build-script.ts --all",
     "lint": "oxlint --deny-warnings --no-error-on-unmatched-pattern",
     "prepack": "pnpm build",
-    "check-type": "tsgo --noEmit",
+    "check-type": "tsc --noEmit",
     "test:unit": "vitest run"
   },
   "keywords": [],
@@ -60,10 +60,11 @@
     "@types/fs-extra": "^11.0.4",
     "@types/node": "^22.8.6",
     "@types/yargs": "^17.0.33",
+    "@typescript/native": "catalog:ts7",
     "ts-node": "^10.9.2",
     "tsup": "^8.3.0",
     "tsx": "^4.19.2",
-    "typescript": "^6",
+    "typescript": "catalog:ts6",
     "vitest": "catalog:"
   }
 }

@@ -16,7 +16,7 @@
     "build": "pnpm codegen && panda cssgen --splitting && vite build --config vite.lib.config.ts",
     "chromatic": "pnpm run build:storybook && chromatic",
     "build:storybook": "pnpm codegen && storybook build",
-    "check-type": "pnpm codegen && tsgo --noEmit"
+    "check-type": "pnpm codegen && tsc --noEmit"
   },
   "files": [
     "dist"
@@ -45,7 +45,7 @@
     "@chromatic-com/storybook": "5.1.1",
     "@jongh/lint": "workspace:*",
     "@jongh/tsconfig": "workspace:*",
-    "@microsoft/api-extractor": "7.59.0",
+    "@microsoft/api-extractor": "7.61.0",
     "@pandacss/dev": "catalog:",
     "@stylexjs/stylex": "^0.19.0",
     "@storybook/addon-a11y": "10.5.10",
@@ -62,6 +62,7 @@
     "@testing-library/user-event": "14.6.1",
     "@types/react": "18.3.28",
     "@types/react-dom": "18.3.7",
+    "@typescript/native": "catalog:ts7",
     "@vitejs/plugin-react": "6.1.0",
     "@vitest/browser-playwright": "catalog:",
     "axe-playwright": "^2.0.1",
@@ -72,7 +73,7 @@
     "react-dom": "18.3.1",
     "react-hook-form": "^7.56.3",
     "storybook": "10.5.10",
-    "typescript": "^6",
+    "typescript": "catalog:ts6",
     "vite": "8.2.2",
     "vite-bundle-visualizer": "^1.2.1",
     "vite-plugin-dts": "5.0.3",
