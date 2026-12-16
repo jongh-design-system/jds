@@ -19,7 +19,7 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha }}
       - uses: pnpm/setup@v3
         with:
-          cache: true
+          require-lockfile: true
       - name: Build docs-v2
         run: pnpm exec turbo run build --filter=docs-v2
         env:
