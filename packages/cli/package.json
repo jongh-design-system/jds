@@ -1,6 +1,6 @@
 {
   "name": "@jongh/cli",
-  "version": "6.20261208.1",
+  "version": "6.20261216.1",
   "description": "",
   "bin": "./dist/index.js",
   "type": "module",
