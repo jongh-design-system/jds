@@ -52,23 +52,35 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
 
     const id = useId()
 
-    useEffect(() => {
-      if (!inputRef.current) {
-        return
-      }
-      inputRef.current.indeterminate = indeterminate ?? false
-    }, [indeterminate])
-
-    useEffect(() => {
-      const form = inputRef.current?.form
-      if (form) {
-        const reset = () => setIsChecked(initialChecked.current)
-        form.addEventListener("reset", reset)
-        return () => {
-          form.removeEventListener("reset", reset)
+    // indeterminate는 HTML 속성으로 설정할 수 없어 Checkbox가 prop 변경을 input의 DOM 프로퍼티에 직접 반영한다.
+    // https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/indeterminate
+    // oxlint-disable-next-line custom/no-direct-use-effect
+    useEffect(
+      function syncIndeterminate() {
+        if (!inputRef.current) {
+          return
         }
-      }
-    }, [setIsChecked])
+        inputRef.current.indeterminate = indeterminate ?? false
+      },
+      [indeterminate],
+    )
+
+    // reset은 form에서 발생하므로 Checkbox가 자신의 체크 상태를 초기화하려면 소속 form을 구독해야 한다.
+    // https://react.dev/learn/synchronizing-with-effects#subscribing-to-events
+    // oxlint-disable-next-line custom/no-direct-use-effect
+    useEffect(
+      function subscribeToFormReset() {
+        const form = inputRef.current?.form
+        if (form) {
+          const reset = () => setIsChecked(initialChecked.current)
+          form.addEventListener("reset", reset)
+          return function unsubscribeFromFormReset() {
+            form.removeEventListener("reset", reset)
+          }
+        }
+      },
+      [setIsChecked],
+    )
 
     const composedRefs = useComposedRefs(ref, inputRef)
 

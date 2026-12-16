@@ -1,4 +1,4 @@
-/* eslint-disable react-hooks/exhaustive-deps */
+/* oxlint-disable react/exhaustive-deps */
 import * as React from "react"
 
 export function createContext<ContextValueType extends object | null>(

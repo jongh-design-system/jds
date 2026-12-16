@@ -23,11 +23,13 @@ jobs:
       mode: ${{ steps.changesets.outputs.mode }}
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
-      - uses: ./.github/actions/setup
+      - uses: pnpm/setup@v3
+        with:
+          cache: true
 
       - id: changesets
         uses: changesets/action/select-mode@v2.1.1
@@ -38,9 +40,18 @@ jobs:
         with:
           script: node scripts/release/version-packages.js
 
-  publish:
+  verify:
     needs: prepare
     if: needs.prepare.outputs.mode == 'publish'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/ci.yml
+    secrets:
+      TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
+      CHROMATIC_PROJECT_TOKEN: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
+
+  publish:
+    needs: verify
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -48,14 +59,16 @@ jobs:
       id-token: write
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
-      - uses: ./.github/actions/setup
+      - uses: pnpm/setup@v3
+        with:
+          cache: true
 
       - name: Configure npm trusted publishing
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           registry-url: https://registry.npmjs.org

@@ -3,8 +3,7 @@ import { createRequire } from "node:module"
 import { join } from "node:path"
 
 import { program } from "commander"
-
-import type { ComponentGuide, TokenGuide } from "../../../../ui/build/docs/data"
+import { z } from "zod"
 
 export function resolveUiDoc(file: string) {
   const fromProject = createRequire(join(process.cwd(), "package.json"))
@@ -20,12 +19,23 @@ export function resolveUiDoc(file: string) {
   }
 }
 
-type UiData = { "tokens.json": TokenGuide; "components.json": ComponentGuide }
-
-export function readUiData<File extends keyof UiData>(
-  file: File,
-): UiData[File] {
-  return JSON.parse(readFileSync(resolveUiDoc(file), "utf8"))
+export function readUiData<Data>(file: string, schema: z.ZodType<Data>): Data {
+  const content = readFileSync(resolveUiDoc(file), "utf8")
+  try {
+    const data: unknown = JSON.parse(content)
+    return schema.parse(data)
+  } catch (error) {
+    if (error instanceof z.ZodError) {
+      const [issue] = error.issues
+      const field = issue.path.join(".") || "<root>"
+      return program.error(
+        `@jongh/ui/docs/${file} (${field}): ${issue.message}`,
+      )
+    }
+    if (error instanceof SyntaxError)
+      return program.error(`@jongh/ui/docs/${file}: ${error.message}`)
+    throw error
+  }
 }
 
 export function formatPractices(practices: Record<string, string[]>) {

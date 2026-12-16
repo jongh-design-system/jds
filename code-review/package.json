@@ -1,0 +1,9 @@
+{
+  "name": "@jongh/code-review",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint": "oxlint --deny-warnings --no-error-on-unmatched-pattern",
+    "test:unit": "node --test test/*.test.js"
+  }
+}

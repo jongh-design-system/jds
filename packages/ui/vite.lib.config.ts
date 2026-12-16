@@ -220,7 +220,10 @@ export default defineConfig({
     },
     react(),
     dts({
-      bundleTypes: true,
+      bundleTypes: {
+        // The TS 6 alias lacks lib.*.d.ts files, so use API Extractor's own libs.
+        invokeOptions: { typescriptCompilerFolder: undefined },
+      },
       // Panda augments authoring APIs in global.d.ts; consumers only need the component types.
       exclude: ["src/**/*.stories.tsx", "styled-system/types/global.d.ts"],
       entryRoot: ".",

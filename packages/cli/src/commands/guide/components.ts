@@ -1,7 +1,7 @@
 import { Command } from "commander"
 
-import type { Props } from "../../../../ui/build/docs/data"
 import { formatPractices, readUiData } from "./data"
+import { componentGuideSchema, type Props } from "./schema"
 
 function publicProps(props: Props) {
   return props.length === 1 ? props[0] : props
@@ -15,7 +15,7 @@ export const componentCommand = new Command("component")
     "overview, props, parts, slots, best-practices, examples",
   )
   .action((name?: string, section?: string) => {
-    const guide = readUiData("components.json")
+    const guide = readUiData("components.json", componentGuideSchema)
     if (!name) {
       console.log(Object.keys(guide).join("\n"))
       return

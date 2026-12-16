@@ -51,9 +51,10 @@ export const Primary: Story = {
 
     await expect(Content).toBeVisible()
 
+    const removal = waitForElementToBeRemoved(Content)
     await userEvent.click(Item)
+    await removal
 
-    await waitForElementToBeRemoved(Content)
     expect(canvas.queryByText("내용1")).toBeNull()
   },
 }
@@ -88,9 +89,10 @@ export const Controlled: Story = {
     expect(canvas.getByText("내용1")).toBeVisible()
     expect(await canvas.findByText("내용2")).toBeVisible()
 
+    const removal = waitForElementToBeRemoved(() => canvas.queryByText("내용1"))
     await userEvent.click(trigger1)
+    await removal
 
-    await waitForElementToBeRemoved(() => canvas.queryByText("내용1"))
     expect(canvas.queryByText("내용1")).toBeNull()
     expect(canvas.getByText("내용2")).toBeVisible()
   },

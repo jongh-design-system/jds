@@ -1,0 +1,4 @@
+{
+  "extends": "@jongh/tsconfig/base.json",
+  "compilerOptions": { "types": ["node"] }
+}

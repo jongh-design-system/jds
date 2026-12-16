@@ -3,13 +3,15 @@
   "private": false,
   "version": "1.0.0",
   "type": "module",
-  "packageManager": "pnpm@11.25.0",
+  "packageManager": "pnpm@12.29.0",
   "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "check-type": "turbo run check-type",
     "test": "turbo run test:unit test:browser",
-    "lint": "eslint . --ignore-pattern 'styled-system/'",
-    "preinstall": "npx only-allow pnpm",
-    "prepare": "husky",
-    "lint-staged": "lint-staged"
+    "lint": "turbo run lint",
+    "format": "oxfmt",
+    "preinstall": "npx only-allow pnpm"
   },
   "devDependencies": {
     "@changesets/apply-release-plan": "^8.0.0",
@@ -17,16 +19,15 @@
     "@changesets/cli": "^3.0.1",
     "@changesets/config": "^4.0.0",
     "@changesets/read": "^1.0.0",
+    "@jongh/lint": "workspace:*",
     "@manypkg/get-packages": "^3.1.0",
-    "@typescript/native-preview": "^7.0.0-dev.20260326.1",
-    "eslint": "^9.20.1",
-    "husky": "^9.1.4",
-    "lint-staged": "^15.2.7",
-    "prettier": "^3.5.2",
-    "turbo": "^2.0.9",
-    "typescript": "^6"
+    "lefthook": "^2.3.2",
+    "oxfmt": "0.82.0",
+    "oxlint": "1.97.0",
+    "turbo": "^2.11.14"
   },
   "workspaces": [
+    "code-review",
     "packages/*",
     "app/*",
     "configs/*"

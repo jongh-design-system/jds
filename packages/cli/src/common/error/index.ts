@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
+/* oxlint-disable typescript/no-explicit-any */
 
 export const arrayToEnum = <T extends string, U extends [T, ...T[]]>(
   items: U,

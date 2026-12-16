@@ -1,31 +1,26 @@
 {
   "$schema": "https://turbo.build/schema.json",
   "tasks": {
-    "build": {
-      "outputs": ["dist/**", ".next/**", "out/**", "storybook-static/**"],
-      "dependsOn": ["^build"]
-    },
-    "@jongh/cli#build": {
-      "dependsOn": ["^build"],
-      "outputs": ["dist/**"],
-      "cache": false
-    },
-    "@jongh/ui#chromatic": {
-      "cache": false,
-      "passThroughEnv": ["CHROMATIC_*", "GITHUB_*", "CI"]
-    },
+    "lint": {},
     "check-type": {},
+    "build": {
+      "dependsOn": ["^build"],
+      "outputs": ["dist/**"]
+    },
+    "build:storybook": {
+      "outputs": ["storybook-static/**"]
+    },
     "docs-v2#check-type": {
       "dependsOn": ["^build"]
     },
-    "lint": {},
+    "dev": {
+      "dependsOn": ["^build"],
+      "persistent": true,
+      "cache": false
+    },
     "test:unit": {},
     "test:browser": {
       "passThroughEnv": ["PLAYWRIGHT_BROWSERS_PATH"]
-    },
-    "dev": {
-      "persistent": true,
-      "cache": false
     }
   }
 }

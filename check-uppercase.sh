@@ -3,11 +3,13 @@
 error_found=0
 
 for file in "$@"; do
-  filename=$(basename "$file")
-  if echo "$filename" | grep -qE '^(?!CHAGELOG)[A-Z]'; then
-    echo "Error: '$file' starts with an uppercase letter."
-    error_found=1
-  fi
+  case "${file##*/}" in
+    README.md|CHANGELOG.md) continue ;;
+    [A-Z]*)
+      echo "Error: '$file' starts with an uppercase letter."
+      error_found=1
+      ;;
+  esac
 done
 
 if [ $error_found -ne 0 ]; then
