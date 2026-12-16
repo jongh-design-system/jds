@@ -3,6 +3,7 @@ import { Command } from "commander"
 import { componentCommand } from "./components"
 import { formatPractices, readUiData } from "./data"
 import { patternCommand } from "./patterns"
+import { tokenGuideSchema } from "./schema"
 
 export const guideCommand = new Command("guide")
   .description("토큰, 컴포넌트, 패턴을 조회합니다.")
@@ -17,7 +18,7 @@ export const guideCommand = new Command("guide")
       section: string | undefined,
       options: { theme?: string },
     ) => {
-      const guide = readUiData("tokens.json")
+      const guide = readUiData("tokens.json", tokenGuideSchema)
       if (options.theme && section !== "scale") {
         guideCommand.error("--theme은 scale 조회에서 사용할 수 있습니다.")
       }
