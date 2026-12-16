@@ -27,7 +27,7 @@ jobs:
       - name: Set up the pushed dev commit
         uses: pnpm/setup@v3
         with:
-          cache: true
+          require-lockfile: true
 
       - name: Generate the registry
         shell: bash

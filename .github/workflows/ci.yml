@@ -23,7 +23,7 @@ jobs:
           ref: ${{ env.SOURCE_SHA }}
       - uses: pnpm/setup@v3
         with:
-          cache: true
+          require-lockfile: true
       - name: Run lint and type check
         run: pnpm exec turbo run lint check-type
 
@@ -38,7 +38,7 @@ jobs:
           ref: ${{ env.SOURCE_SHA }}
       - uses: pnpm/setup@v3
         with:
-          cache: true
+          require-lockfile: true
       - name: Run unit tests
         run: pnpm exec turbo run test:unit
 
@@ -60,7 +60,7 @@ jobs:
           ref: ${{ env.SOURCE_SHA }}
       - uses: pnpm/setup@v3
         with:
-          cache: true
+          require-lockfile: true
       - name: Run UI component tests
         run: pnpm exec turbo run test:browser -- --browser.name=${{ matrix.browser }}
 
@@ -75,7 +75,7 @@ jobs:
           ref: ${{ env.SOURCE_SHA }}
       - uses: pnpm/setup@v3
         with:
-          cache: true
+          require-lockfile: true
       - run: pnpm exec turbo run build
 
   visual:
@@ -90,7 +90,7 @@ jobs:
           fetch-depth: 0
       - uses: pnpm/setup@v3
         with:
-          cache: true
+          require-lockfile: true
       - run: pnpm exec turbo run build:storybook
       - run: pnpm --filter @jongh/ui run chromatic
         env:
