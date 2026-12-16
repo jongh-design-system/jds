@@ -12,11 +12,11 @@
     "prepack": "pnpm build",
     "test:unit": "vitest run --project=unit",
     "test:browser": "vitest run --project=browser",
-    "storybook": "pnpm codegen && storybook dev -p 6006",
-    "build": "pnpm codegen && panda cssgen --splitting && vite build --config vite.lib.config.ts",
+    "storybook": "storybook dev -p 6006",
+    "build": "panda cssgen --splitting && vite build --config vite.lib.config.ts",
+    "build:storybook": "storybook build",
     "chromatic": "pnpm run build:storybook && chromatic",
-    "build:storybook": "pnpm codegen && storybook build",
-    "check-type": "pnpm codegen && tsc --noEmit"
+    "check-type": "tsc --noEmit"
   },
   "files": [
     "dist"

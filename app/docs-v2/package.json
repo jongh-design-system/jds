@@ -7,8 +7,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "preview:cloudflare": "astro build && wrangler dev",
-    "deploy": "astro build && wrangler deploy",
+    "preview:cloudflare": "turbo run build --filter=docs-v2 && wrangler dev",
+    "deploy": "turbo run build --filter=docs-v2 && wrangler deploy",
     "check-type": "astro check",
     "lint": "oxlint --deny-warnings --no-error-on-unmatched-pattern"
   },
