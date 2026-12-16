@@ -7,10 +7,6 @@
       "dependsOn": ["^build"],
       "outputs": ["dist/**"]
     },
-    "@jongh/ui#chromatic": {
-      "cache": false,
-      "passThroughEnv": ["CHROMATIC_*", "GITHUB_*", "CI"]
-    },
     "build:storybook": {
       "outputs": ["storybook-static/**"]
     },

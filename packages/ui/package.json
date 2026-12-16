@@ -15,7 +15,7 @@
     "storybook": "storybook dev -p 6006",
     "build": "panda cssgen --splitting && vite build --config vite.lib.config.ts",
     "build:storybook": "storybook build",
-    "chromatic": "pnpm run build:storybook && chromatic",
+    "chromatic": "chromatic",
     "check-type": "tsc --noEmit"
   },
   "files": [

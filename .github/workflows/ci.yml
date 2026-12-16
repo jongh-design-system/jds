@@ -1,25 +1,48 @@
-name: ci
-permissions:
-  contents: read
+name: CI
+
 on:
   pull_request:
     types: [opened, synchronize, reopened]
-  push:
-    branches: [dev]
+  workflow_call:
+    secrets:
+      TURBO_TOKEN:
+        required: false
+      CHROMATIC_PROJECT_TOKEN:
+        required: true
+
+permissions:
+  contents: read
+
+env:
+  SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+  TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
+  TURBO_TEAM: ${{ vars.TURBO_TEAM }}
 
 jobs:
   checks:
-    name: Code checks and unit tests
+    name: Lint and type check
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    env:
-      TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
-      TURBO_TEAM: ${{ vars.TURBO_TEAM }}
     steps:
-      - uses: actions/checkout@v5
-      - uses: ./.github/actions/setup
-      - name: Run code checks and unit tests
-        run: pnpm exec turbo run lint check-type test:unit
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+      - uses: pnpm/setup@v3
+      - name: Run lint and type check
+        run: pnpm exec turbo run lint check-type
+
+  unit-tests:
+    name: Unit tests
+    needs: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+      - uses: pnpm/setup@v3
+      - name: Run unit tests
+        run: pnpm exec turbo run test:unit
 
   ui-tests:
     name: UI component tests (${{ matrix.browser }})
@@ -34,58 +57,46 @@ jobs:
       matrix:
         browser: [chromium, firefox, webkit]
     steps:
-      - uses: actions/checkout@v5
-      - uses: ./.github/actions/setup
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+      - uses: pnpm/setup@v3
       - name: Run UI component tests
         run: pnpm exec turbo run test:browser -- --browser.name=${{ matrix.browser }}
 
-  build-and-deploy:
-    name: Build and deploy blog
-    needs: ui-tests
-    permissions:
-      contents: read
-      pull-requests: write
-    env:
-      TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
-      TURBO_TEAM: ${{ vars.TURBO_TEAM }}
-    timeout-minutes: 15
+  build:
+    name: Build workspace
+    needs: [unit-tests, ui-tests]
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v5
-
-      - uses: ./.github/actions/setup
-
-      - name: Build blog
-        run: pnpm exec turbo run build --filter=docs-v2
-
-      - name: Upload PR preview
-        if: github.event.pull_request.head.repo.full_name == github.repository
-        id: preview
-        uses: ./.github/actions/blog-deploy
+      - uses: actions/checkout@v7
         with:
-          command: versions upload
-          api-token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          account-id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          ref: ${{ env.SOURCE_SHA }}
+      - uses: pnpm/setup@v3
+      - run: pnpm exec turbo run build
 
-      - name: Comment on PR
-        if: steps.preview.outcome == 'success'
+  visual:
+    name: Chromatic visual regression
+    needs: [unit-tests, ui-tests]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          fetch-depth: 0
+      - uses: pnpm/setup@v3
+      - run: pnpm exec turbo run build:storybook
+      - run: pnpm --filter @jongh/ui run chromatic
         env:
-          GH_TOKEN: ${{ github.token }}
-          PREVIEW_URL: ${{ steps.preview.outputs.deployment-url }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-        run: |
-          body="<!-- blog-preview -->"$'\n'"$PREVIEW_URL"
-          comment_id=$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/comments" --paginate --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- blog-preview -->"))) | .id' | tail -n 1)
-          if [ -n "$comment_id" ]; then
-            gh api --method PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$comment_id" -f body="$body" > /dev/null
-          else
-            gh pr comment "$PR_NUMBER" --body "$body"
-          fi
-
-      - name: Deploy production
-        if: github.event_name == 'push'
-        uses: ./.github/actions/blog-deploy
+          CHROMATIC_SHA: ${{ env.SOURCE_SHA }}
+          CHROMATIC_BRANCH: ${{ github.head_ref || github.ref_name }}
+          CHROMATIC_SLUG: ${{ github.repository }}
+          CHROMATIC_PROJECT_TOKEN: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
+      - name: Save failed Chromatic test results
+        if: failure()
+        uses: actions/upload-artifact@v7
         with:
-          command: deploy
-          api-token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          account-id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          name: chromatic-results
+          path: packages/ui/chromatic-build-*.xml
