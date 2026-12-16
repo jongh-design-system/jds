@@ -335,9 +335,6 @@ importers:
       '@types/react':
         specifier: catalog:react18
         version: 18.3.28
-      '@typescript-eslint/project-service':
-        specifier: ^8.67.0
-        version: 8.67.0(@typescript/typescript6@6.0.2)(supports-color@10.2.2)
       '@typescript/native':
         specifier: catalog:ts7
         version: typescript@7.1.1-rc

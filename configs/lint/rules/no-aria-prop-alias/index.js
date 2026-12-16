@@ -1,7 +1,9 @@
-import { createProjectService } from "@typescript-eslint/project-service"
-import ts from "typescript"
+import { getTokenAtPosition } from "@typescript/native/ast"
+import { createFileSystemLayer } from "@typescript/native/fs"
+import { API, SymbolFlags } from "@typescript/native/sync"
 
-let service
+const api = new API()
+let snapshot
 
 export default {
   meta: {
@@ -13,24 +15,22 @@ export default {
     },
   },
   create(context) {
-    service ??= createProjectService().service
-    service.openClientFile(context.filename, context.sourceCode.text)
-    const program = service
-      .getDefaultProjectForFile(context.filename, true)
-      .getLanguageService()
-      .getProgram()
-    const file = program.getSourceFile(context.filename)
-    const checker = program.getTypeChecker()
-    const react = checker.resolveName(
-      "React",
-      undefined,
-      ts.SymbolFlags.Namespace,
-      false,
-    )
+    const { filename, sourceCode } = context
+    const changes = {
+      openFiles: [filename],
+      fileSystem: createFileSystemLayer([[filename, sourceCode.text]]),
+    }
+    const previous = snapshot
+    snapshot = previous ? previous.update(changes) : api.createSnapshot(changes)
+    if (previous !== snapshot) previous?.dispose()
+
+    const { program, checker } = snapshot.operation.openedFiles[0].project
+    const file = program.getSourceFile(filename)
+    const react = checker.resolveName("React", SymbolFlags.Namespace)
     if (!react) return {}
     const aria = checker
       .getExportsOfModule(
-        react.flags & ts.SymbolFlags.Alias
+        react.flags & SymbolFlags.Alias
           ? checker.getAliasedSymbol(react)
           : react,
       )
@@ -43,7 +43,7 @@ export default {
       ":matches(FunctionDeclaration, TSDeclareFunction, VariableDeclarator, ClassDeclaration)[id.name=/^[A-Z]/]"({
         id,
       }) {
-        const location = ts.getTokenAtPosition(file, id.range[0])
+        const location = getTokenAtPosition(file, id.range[0])
         const component = checker.getTypeOfSymbolAtLocation(
           checker.getSymbolAtLocation(location),
           location,
@@ -62,7 +62,7 @@ export default {
         for (const input of inputs) {
           if (!input) continue
           const type = checker.getTypeOfSymbolAtLocation(input, location)
-          for (const branch of type.isUnion() ? type.types : [type]) {
+          for (const branch of type.isUnionType() ? type.getTypes() : [type]) {
             for (const prop of branch.getProperties()) {
               if (!/^aria/i.test(prop.name)) continue
               const canonical =
@@ -70,7 +70,7 @@ export default {
               if (prop.name === canonical || !attributes.getProperty(canonical))
                 continue
 
-              const declaration = prop.declarations?.[0]?.name
+              const declaration = prop.declarations[0]?.resolve()?.name
               const [start, end] =
                 declaration?.getSourceFile() === file
                   ? [declaration.getStart(file), declaration.end]
@@ -80,8 +80,8 @@ export default {
               reported.add(diagnostic)
               context.report({
                 loc: {
-                  start: context.sourceCode.getLocFromIndex(start),
-                  end: context.sourceCode.getLocFromIndex(end),
+                  start: sourceCode.getLocFromIndex(start),
+                  end: sourceCode.getLocFromIndex(end),
                 },
                 messageId: "alias",
                 data: { canonical, name: prop.name },
