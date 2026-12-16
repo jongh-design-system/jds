@@ -1,5 +1,11 @@
 # @jongh/cli
 
+## 6.20261216.1
+
+### Patch Changes
+
+- 9f15dd3: Report the document and field when an installed UI package provides incompatible token or component guide data.
+
 ## 6.20261208.1
 
 ### Major Changes
