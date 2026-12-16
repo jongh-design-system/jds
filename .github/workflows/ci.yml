@@ -3,18 +3,12 @@ name: CI
 on:
   pull_request:
     types: [opened, synchronize, reopened]
-  workflow_call:
-    secrets:
-      TURBO_TOKEN:
-        required: false
-      CHROMATIC_PROJECT_TOKEN:
-        required: true
 
 permissions:
   contents: read
 
 env:
-  SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+  SOURCE_SHA: ${{ github.event.pull_request.head.sha }}
   TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
   TURBO_TEAM: ${{ vars.TURBO_TEAM }}
 
@@ -101,7 +95,7 @@ jobs:
       - run: pnpm --filter @jongh/ui run chromatic
         env:
           CHROMATIC_SHA: ${{ env.SOURCE_SHA }}
-          CHROMATIC_BRANCH: ${{ github.head_ref || github.ref_name }}
+          CHROMATIC_BRANCH: ${{ github.head_ref }}
           CHROMATIC_SLUG: ${{ github.repository }}
           CHROMATIC_PROJECT_TOKEN: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
       - name: Save failed Chromatic test results

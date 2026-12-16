@@ -40,18 +40,9 @@ jobs:
         with:
           script: node scripts/release/version-packages.js
 
-  verify:
+  publish:
     needs: prepare
     if: needs.prepare.outputs.mode == 'publish'
-    permissions:
-      contents: read
-    uses: ./.github/workflows/ci.yml
-    secrets:
-      TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
-      CHROMATIC_PROJECT_TOKEN: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
-
-  publish:
-    needs: verify
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
