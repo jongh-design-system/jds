@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "codegen": "panda codegen",
-    "generate:icons": "node scripts/generate-icons.mjs && prettier --write src/icon/generated",
+    "generate:icons": "node scripts/generate-icons.mjs && oxfmt --write src/icon/generated/*",
     "lint": "oxlint --deny-warnings --no-error-on-unmatched-pattern",
     "prepare": "pnpm codegen && pnpm generate:icons",
     "prepack": "pnpm build",

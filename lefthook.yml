@@ -1,0 +1,17 @@
+pre-commit:
+  piped: true
+  jobs:
+    - run: ./check-uppercase.sh {staged_files}
+    - run: pnpm exec oxlint --deny-warnings --no-error-on-unmatched-pattern --fix -- {staged_files}
+      stage_fixed: true
+    - run: pnpm format --write --no-error-on-unmatched-pattern -- {staged_files}
+      stage_fixed: true
+    - run: |
+        filters=$(node --input-type=module -e '
+          import { getStagedPackages } from "./scripts/staged-packages.js"
+          const packages = await getStagedPackages(process.argv.slice(1))
+          console.log(packages.map(name => `--filter=${name}`).join(" "))
+        ' -- {staged_files}) || exit 1
+        if [ -n "$filters" ]; then
+          pnpm exec turbo run check-type $filters
+        fi

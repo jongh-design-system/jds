@@ -71,7 +71,7 @@ function readChangedFiles(repositoryPath, base, head) {
   const tokens = output.split("\0").filter(Boolean)
   const files = []
 
-  for (let index = 0; index < tokens.length; ) {
+  for (let index = 0; index < tokens.length;) {
     const statusToken = tokens[index++]
     const statusCode = statusToken[0]
 

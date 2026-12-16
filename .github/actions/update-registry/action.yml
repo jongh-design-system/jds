@@ -10,7 +10,7 @@ runs:
 
     - name: Format the registry
       shell: bash
-      run: pnpm exec prettier --write registry
+      run: pnpm exec oxfmt --write registry
 
     - name: Commit the registry
       shell: bash
