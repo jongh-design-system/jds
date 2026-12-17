@@ -34,7 +34,8 @@
       "types": "./dist/tokens.stylex.d.ts",
       "import": "./dist/tokens.stylex.js"
     },
-    "./theme/blue.css": "./dist/blue.css",
+    "./theme/default.css": "./dist/default.css",
+    "./theme/orange.css": "./dist/orange.css",
     "./theme/purple.css": "./dist/purple.css",
     "./docs/*": "./dist/docs/*"
   },

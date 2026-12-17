@@ -1,8 +1,12 @@
 import type { Preview, ReactRenderer } from "@storybook/react-vite"
 import { withThemeByClassName } from "@storybook/addon-themes"
+import { getTheme, injectTheme } from "@styled-system/themes"
 import "./index.css"
 
 const preview: Preview = {
+  async beforeAll() {
+    injectTheme(document.documentElement, await getTheme("default"))
+  },
   parameters: {
     controls: {
       matchers: {

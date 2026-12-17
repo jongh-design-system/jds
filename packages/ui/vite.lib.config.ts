@@ -7,6 +7,7 @@ import dts from "vite-plugin-dts"
 
 import { buildDocs } from "./build/docs"
 import { generateStylexTokens } from "./build/stylex/generate"
+import { colorThemes } from "./src/token/color"
 
 export default defineConfig({
   publicDir: false,
@@ -42,7 +43,7 @@ export default defineConfig({
     {
       name: "color-themes",
       async buildStart() {
-        for (const name of ["blue", "purple"]) {
+        for (const name of Object.keys(colorThemes)) {
           const css = await readFile(
             resolve(
               import.meta.dirname,

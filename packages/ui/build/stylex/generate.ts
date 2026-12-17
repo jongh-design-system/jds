@@ -1,8 +1,8 @@
 import { values } from "../../panda/values"
-import { rawColors } from "../../src/token/color"
+import { colors, rawColors } from "../../src/token/color"
 
 const tokenTrees = {
-  colors: [rawColors, values.colors],
+  colors: [rawColors, values.colors, colors.themes.default],
   durations: [values.durations],
   easings: [values.easings],
   fontSizes: [values.fontSizes],

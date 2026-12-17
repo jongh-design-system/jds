@@ -16,7 +16,7 @@ export const rawColors = defineTokens.colors({
         900: { value: "#2a3038" },
         1000: { value: "#1a1c20" },
       },
-      carrot: {
+      orange: {
         100: { value: "#fff2ec" },
         200: { value: "#ffe8db" },
         300: { value: "#ffd5c0" },
@@ -103,7 +103,7 @@ export const rawColors = defineTokens.colors({
         900: { value: "#e9eaec" },
         1000: { value: "#f3f4f5" },
       },
-      carrot: {
+      orange: {
         100: { value: "#31241f" },
         200: { value: "#4b291c" },
         300: { value: "#6b311c" },
