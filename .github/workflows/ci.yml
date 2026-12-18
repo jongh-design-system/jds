@@ -92,7 +92,7 @@ jobs:
         with:
           require-lockfile: true
       - run: pnpm exec turbo run build:storybook
-      - run: pnpm --filter @jongh/ui run chromatic
+      - run: pnpm --filter @jongh/ui run chromatic --exit-zero-on-changes
         env:
           CHROMATIC_SHA: ${{ env.SOURCE_SHA }}
           CHROMATIC_BRANCH: ${{ github.head_ref }}

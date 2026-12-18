@@ -5,9 +5,26 @@
 - 공개 ESM 엔트리: `dist/index.js`
 - 전체 CSS 엔트리: `dist/style.css`
 - 공통 CSS: `dist/base.css`
+- 테마 CSS: `dist/default.css`, `dist/orange.css`, `dist/purple.css`
 - 컴포넌트 CSS: `dist/recipes/<recipe>.css`
 - 번들 외부에 유지하는 런타임: `react`, `react-dom`, `radix-ui`
 - 컴포넌트를 가져오면 공통 CSS와 해당 컴포넌트에서 도달 가능한 recipe CSS만 연결된다.
+
+공통 CSS에는 리셋과 공통 토큰이 포함되고, 브랜드 색상은 테마 CSS에만 정의된다.
+기존 `panda cssgen --splitting`이 공통 토큰과 세 테마를 각각 생성한다.
+`default`는 파란색, `orange`는 주황색, `purple`은 보라색이다.
+
+앱 진입점에서 사용할 테마를 불러오고 `<html>`에 같은 이름을 지정한다.
+
+```tsx
+import "@jongh/ui/theme/default.css"
+```
+
+```html
+<html data-color-theme="default">
+```
+
+다크 모드는 같은 요소에 `class="dark"`를 지정한다.
 
 ## 처리 순서
 
