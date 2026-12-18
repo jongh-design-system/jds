@@ -9,7 +9,9 @@
 </p>
 
 <p align="center">
-  <a href="#가이드"><strong>가이드</strong></a>
+  <a href="#사용-가이드"><strong>사용 가이드</strong></a>
+  &nbsp;·&nbsp;
+  <a href="#ai-에이전트">AI 에이전트</a>
   &nbsp;·&nbsp;
   <a href="https://dev--6683c8acf34b923f7227be4a.chromatic.com/">Storybook ↗</a>
   &nbsp;·&nbsp;
@@ -18,29 +20,27 @@
   <a href="./packages/ui/CHANGELOG.md">변경 이력</a>
 </p>
 
-## 설치
+## 설치 및 사용
 
-React 18 이상을 지원합니다.
+React 18 이상을 사용하는 프로젝트에 `@jongh/ui`를 설치합니다.
 
 ```sh
 pnpm add @jongh/ui
 ```
 
-## 스타일
-
-앱 진입점(`main.tsx` 등)에서 사용할 테마를 불러오고, `<html>`에 같은 테마를 지정합니다.
+앱 진입점(`main.tsx` 등)에서 기본 테마를 불러옵니다.
 
 ```tsx
 import "@jongh/ui/theme/default.css"
 ```
 
+`<html>`의 `data-color-theme`에 테마 이름을 지정합니다.
+
 ```html
 <html data-color-theme="default">
 ```
 
-컴포넌트를 가져올 때 전역 CSS 리셋을 포함한 공통 스타일과 해당 컴포넌트 스타일도 함께 적용됩니다.
-
-## 빠른 시작
+`@jongh/ui`에서 필요한 컴포넌트를 가져와 사용합니다.
 
 ```tsx
 import { Button } from "@jongh/ui"
@@ -50,19 +50,26 @@ export default function App() {
 }
 ```
 
-## 가이드
+## 사용 가이드
 
-설치한 버전에 맞는 토큰, 컴포넌트 API, 사용 예제, 화면 패턴을 패키지에 포함된 가이드에서 확인할 수 있습니다.
+`@jongh/ui`를 설치하면 해당 버전의 사용 가이드가 함께 제공됩니다. 아래 파일을 열면 컴포넌트별 API와 예제, 디자인 토큰, 화면 패턴을 확인할 수 있습니다.
 
 ```text
 node_modules/@jongh/ui/dist/docs/index.md
 ```
 
-AI 코딩 도구에도 이 파일을 참조하도록 안내할 수 있습니다.
+## AI 에이전트
+
+AI 에이전트가 설치된 버전의 가이드를 참고하도록 프로젝트의 `AGENTS.md` 또는 `CLAUDE.md`에 다음 내용을 추가하세요.
+
+```md
+@jongh/ui로 UI를 구현하거나 수정할 때는 `node_modules/@jongh/ui/dist/docs/index.md`를 먼저 읽으세요.
+목차에서 작업에 필요한 문서를 열고 해당 API와 예제를 참고하세요.
+```
 
 ## 테마
 
-테마 CSS를 불러온 다음 `<html>`의 `data-color-theme` 속성으로 테마를 선택합니다. 기본 테마인 Default는 파란색을 사용합니다.
+테마를 바꾸려면 CSS 파일과 `data-color-theme` 값을 함께 변경하세요.
 
 | 테마       | CSS                                    | 테마 선택                           |
 | ---------- | -------------------------------------- | ----------------------------------- |
