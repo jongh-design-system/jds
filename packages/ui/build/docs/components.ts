@@ -13,6 +13,7 @@ type Style = Partial<ComponentGuideSchema> & {
   defaultVariants?: Record<string, unknown>
 }
 const styles: Record<string, Style> = { ...recipes, ...slotRecipes }
+const componentName = /^[A-Z]/
 
 function componentStyle(
   file: ts.SourceFile,
@@ -152,9 +153,10 @@ export function createComponentGuide(uiRoot: string) {
       exported.flags & ts.SymbolFlags.Alias
         ? checker.getAliasedSymbol(exported)
         : exported
-    publicNames.set(symbol, exported.getName())
+    const name = exported.getName()
+    publicNames.set(symbol, name)
     const declaration = symbol.valueDeclaration
-    if (!declaration) continue
+    if (!declaration || !componentName.test(name)) continue
     const file = declaration.getSourceFile()
     const location = relative(join(uiRoot, "src"), file.fileName).split(sep)
     if (
@@ -162,7 +164,6 @@ export function createComponentGuide(uiRoot: string) {
       !(location[0] === "icon" && location[1] !== "generated")
     )
       continue
-    const name = exported.getName()
     const diagnostics = program.getSemanticDiagnostics(file)
     if (diagnostics.length)
       throw new Error(
@@ -180,7 +181,7 @@ export function createComponentGuide(uiRoot: string) {
           member.flags & ts.SymbolFlags.Alias
             ? checker.getAliasedSymbol(member)
             : member
-        if (!part.valueDeclaration) continue
+        if (!part.valueDeclaration || !componentName.test(member.name)) continue
         const props = componentProps(
           checker,
           part,

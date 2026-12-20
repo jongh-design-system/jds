@@ -12,6 +12,7 @@ import { selectRecipe } from "./component/select/style"
 import { sliderRecipe } from "./component/slider/style"
 import { tabsRecipe } from "./component/tabs/style"
 import { textfieldRecipe } from "./component/textfield/style"
+import { toastRecipe } from "./component/toast/style"
 import { layoutRecipeBase } from "./layout"
 
 export const layoutRecipe = defineRecipe({
@@ -32,4 +33,5 @@ export const slotRecipes = {
   sliderRecipe,
   tabsRecipe,
   textfieldRecipe,
+  toastRecipe,
 }
