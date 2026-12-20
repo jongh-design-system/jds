@@ -16,8 +16,6 @@ export const tabsRecipe = defineSlotRecipe({
       alignItems: "center",
       overflowX: "auto",
       bg: "bg.layer",
-      borderBottomWidth: "[1px]",
-      borderColor: "stroke.neutral.muted",
       scrollbarWidth: "[none]",
 
       "&::-webkit-scrollbar": {
@@ -31,9 +29,7 @@ export const tabsRecipe = defineSlotRecipe({
       justifyContent: "center",
       minH: "[2.5rem]",
       whiteSpace: "nowrap",
-      px: "2.5",
       py: "2.5",
-      color: "fg.neutral.subtle",
       textStyle: "t4.bold",
       outline: "2px solid transparent",
       outlineOffset: "[-2px]",
@@ -60,8 +56,6 @@ export const tabsRecipe = defineSlotRecipe({
       bottom: "[0]",
       left: "[var(--tabs-indicator-left)]",
       w: "[var(--tabs-indicator-width)]",
-      h: "[2px]",
-      bg: "fg.neutral",
       pointerEvents: "none",
       transitionProperty: "[left,width]",
       transitionDuration: "d4",
@@ -70,5 +64,43 @@ export const tabsRecipe = defineSlotRecipe({
     content: {
       mt: "2",
     },
+  },
+  variants: {
+    variant: {
+      line: {
+        list: {
+          color: "fg.neutral.subtle",
+          borderBottomWidth: "[1px]",
+          borderColor: "stroke.neutral.muted",
+        },
+        trigger: {
+          px: "2.5",
+        },
+        indicator: {
+          h: "[2px]",
+          bg: "fg.neutral",
+        },
+      },
+      pill: {
+        list: {
+          gap: "1",
+          color: "fg.neutral.muted",
+          isolation: "isolate",
+        },
+        trigger: {
+          px: "4",
+          rounded: "full",
+          zIndex: "1",
+        },
+        indicator: {
+          h: "[100%]",
+          bg: "bg.transparent.selected",
+          rounded: "full",
+        },
+      },
+    },
+  },
+  defaultVariants: {
+    variant: "line",
   },
 })

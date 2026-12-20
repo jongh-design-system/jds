@@ -7,7 +7,8 @@ import * as Tabs from "@/component/tabs"
 const meta = {
   title: "Base/Tabs",
   tags: ["autodocs"],
-} satisfies Meta<typeof Tabs>
+  component: Tabs.Root,
+} satisfies Meta<typeof Tabs.Root>
 
 export default meta
 type Story = StoryObj<typeof meta>
@@ -54,6 +55,14 @@ export const Primary: Story = {
     await user.keyboard("{ArrowLeft}")
     expect(document.activeElement).toBe(canvas.getByText("Tab 1"))
   },
+}
+
+export const Pill: Story = {
+  args: {
+    variant: "pill",
+    defaultValue: "1",
+  },
+  render: Primary.render,
 }
 
 // 제어 컴포넌트 예시
