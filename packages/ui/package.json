@@ -1,6 +1,6 @@
 {
   "name": "@jongh/ui",
-  "version": "5.20261208.1",
+  "version": "6.20261220.1",
   "private": false,
   "description": "Headless UI components for React",
   "type": "module",
