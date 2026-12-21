@@ -228,6 +228,7 @@ export default defineConfig({
     react(),
     dts({
       bundleTypes: {
+        extractorConfig: { compiler: { skipLibCheck: true } },
         // The TS 6 alias lacks lib.*.d.ts files, so use API Extractor's own libs.
         invokeOptions: { typescriptCompilerFolder: undefined },
       },
