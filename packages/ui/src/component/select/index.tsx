@@ -7,6 +7,9 @@ import {
   forwardRef,
 } from "react"
 
+import IconChevronDownLine from "@/icon/generated/IconChevronDownLine"
+import { Icon } from "@/icon/Icon"
+
 const { withContext, withRootProvider } = createStyleContext(selectRecipe)
 
 const BaseTrigger = forwardRef<
@@ -15,7 +18,9 @@ const BaseTrigger = forwardRef<
 >(({ children, ...props }, ref) => (
   <SelectPrimitive.Trigger ref={ref} {...props}>
     {children}
-    <SelectPrimitive.Icon asChild></SelectPrimitive.Icon>
+    <SelectPrimitive.Icon asChild>
+      <Icon svg={IconChevronDownLine} size={16} />
+    </SelectPrimitive.Icon>
   </SelectPrimitive.Trigger>
 ))
 
