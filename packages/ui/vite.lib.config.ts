@@ -69,7 +69,13 @@ export default defineConfig({
         // Shared CSS
         let baseCss = "@layer reset, base, tokens, recipes, utilities;\n"
 
-        for (const name of ["reset", "global", "tokens", "utilities"]) {
+        for (const name of [
+          "layers",
+          "reset",
+          "global",
+          "tokens",
+          "utilities",
+        ]) {
           const fileName = resolve(
             import.meta.dirname,
             `styled-system/styles/${name}.css`,
