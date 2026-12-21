@@ -1,7 +1,7 @@
 import { cx } from "@styled-system/css"
 import { splitCssProps } from "@styled-system/jsx"
 import { layoutRecipe } from "@styled-system/recipes"
-import type { Properties } from "@styled-system/types/csstype"
+import type { Properties } from "csstype"
 import { Primitive } from "radix-ui/internal"
 import type { ComponentPropsWithoutRef, ComponentRef, ReactNode } from "react"
 import { forwardRef } from "react"

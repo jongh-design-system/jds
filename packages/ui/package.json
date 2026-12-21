@@ -40,6 +40,7 @@
     "./docs/*": "./dist/docs/*"
   },
   "dependencies": {
+    "csstype": "^3.2.3",
     "radix-ui": "^1.1.2"
   },
   "devDependencies": {

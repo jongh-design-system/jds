@@ -1,5 +1,5 @@
-import type { Properties } from "@styled-system/types/csstype"
-import type { UtilityValues } from "@styled-system/types/prop-type"
+import type { ColorToken, SpacingToken } from "@styled-system/tokens"
+import type { Properties } from "csstype"
 import type { CSSProperties } from "react"
 
 export const breakpoints = {
@@ -17,13 +17,14 @@ type CssValue<Property extends keyof Properties> = NonNullable<
   Properties[Property]
 >
 type PositiveSpacingValue<Property extends keyof Properties> =
-  | Exclude<UtilityValues["padding"], `-${string}`>
+  | Exclude<SpacingToken, `-${string}`>
   | CssValue<Property>
 type MarginValue<Property extends keyof Properties> =
-  | UtilityValues["margin"]
+  | SpacingToken
+  | "auto"
   | CssValue<Property>
 type LayoutColor = Exclude<
-  UtilityValues["color"],
+  ColorToken,
   `palette.${string}` | `colorPalette${string}`
 >
 
