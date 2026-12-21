@@ -1,4 +1,4 @@
-import { createStyleContext } from "@styled-system/jsx"
+import { createSlotRecipeContext } from "@styled-system/jsx"
 import { selectRecipe } from "@styled-system/recipes"
 import { Select as SelectPrimitive } from "radix-ui"
 import {
@@ -7,7 +7,7 @@ import {
   forwardRef,
 } from "react"
 
-const { withContext, withRootProvider } = createStyleContext(selectRecipe)
+const { withContext, withRootProvider } = createSlotRecipeContext(selectRecipe)
 
 const BaseTrigger = forwardRef<
   ElementRef<typeof SelectPrimitive.Trigger>,

@@ -1,4 +1,4 @@
-import type { ColorToken, SpacingToken } from "@styled-system/tokens"
+import type { ColorToken, SpacingToken } from "@styled-system/types"
 import type { Properties } from "csstype"
 import type { CSSProperties } from "react"
 
