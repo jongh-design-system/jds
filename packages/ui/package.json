@@ -1,6 +1,6 @@
 {
   "name": "@jongh/ui",
-  "version": "6.20261220.1",
+  "version": "6.20261221.1",
   "private": false,
   "description": "Headless UI components for React",
   "type": "module",
@@ -41,7 +41,7 @@
   },
   "dependencies": {
     "csstype": "^3.2.3",
-    "radix-ui": "^1.1.2"
+    "radix-ui": "^1.9.0"
   },
   "devDependencies": {
     "@chromatic-com/storybook": "5.1.1",
