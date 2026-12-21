@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
+import { expect, within } from "storybook/test"
 
 import * as Select from "@/component/select"
 
@@ -31,5 +32,11 @@ export const Primary: Story = {
         </Select.Root>
       </div>
     )
+  },
+  play: async ({ canvasElement }) => {
+    const trigger = within(canvasElement).getByRole("combobox")
+
+    await expect(trigger).toHaveTextContent("Select a fruit")
+    await expect(trigger.querySelector("svg")).toBeVisible()
   },
 }
