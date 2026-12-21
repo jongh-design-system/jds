@@ -3,6 +3,7 @@ packages:
   - "packages/*"
   - "app/*"
   - "configs/*"
+  - "tests/*"
 
 catalog:
   "@pandacss/dev": ^1
