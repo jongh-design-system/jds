@@ -1,8 +1,8 @@
-import { createStyleContext } from "@styled-system/jsx"
+import { createSlotRecipeContext } from "@styled-system/jsx"
 import { avatarRecipe } from "@styled-system/recipes"
 import { Avatar as AvatarPrimitive } from "radix-ui"
 
-const { withContext, withProvider } = createStyleContext(avatarRecipe)
+const { withContext, withProvider } = createSlotRecipeContext(avatarRecipe)
 
 export const Root = withProvider(AvatarPrimitive.Root, "root")
 

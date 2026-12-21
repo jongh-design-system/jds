@@ -32,12 +32,12 @@ export const gradients = defineSemanticTokens.gradients({
         description: "반짝이는 것처럼 느껴지는 배경에 쓰이는 ai 컬러입니다.",
         value: {
           base: {
-            type: "linear",
+            type: "linear" as const,
             placement: "88deg",
             stops: ["#fef6f7 0%", "#fef0e7 80%", "#f9f7f5 100%"],
           },
           _dark: {
-            type: "linear",
+            type: "linear" as const,
             placement: "88deg",
             stops: ["#2d252d 0%", "#3a312b 80%", "#333232 100%"],
           },
@@ -48,12 +48,12 @@ export const gradients = defineSemanticTokens.gradients({
           "반짝이는 것처럼 느껴지는 배경에 쓰이는 ai 컬러의 pressed컬러입니다.",
         value: {
           base: {
-            type: "linear",
+            type: "linear" as const,
             placement: "88deg",
             stops: ["#fbf0f2 0%", "#ffe8db 80%", "#f5f2ef 100%"],
           },
           _dark: {
-            type: "linear",
+            type: "linear" as const,
             placement: "88deg",
             stops: ["#3e333e 0%", "#51453e 80%", "#434242 100%"],
           },
@@ -68,12 +68,12 @@ export const gradients = defineSemanticTokens.gradients({
           "아이콘 및 shape 영역에서 AI 기능을 표현할 때 사용하는 컬러입니다.",
         value: {
           base: {
-            type: "linear",
+            type: "linear" as const,
             placement: "90deg",
             stops: ["#ff6600 20%", "#d25aca 100%"],
           },
           _dark: {
-            type: "linear",
+            type: "linear" as const,
             placement: "90deg",
             stops: ["#ff6600 20%", "#d25aca 100%"],
           },
@@ -82,12 +82,12 @@ export const gradients = defineSemanticTokens.gradients({
       pressed: {
         value: {
           base: {
-            type: "linear",
+            type: "linear" as const,
             placement: "90deg",
             stops: ["#e14f00 20%", "#ae58bf 100%"],
           },
           _dark: {
-            type: "linear",
+            type: "linear" as const,
             placement: "90deg",
             stops: ["#ff9e65 20%", "#e89bee 100%"],
           },
@@ -100,7 +100,7 @@ export const gradients = defineSemanticTokens.gradients({
       description: "Skeleton AI shimmer",
       value: {
         base: {
-          type: "linear",
+          type: "linear" as const,
           placement: "90deg",
           stops: [
             "#fff9f500 0%",
@@ -110,7 +110,7 @@ export const gradients = defineSemanticTokens.gradients({
           ],
         },
         _dark: {
-          type: "linear",
+          type: "linear" as const,
           placement: "90deg",
           stops: [
             "#fff9f500 0%",
@@ -125,7 +125,7 @@ export const gradients = defineSemanticTokens.gradients({
       description: "Skeleton shimmer",
       value: {
         base: {
-          type: "linear",
+          type: "linear" as const,
           placement: "90deg",
           stops: [
             "#ffffff00 0%",
@@ -135,7 +135,7 @@ export const gradients = defineSemanticTokens.gradients({
           ],
         },
         _dark: {
-          type: "linear",
+          type: "linear" as const,
           placement: "90deg",
           stops: [
             "#ffffff00 0%",

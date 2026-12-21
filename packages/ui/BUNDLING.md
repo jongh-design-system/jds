@@ -94,8 +94,9 @@ src/icon/generated/IconChevronDownLine.tsx
 6. 각 recipe CSS를 `dist/recipes/<recipe>.css`로 한 번만 생성한다.
 7. 컴포넌트 청크의 `"use client"` 다음에 `base.css`와 recipe CSS import를 삽입한다.
 
-`base.css`는 Panda가 생성한 reset, global, token, utility CSS를 합쳐 빌드마다
-한 번 생성한다.
+`base.css`에는 Panda가 생성한 `layers.css`를 먼저 넣고 reset, global, token,
+utility CSS를 합친다. `layers.css`가 recipe 내부의 레이어 순서를 선언하므로
+컴포넌트 CSS를 가져오는 순서가 달라져도 우선순위가 유지된다.
 
 Accordion의 산출물 관계:
 

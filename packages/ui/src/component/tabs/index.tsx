@@ -1,6 +1,6 @@
 "use client"
 
-import { createStyleContext } from "@styled-system/jsx"
+import { createSlotRecipeContext } from "@styled-system/jsx"
 import { tabsRecipe } from "@styled-system/recipes"
 import { Tabs as TabsPrimitive } from "radix-ui"
 import {
@@ -13,7 +13,7 @@ import {
   useState,
 } from "react"
 
-const { withContext, withProvider } = createStyleContext(tabsRecipe)
+const { withContext, withProvider } = createSlotRecipeContext(tabsRecipe)
 
 export const Root = withProvider(TabsPrimitive.Root, "root")
 

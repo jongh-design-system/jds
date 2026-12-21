@@ -1,4 +1,4 @@
-import { createStyleContext } from "@styled-system/jsx"
+import { createSlotRecipeContext } from "@styled-system/jsx"
 import { accordionRecipe } from "@styled-system/recipes"
 import { Accordion as AccordionPrimitive } from "radix-ui"
 import { type ComponentPropsWithoutRef, ElementRef, forwardRef } from "react"
@@ -6,7 +6,7 @@ import { type ComponentPropsWithoutRef, ElementRef, forwardRef } from "react"
 import IconChevronDownLine from "@/icon/generated/IconChevronDownLine"
 import { Icon } from "@/icon/Icon"
 
-const { withContext, withProvider } = createStyleContext(accordionRecipe)
+const { withContext, withProvider } = createSlotRecipeContext(accordionRecipe)
 
 export const Root = withProvider(AccordionPrimitive.Root, "root")
 

@@ -21,6 +21,10 @@
     "test:unit": {},
     "test:browser": {
       "passThroughEnv": ["PLAYWRIGHT_BROWSERS_PATH"]
+    },
+    "ui-consumer#test:consumer": {
+      "dependsOn": ["build"],
+      "passThroughEnv": ["PLAYWRIGHT_BROWSERS_PATH"]
     }
   }
 }

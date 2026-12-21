@@ -8,10 +8,11 @@ import { colorThemes, rawColors } from "./src/token/color"
 export default defineConfig({
   preflight: true,
   minify: true,
-  presets: [],
+  presets: ["@pandacss/preset-base"],
   jsxFramework: "react",
   include: ["./src/**/*.{js,jsx,ts,tsx}", "./src/stories/*.{js,jsx,ts,tsx}"],
   outdir: "styled-system",
+  outExtension: "mjs",
   strictPropertyValues: true,
   strictTokens: true,
   conditions: {
@@ -22,26 +23,32 @@ export default defineConfig({
       ]),
     ),
   },
-  hooks: {
-    "codegen:prepare": ({ artifacts }) =>
-      artifacts.map((artifact) => {
-        if (artifact.id !== "themes" && artifact.id !== "types-conditions") {
-          return artifact
-        }
+  plugins: [
+    {
+      name: "color-theme-attribute",
+      hooks: {
+        "codegen:prepare": ({ artifacts }) =>
+          artifacts.map((artifact) => {
+            if (
+              artifact.id !== "themes" &&
+              artifact.id !== "types-conditions"
+            ) {
+              return artifact
+            }
 
-        return {
-          ...artifact,
-          files: artifact.files.map((file) => ({
-            ...file,
-            code: file.code
-              ?.replaceAll("data-panda-theme", "data-color-theme") //pandacss 네이밍 대신 중립적으로 변경
-              .replaceAll("pandaTheme", "colorTheme"),
-          })),
-        }
-      }),
-    "cssgen:done": ({ content }) =>
-      content.replaceAll("data-panda-theme", "data-color-theme"),
-  },
+            return {
+              ...artifact,
+              files: artifact.files.map((file) => ({
+                ...file,
+                code: file.code
+                  ?.replaceAll("data-panda-theme", "data-color-theme") //pandacss 네이밍 대신 중립적으로 변경
+                  .replaceAll("pandaTheme", "colorTheme"),
+              })),
+            }
+          }),
+      },
+    },
+  ],
   globalCss: {
     ":root": {
       "--breakpoint-active": "base",

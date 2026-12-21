@@ -63,6 +63,9 @@ jobs:
           require-lockfile: true
       - name: Run UI component tests
         run: pnpm exec turbo run test:browser -- --browser.name=${{ matrix.browser }}
+      - name: Run UI consumer tests
+        if: matrix.browser == 'chromium'
+        run: pnpm exec turbo run test:consumer
 
   build:
     name: Build workspace

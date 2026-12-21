@@ -1,4 +1,4 @@
-import type { ColorToken } from "@styled-system/tokens"
+import type { ColorToken } from "@styled-system/types"
 import type { ComponentPropsWithoutRef, ComponentType } from "react"
 
 type SvgProps = ComponentPropsWithoutRef<"svg">

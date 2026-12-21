@@ -1,8 +1,8 @@
-import { createStyleContext } from "@styled-system/jsx"
+import { createSlotRecipeContext } from "@styled-system/jsx"
 import { sliderRecipe } from "@styled-system/recipes"
 import { Slider as SliderPrimitive } from "radix-ui"
 
-const { withContext, withProvider } = createStyleContext(sliderRecipe)
+const { withContext, withProvider } = createSlotRecipeContext(sliderRecipe)
 
 export const Root = withProvider(SliderPrimitive.Root, "root")
 

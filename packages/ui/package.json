@@ -40,6 +40,7 @@
     "./docs/*": "./dist/docs/*"
   },
   "dependencies": {
+    "csstype": "^3.2.3",
     "radix-ui": "^1.9.0"
   },
   "devDependencies": {
@@ -48,6 +49,7 @@
     "@jongh/tsconfig": "workspace:*",
     "@microsoft/api-extractor": "7.61.0",
     "@pandacss/dev": "catalog:",
+    "@pandacss/preset-base": "2.7.0",
     "@stylexjs/stylex": "^0.19.0",
     "@storybook/addon-a11y": "10.5.10",
     "@storybook/addon-docs": "10.5.10",

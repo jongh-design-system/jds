@@ -1,6 +1,6 @@
 "use client"
 
-import { createStyleContext } from "@styled-system/jsx"
+import { createSlotRecipeContext } from "@styled-system/jsx"
 import { toastRecipe } from "@styled-system/recipes"
 import { type ComponentPropsWithoutRef, forwardRef } from "react"
 
@@ -17,7 +17,7 @@ export {
 } from "./manager"
 export { Portal, useToastManager } from "./primitive"
 
-const { withRootProvider, withContext } = createStyleContext(toastRecipe)
+const { withRootProvider, withContext } = createSlotRecipeContext(toastRecipe)
 
 export const Provider = withRootProvider(ToastPrimitive.Provider)
 

@@ -1,5 +1,5 @@
 import { css } from "@styled-system/css"
-import { createStyleContext } from "@styled-system/jsx"
+import { createSlotRecipeContext } from "@styled-system/jsx"
 import { dialogRecipe } from "@styled-system/recipes"
 import { Dialog } from "radix-ui"
 import { forwardRef } from "react"
@@ -7,7 +7,7 @@ import { forwardRef } from "react"
 import IconXLine from "@/icon/generated/IconXLine"
 import { Icon } from "@/icon/Icon"
 
-const { withContext, withRootProvider } = createStyleContext(dialogRecipe)
+const { withContext, withRootProvider } = createSlotRecipeContext(dialogRecipe)
 
 export const Root = withRootProvider(Dialog.Root)
 
