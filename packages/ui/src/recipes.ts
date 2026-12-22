@@ -8,6 +8,7 @@ import { calendarRecipe } from "./component/calendar/style"
 import { centerRecipe } from "./component/center/style"
 import { checkboxRecipe } from "./component/checkbox/style"
 import { dialogRecipe } from "./component/dialog/style"
+import { popoverRecipe } from "./component/popover/style"
 import { selectRecipe } from "./component/select/style"
 import { sliderRecipe } from "./component/slider/style"
 import { spinnerRecipe } from "./component/spinner/style"
@@ -36,6 +37,7 @@ export const slotRecipes = {
   calendarRecipe,
   checkboxRecipe,
   dialogRecipe,
+  popoverRecipe,
   selectRecipe,
   sliderRecipe,
   tabsRecipe,
