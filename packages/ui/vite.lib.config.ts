@@ -2,8 +2,8 @@ import { readFile } from "node:fs/promises"
 import { posix, resolve } from "node:path"
 
 import react from "@vitejs/plugin-react"
+import { dts } from "rolldown-plugin-dts"
 import { defineConfig } from "vite"
-import dts from "vite-plugin-dts"
 
 import { buildDocs } from "./build/docs"
 import { generateStylexTokens } from "./build/stylex/generate"
@@ -226,18 +226,14 @@ export default defineConfig({
       },
     },
     react(),
+    // Handle declarations before Vite strips their type-only exports.
     dts({
-      bundleTypes: {
-        extractorConfig: { compiler: { skipLibCheck: true } },
-        // The TS 6 alias lacks lib.*.d.ts files, so use API Extractor's own libs.
-        invokeOptions: { typescriptCompilerFolder: undefined },
-      },
-      // Panda augments authoring APIs in global.d.ts; consumers only need the component types.
-      exclude: ["src/**/*.stories.tsx", "styled-system/types/global.d.ts"],
-      entryRoot: ".",
-      copyDtsFiles: true,
-      include: ["src", "styled-system/**/*.d.ts"],
-    }),
+      entry: "src/index.ts",
+      tsconfig: "tsconfig.build.json",
+      generator: "tsgo",
+      tsgo: { moduleUrl: import.meta.resolve("@typescript/native") },
+      typecheck: true,
+    }).map((plugin) => ({ ...plugin, enforce: "pre" as const })),
   ],
   build: {
     cssCodeSplit: true,
@@ -254,6 +250,7 @@ export default defineConfig({
         style: resolve(import.meta.dirname, "styled-system/styles.css"),
       },
       external: [
+        "csstype",
         "react",
         "react-dom",
         /^react\//,
@@ -297,12 +294,16 @@ export default defineConfig({
               test(id) {
                 const normalizedId = id.replaceAll("\\", "/").split("?", 1)[0]
 
-                return normalizedId.includes("/src/icon/")
+                return (
+                  !normalizedId.endsWith(".d.ts") &&
+                  normalizedId.includes("/src/icon/")
+                )
               },
             },
             {
               name(id: string) {
                 const normalizedId = id.replaceAll("\\", "/").split("?", 1)[0]
+                if (normalizedId.endsWith(".d.ts")) return null
 
                 const componentModule = normalizedId.match(
                   /\/src\/component\/([^/]+)\//,
