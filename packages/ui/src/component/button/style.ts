@@ -96,7 +96,8 @@ export const buttonRecipe = defineRecipe({
       },
       outline: {
         bg: "bg.layer",
-        border: "[1px_solid]",
+        borderWidth: "[1px]",
+        borderStyle: "solid",
         borderColor: "stroke.neutral.weak",
         color: "fg.neutral",
         _enabled: {
