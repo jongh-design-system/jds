@@ -14,6 +14,7 @@ import { spinnerRecipe } from "./component/spinner/style"
 import { tabsRecipe } from "./component/tabs/style"
 import { textfieldRecipe } from "./component/textfield/style"
 import { toastRecipe } from "./component/toast/style"
+import { tooltipRecipe } from "./component/tooltip/style"
 import { layoutRecipeBase } from "./layout"
 
 export const layoutRecipe = defineRecipe({
@@ -40,4 +41,5 @@ export const slotRecipes = {
   tabsRecipe,
   textfieldRecipe,
   toastRecipe,
+  tooltipRecipe,
 }
