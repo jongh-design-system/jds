@@ -74,6 +74,9 @@ export default defineConfig({
   theme: {
     extend: {
       keyframes: {
+        spinnerRotate: {
+          to: { transform: "rotate(360deg)" },
+        },
         "accordion-down_radix": {
           from: { height: "[0]" },
           to: { height: "var(--radix-accordion-content-height)" },

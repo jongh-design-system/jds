@@ -40,7 +40,8 @@ export const dialogRecipe = defineSlotRecipe({
     content: {
       bg: "bg.layer.floating",
       color: "fg.neutral",
-      border: "[1px_solid]",
+      borderWidth: "[1px]",
+      borderStyle: "solid",
       borderColor: "stroke.neutral.weak",
       borderRadius: "r1_5",
       position: "fixed",

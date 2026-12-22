@@ -10,6 +10,7 @@ import { checkboxRecipe } from "./component/checkbox/style"
 import { dialogRecipe } from "./component/dialog/style"
 import { selectRecipe } from "./component/select/style"
 import { sliderRecipe } from "./component/slider/style"
+import { spinnerRecipe } from "./component/spinner/style"
 import { tabsRecipe } from "./component/tabs/style"
 import { textfieldRecipe } from "./component/textfield/style"
 import { toastRecipe } from "./component/toast/style"
@@ -20,7 +21,12 @@ export const layoutRecipe = defineRecipe({
   base: layoutRecipeBase,
 })
 
-export const recipes = { buttonRecipe, centerRecipe, layoutRecipe }
+export const recipes = {
+  buttonRecipe,
+  centerRecipe,
+  layoutRecipe,
+  spinnerRecipe,
+}
 
 export const slotRecipes = {
   accordionRecipe,
