@@ -1,10 +1,11 @@
 import { relative } from "node:path"
 
-import ts from "typescript"
+import * as ast from "@typescript/native/ast"
+import * as ts from "@typescript/native/sync"
 
 import type { ComponentGuide } from "./data"
 
-function symbolFor(checker: ts.TypeChecker, node: ts.Node) {
+function symbolFor(checker: ts.Checker, node: ast.Node) {
   const symbol = checker.getSymbolAtLocation(node)
   return symbol && symbol.flags & ts.SymbolFlags.Alias
     ? checker.getAliasedSymbol(symbol)
@@ -12,59 +13,62 @@ function symbolFor(checker: ts.TypeChecker, node: ts.Node) {
 }
 
 function storyObject(
-  expression: ts.Expression,
-  checker: ts.TypeChecker,
-): ts.ObjectLiteralExpression | undefined {
+  expression: ast.Expression,
+  checker: ts.Checker,
+): ast.ObjectLiteralExpression | undefined {
   while (
-    ts.isSatisfiesExpression(expression) ||
-    ts.isAsExpression(expression) ||
-    ts.isParenthesizedExpression(expression)
+    ast.isSatisfiesExpression(expression) ||
+    ast.isAsExpression(expression) ||
+    ast.isParenthesizedExpression(expression)
   )
     expression = expression.expression
-  if (ts.isIdentifier(expression)) {
-    const decl = symbolFor(checker, expression)?.valueDeclaration
+  if (ast.isIdentifier(expression)) {
+    const decl = symbolFor(checker, expression)?.valueDeclaration?.resolve()
     if (
       decl &&
-      ts.isVariableDeclaration(decl) &&
+      ast.isVariableDeclaration(decl) &&
       decl.initializer &&
-      !ts.isIdentifier(decl.initializer)
+      !ast.isIdentifier(decl.initializer)
     )
       return storyObject(decl.initializer, checker)
   }
-  return ts.isObjectLiteralExpression(expression) ? expression : undefined
+  return ast.isObjectLiteralExpression(expression) ? expression : undefined
 }
 
-function property(object: ts.ObjectLiteralExpression, name: string) {
-  const node = object.properties.find((prop) => prop.name?.getText() === name)
-  return node && ts.isPropertyAssignment(node) ? node.initializer : undefined
+function property(object: ast.ObjectLiteralExpression, name: string) {
+  for (const prop of object.properties) {
+    if (ast.isPropertyAssignment(prop) && prop.name.getText() === name)
+      return prop.initializer
+  }
 }
 
 // Keep local helpers and imports used by the rendered example. Storybook play functions are separate.
 function exampleSetup(
-  nodes: ts.Node[],
-  file: ts.SourceFile,
-  checker: ts.TypeChecker,
+  nodes: ast.Node[],
+  file: ast.SourceFile,
+  checker: ts.Checker,
   publicNames: Map<ts.Symbol, string>,
   rendered: Set<string>,
   internalImports: Set<string>,
   uiRoot: string,
 ) {
-  const statements = new Set<ts.Node>()
-  function visit(node: ts.Node) {
-    if (ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) {
-      let tag: ts.Node = node.tagName
-      while (ts.isPropertyAccessExpression(tag)) tag = tag.expression
+  const statements = new Set<ast.Node>()
+  function visit(node: ast.Node) {
+    if (ast.isJsxOpeningElement(node) || ast.isJsxSelfClosingElement(node)) {
+      let tag: ast.Node = node.tagName
+      while (ast.isPropertyAccessExpression(tag)) tag = tag.expression
       const symbol = symbolFor(checker, tag)
       const name = symbol && publicNames.get(symbol)
       if (name) rendered.add(name)
     }
-    if (ts.isIdentifier(node)) {
-      const symbol = ts.isShorthandPropertyAssignment(node.parent)
+    if (ast.isIdentifier(node)) {
+      const symbol = ast.isShorthandPropertyAssignment(node.parent)
         ? checker.getShorthandAssignmentValueSymbol(node.parent)
         : checker.getSymbolAtLocation(node)
-      for (const declaration of symbol?.declarations ?? []) {
-        if (declaration.getSourceFile() !== file) continue
-        let top: ts.Node = declaration
+      for (const handle of symbol?.declarations ?? []) {
+        const declaration = handle.resolve()
+        if (declaration?.getSourceFile() !== file) continue
+        let top: ast.Node = declaration
         while (top.parent && top.parent !== file) top = top.parent
         if (
           statements.has(top) ||
@@ -72,29 +76,29 @@ function exampleSetup(
         )
           continue
         if (
-          !ts.isImportDeclaration(top) &&
-          !ts.isVariableStatement(top) &&
-          !ts.isFunctionDeclaration(top) &&
-          !ts.isTypeAliasDeclaration(top) &&
-          !ts.isInterfaceDeclaration(top)
+          !ast.isImportDeclaration(top) &&
+          !ast.isVariableStatement(top) &&
+          !ast.isFunctionDeclaration(top) &&
+          !ast.isTypeAliasDeclaration(top) &&
+          !ast.isInterfaceDeclaration(top)
         )
           continue
         statements.add(top)
-        if (!ts.isImportDeclaration(top)) ts.forEachChild(top, visit)
+        if (!ast.isImportDeclaration(top)) top.forEachChild(visit)
       }
     }
-    ts.forEachChild(node, visit)
+    node.forEachChild(visit)
   }
   nodes.forEach(visit)
   return [...statements]
     .sort((a, b) => a.pos - b.pos)
     .map((node) => {
-      if (!ts.isImportDeclaration(node) || !node.importClause)
+      if (!ast.isImportDeclaration(node) || !node.importClause)
         return node.getText(file)
       const bindings = node.importClause.namedBindings
-      const names: ts.Identifier[] = []
+      const names: ast.Identifier[] = []
       if (node.importClause.name) names.push(node.importClause.name)
-      if (bindings && ts.isNamespaceImport(bindings)) names.push(bindings.name)
+      if (bindings && ast.isNamespaceImport(bindings)) names.push(bindings.name)
       else if (bindings)
         names.push(...bindings.elements.map((element) => element.name))
       const specifiers = []
@@ -103,15 +107,15 @@ function exampleSetup(
         const exported = symbol && publicNames.get(symbol)
         if (!exported) {
           const module = checker.getSymbolAtLocation(node.moduleSpecifier)
-          const source = module?.declarations?.[0]?.getSourceFile()
+          const source = module?.declarations[0]?.resolve()?.getSourceFile()
           if (source && source.fileName.startsWith(uiRoot + "/")) {
-            internalImports.add((node.moduleSpecifier as ts.StringLiteral).text)
+            internalImports.add(
+              (node.moduleSpecifier as ast.StringLiteral).text,
+            )
           }
           return node.getText(file)
         }
-        const typeOnly =
-          node.importClause.isTypeOnly ||
-          (ts.isImportSpecifier(name.parent) && name.parent.isTypeOnly)
+        const typeOnly = ast.isTypeOnlyImportDeclaration(name.parent)
         specifiers.push(
           (typeOnly ? "type " : "") +
             (name.text === exported ? exported : exported + " as " + name.text),
@@ -124,18 +128,18 @@ function exampleSetup(
 export function addStoryExamples(
   guide: ComponentGuide,
   publicNames: Map<ts.Symbol, string>,
-  checker: ts.TypeChecker,
-  files: ts.SourceFile[],
+  checker: ts.Checker,
+  files: ast.SourceFile[],
   uiRoot: string,
 ) {
   for (const file of files) {
-    const assignment = file.statements.find(ts.isExportAssignment)
+    const assignment = file.statements.find(ast.isExportAssignment)
     if (!assignment) continue
     const meta = storyObject(assignment.expression, checker)
     if (!meta) continue
     const component = property(meta, "component")
     const owners = new Set<string>()
-    const register = (node: ts.Node) => {
+    const register = (node: ast.Node) => {
       const symbol = symbolFor(checker, node)
       const name = symbol && publicNames.get(symbol)
       if (name && Object.hasOwn(guide, name)) owners.add(name)
@@ -143,12 +147,12 @@ export function addStoryExamples(
     if (component) register(component)
     else {
       // A namespace such as Select can be the subject of Meta<typeof Select>.
-      const metaExpression = ts.isIdentifier(assignment.expression)
-        ? symbolFor(checker, assignment.expression)?.valueDeclaration
+      const metaExpression = ast.isIdentifier(assignment.expression)
+        ? symbolFor(checker, assignment.expression)?.valueDeclaration?.resolve()
         : assignment.expression
-      function findSubject(node: ts.Node) {
-        if (ts.isTypeQueryNode(node)) register(node.exprName)
-        else ts.forEachChild(node, findSubject)
+      function findSubject(node: ast.Node) {
+        if (ast.isTypeQueryNode(node)) register(node.exprName)
+        else node.forEachChild(findSubject)
       }
       if (metaExpression) findSubject(metaExpression)
     }
@@ -156,9 +160,9 @@ export function addStoryExamples(
 
     for (const statement of file.statements) {
       if (
-        !ts.isVariableStatement(statement) ||
+        !ast.isVariableStatement(statement) ||
         !statement.modifiers?.some(
-          (m) => m.kind === ts.SyntaxKind.ExportKeyword,
+          (m) => m.kind === ast.SyntaxKind.ExportKeyword,
         )
       )
         continue
@@ -167,7 +171,7 @@ export function addStoryExamples(
         const story = storyObject(decl.initializer, checker)
         if (!story) continue
         const args = [property(meta, "args"), property(story, "args")].filter(
-          (node): node is ts.Expression => !!node,
+          (node): node is ast.Expression => !!node,
         )
         const render = property(story, "render") ?? property(meta, "render")
         if (!render && !component) continue
