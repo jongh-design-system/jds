@@ -68,7 +68,7 @@
     "@vitejs/plugin-react": "6.1.0",
     "@vitest/browser-playwright": "catalog:",
     "axe-playwright": "^2.0.1",
-    "chromatic": "^11.5.4",
+    "chromatic": "^19.0.3",
     "motion": "^13.1.0",
     "playwright": "catalog:",
     "react": "18.3.1",
