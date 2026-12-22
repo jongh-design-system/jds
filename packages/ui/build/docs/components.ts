@@ -1,6 +1,7 @@
 import { dirname, join, relative, resolve, sep } from "node:path"
 
-import ts from "typescript"
+import * as ast from "@typescript/native/ast"
+import * as ts from "@typescript/native/sync"
 
 import { ComponentGuideSchema } from "../../panda/component"
 import { recipes, slotRecipes } from "../../src/recipes"
@@ -16,9 +17,9 @@ const styles: Record<string, Style> = { ...recipes, ...slotRecipes }
 const componentName = /^[A-Z]/
 
 function componentStyle(
-  file: ts.SourceFile,
+  file: ast.SourceFile,
   program: ts.Program,
-  checker: ts.TypeChecker,
+  checker: ts.Checker,
 ) {
   const source = program.getSourceFile(join(dirname(file.fileName), "style.ts"))
   const module = source && checker.getSymbolAtLocation(source)
@@ -28,13 +29,13 @@ function componentStyle(
   )
   for (const node of file.statements) {
     if (
-      !ts.isImportDeclaration(node) ||
-      !ts.isStringLiteral(node.moduleSpecifier) ||
+      !ast.isImportDeclaration(node) ||
+      !ast.isStringLiteral(node.moduleSpecifier) ||
       node.moduleSpecifier.text !== "@styled-system/recipes"
     )
       continue
     const imports = node.importClause?.namedBindings
-    if (!imports || !ts.isNamedImports(imports)) continue
+    if (!imports || !ast.isNamedImports(imports)) continue
     for (const item of imports.elements) {
       if (item.isTypeOnly) continue
       const name = (item.propertyName ?? item.name).text
@@ -49,15 +50,16 @@ function componentStyle(
 }
 
 function componentProps(
-  checker: ts.TypeChecker,
+  api: ts.API,
+  checker: ts.Checker,
   symbol: ts.Symbol,
   markdownProps: Set<Prop>,
   style?: Style,
 ): Props {
-  const decl = symbol.valueDeclaration
+  const decl = symbol.valueDeclaration?.resolve()
   if (!decl) return []
   const component = checker.getTypeOfSymbolAtLocation(symbol, decl)
-  const members = component.isUnion() ? component.types : [component]
+  const members = component.isUnionType() ? component.getTypes() : [component]
   const propTypes = new Set<ts.Type>()
   let withoutProps = false
   for (const member of members) {
@@ -72,23 +74,33 @@ function componentProps(
         continue
       }
       const type = checker.getTypeOfSymbolAtLocation(parameter, decl)
-      for (const branch of type.isUnion() ? type.types : [type])
+      for (const branch of type.isUnionType() ? type.getTypes() : [type])
         propTypes.add(branch)
     }
   }
   if (!propTypes.size) return withoutProps ? [{}] : []
-  return [...propTypes].map((branch) =>
-    Object.fromEntries(
-      checker.getPropertiesOfType(branch).map((prop) => {
-        const name = prop.getName()
+  return [...propTypes].map((branch) => {
+    const props = checker.getPropertiesOfType(branch)
+    // Batch native compiler requests per branch instead of round-tripping per prop.
+    const types = api.batch(
+      ...props.map((prop) => checker.getTypeOfSymbolAtLocation.gen(prop, decl)),
+    )
+    const typeNames = api.batch(
+      ...types.map((type) =>
+        checker.typeToString.gen(
+          type,
+          decl,
+          ts.TypeFormatFlags.NoTruncation |
+            ts.TypeFormatFlags.UseAliasDefinedOutsideCurrentScope,
+        ),
+      ),
+    )
+    return Object.fromEntries(
+      props.map((prop, index) => {
+        const name = prop.name
         const options = style?.variants?.[name]
         const field: Prop = {
-          type: checker.typeToString(
-            checker.getTypeOfSymbolAtLocation(prop, decl),
-            decl,
-            ts.TypeFormatFlags.NoTruncation |
-              ts.TypeFormatFlags.UseAliasDefinedOutsideCurrentScope,
-          ),
+          type: typeNames[index],
           required: !(prop.flags & ts.SymbolFlags.Optional),
           ...(options && {
             options: Object.keys(options),
@@ -98,35 +110,22 @@ function componentProps(
         // Markdown lists component-specific props. JSON exposes the complete public API.
         if (
           options ||
-          prop.declarations?.some((declaration) => {
-            const file = declaration.getSourceFile().fileName
-            return (
-              !file.includes("/@types/react/") &&
-              !file.includes("/styled-system/")
-            )
-          })
+          prop.declarations.some(
+            ({ path }) =>
+              !path.includes("/@types/react/") &&
+              !path.includes("/styled-system/"),
+          )
         )
           markdownProps.add(field)
         return [name, field]
       }),
-    ),
-  )
+    )
+  })
 }
 
 export function createComponentGuide(uiRoot: string) {
-  const path = join(uiRoot, "tsconfig.json")
-  const config = ts.readConfigFile(path, ts.sys.readFile)
-  if (config.error)
-    throw new Error(
-      ts.flattenDiagnosticMessageText(config.error.messageText, "\n"),
-    )
-  const parsed = ts.parseJsonConfigFileContent(
-    config.config,
-    ts.sys,
-    uiRoot,
-    {},
-    path,
-  )
+  using api = new ts.API()
+  const parsed = api.parseConfigFile(join(uiRoot, "tsconfig.json"))
   const entryPath = resolve(uiRoot, "src/index.ts")
   const stories = parsed.fileNames.filter((name) =>
     name.endsWith(".stories.tsx"),
@@ -134,13 +133,12 @@ export function createComponentGuide(uiRoot: string) {
   const error = parsed.errors.find(
     (diagnostic) => diagnostic.category === ts.DiagnosticCategory.Error,
   )
-  if (error)
-    throw new Error(ts.flattenDiagnosticMessageText(error.messageText, "\n"))
-  const program = ts.createProgram(
+  if (error) throw new Error(ts.flattenDiagnosticMessage(error, "\n"))
+  using program = api.createProgram(
     [entryPath, join(uiRoot, "src/recipes.ts"), ...stories],
     parsed.options,
   )
-  const checker = program.getTypeChecker()
+  const checker = program.getProject().checker
   const entry = program.getSourceFile(entryPath)!
   const guide: ComponentGuide = {}
   const markdownProps = new Set<Prop>()
@@ -153,9 +151,9 @@ export function createComponentGuide(uiRoot: string) {
       exported.flags & ts.SymbolFlags.Alias
         ? checker.getAliasedSymbol(exported)
         : exported
-    const name = exported.getName()
+    const name = exported.name
     publicNames.set(symbol, name)
-    const declaration = symbol.valueDeclaration
+    const declaration = symbol.valueDeclaration?.resolve()
     if (!declaration || !componentName.test(name)) continue
     const file = declaration.getSourceFile()
     const location = relative(join(uiRoot, "src"), file.fileName).split(sep)
@@ -164,17 +162,16 @@ export function createComponentGuide(uiRoot: string) {
       !(location[0] === "icon" && location[1] !== "generated")
     )
       continue
-    const diagnostics = program.getSemanticDiagnostics(file)
+    const diagnostics = program.getSemanticDiagnostics(file.fileName)
     if (diagnostics.length)
       throw new Error(
-        `Cannot extract ${name} props: ${ts.flattenDiagnosticMessageText(diagnostics[0].messageText, "\n")}`,
+        `Cannot extract ${name} props: ${ts.flattenDiagnosticMessage(diagnostics[0], "\n")}`,
       )
     const style = componentStyle(file, program, checker)
     const overview =
-      style?.description ??
-      ts.displayPartsToString(symbol.getDocumentationComment(checker))
+      style?.description ?? symbol.getDocumentationComment(checker)
     const item: ComponentEntry = { overview }
-    if (ts.isSourceFile(declaration)) {
+    if (ast.isSourceFile(declaration)) {
       item.parts = {}
       for (const member of checker.getExportsOfModule(symbol)) {
         const part =
@@ -183,6 +180,7 @@ export function createComponentGuide(uiRoot: string) {
             : member
         if (!part.valueDeclaration || !componentName.test(member.name)) continue
         const props = componentProps(
+          api,
           checker,
           part,
           markdownProps,
@@ -192,7 +190,7 @@ export function createComponentGuide(uiRoot: string) {
       }
       if (!Object.keys(item.parts).length) continue
     } else {
-      item.props = componentProps(checker, symbol, markdownProps, style)
+      item.props = componentProps(api, checker, symbol, markdownProps, style)
       if (!item.props.length) continue
     }
     if (!overview) throw new Error(`Missing component description: ${name}`)
