@@ -1,24 +1,19 @@
-import type { Meta, StoryObj } from "@storybook/react-vite"
 import type { CSSProperties } from "react"
 import { useState } from "react"
 import { expect, userEvent, within } from "storybook/test"
 
+import preview from "../../.storybook/preview"
 import * as Calendar from "../component/calendar"
 import {
   type CalendarDay,
   useCalendarState,
 } from "../component/calendar/useCalendarState"
 
-const meta = {
+const meta = preview.meta({
   title: "Base/Calendar",
-  tags: ["autodocs"],
-} satisfies Meta
+})
 
-export default meta
-
-type Story = StoryObj<typeof meta>
-
-export const VisualStates: Story = {
+export const VisualStates = meta.story({
   render: () => (
     <Calendar.Root
       type="single"
@@ -32,9 +27,9 @@ export const VisualStates: Story = {
       <Calendar.Days />
     </Calendar.Root>
   ),
-}
+})
 
-export const SingleSelectionAndNavigation: Story = {
+export const SingleSelectionAndNavigation = meta.story({
   render: () => <SingleSelectionHarness />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
@@ -57,9 +52,9 @@ export const SingleSelectionAndNavigation: Story = {
     )
     await expect(targetDay).toHaveAttribute("data-selected", "true")
   },
-}
+})
 
-export const RangeSelectionFlow: Story = {
+export const RangeSelectionFlow = meta.story({
   render: () => <RangeSelectionHarness />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
@@ -80,9 +75,9 @@ export const RangeSelectionFlow: Story = {
       "2026-03-08 -> -",
     )
   },
-}
+})
 
-export const ControlledMultipleAndDisabledDates: Story = {
+export const ControlledMultipleAndDisabledDates = meta.story({
   render: () => <ControlledMultipleHarness />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
@@ -100,7 +95,7 @@ export const ControlledMultipleAndDisabledDates: Story = {
       "2026-03-04",
     )
   },
-}
+})
 
 function SingleSelectionHarness() {
   const calendar = useCalendarState({

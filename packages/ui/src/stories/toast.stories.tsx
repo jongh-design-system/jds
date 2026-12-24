@@ -1,4 +1,3 @@
-import type { Meta, StoryObj } from "@storybook/react-vite"
 import { useState } from "react"
 import {
   expect,
@@ -12,9 +11,10 @@ import { Button } from "@/component/button"
 import { HStack } from "@/component/h-stack"
 import * as Toast from "@/component/toast"
 
-const meta = {
+import preview from "../../.storybook/preview"
+
+const meta = preview.meta({
   title: "Base/Toast",
-  tags: ["autodocs"],
   parameters: {
     docs: {
       description: {
@@ -24,12 +24,9 @@ const meta = {
       },
     },
   },
-} satisfies Meta<typeof Toast>
+})
 
-export default meta
-type Story = StoryObj<typeof meta>
-
-export const Primary: Story = {
+export const Primary = meta.story({
   render: () => {
     const [toast] = useState(Toast.createToastManager)
     return (
@@ -75,7 +72,7 @@ export const Primary: Story = {
     await expect(toast).toHaveTextContent("링크를 복사했어요")
     await waitForElementToBeRemoved(toast, { timeout: 4000 })
   },
-}
+})
 
 function QueueButton() {
   const manager = Toast.useToastManager()
@@ -96,7 +93,7 @@ function QueueButton() {
   )
 }
 
-export const Queue: Story = {
+export const Queue = meta.story({
   parameters: {
     docs: {
       description: {
@@ -137,11 +134,11 @@ export const Queue: Story = {
     }
     await expect(viewport.queryByRole("group")).not.toBeInTheDocument()
   },
-}
+})
 
 const customDuration = 2000
 
-export const PauseOnHover: Story = {
+export const PauseOnHover = meta.story({
   parameters: {
     docs: {
       description: {
@@ -185,9 +182,9 @@ export const PauseOnHover: Story = {
     await userEvent.unhover(toast)
     await waitForElementToBeRemoved(toast, { timeout: customDuration + 1000 })
   },
-}
+})
 
-export const WithoutBadge: Story = {
+export const WithoutBadge = meta.story({
   parameters: {
     docs: {
       description: {
@@ -212,4 +209,4 @@ export const WithoutBadge: Story = {
       </Toast.Provider>
     )
   },
-}
+})

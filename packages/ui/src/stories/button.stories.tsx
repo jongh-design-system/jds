@@ -1,20 +1,18 @@
-import type { Meta, StoryObj } from "@storybook/react-vite"
-import { type ComponentProps, useState } from "react"
+import { useState } from "react"
 import { expect, fn, userEvent, waitFor, within } from "storybook/test"
 
 import { Button } from "@/component/button"
 import { HStack } from "@/component/h-stack"
 import { Icon, IconChevronRightLine } from "@/icon"
 
-export default {
+import preview from "../../.storybook/preview"
+
+const meta = preview.meta({
   title: "Base/Button",
-  tags: ["autodocs"],
   component: Button,
-} as Meta<typeof Button>
+})
 
-type Story = StoryObj<ComponentProps<typeof Button>>
-
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {
     children: "click",
     onClick: fn(),
@@ -25,30 +23,30 @@ export const Primary: Story = {
     await userEvent.click(button)
     await expect(args.onClick).toHaveBeenCalled()
   },
-}
+})
 
-export const Secondary: Story = {
+export const Secondary = meta.story({
   args: {
     children: "click",
     variant: "secondary",
   },
-}
+})
 
-export const Outline: Story = {
+export const Outline = meta.story({
   args: {
     children: "취소",
     variant: "outline",
   },
-}
+})
 
-export const Ghost: Story = {
+export const Ghost = meta.story({
   args: {
     children: "더보기",
     variant: "ghost",
   },
-}
+})
 
-export const Loading: Story = {
+export const Loading = meta.story({
   args: {
     children: "변경사항 저장",
     loading: true,
@@ -66,9 +64,9 @@ export const Loading: Story = {
     await userEvent.click(button)
     await expect(args.onClick).not.toHaveBeenCalled()
   },
-}
+})
 
-export const LoadingToggle: Story = {
+export const LoadingToggle = meta.story({
   render: () => {
     const [loading, setLoading] = useState(false)
     return (
@@ -115,9 +113,9 @@ export const LoadingToggle: Story = {
     await expect(button).toBeEnabled()
     await expect(button).not.toHaveAttribute("aria-busy")
   },
-}
+})
 
-export const LoadingAsChild: Story = {
+export const LoadingAsChild = meta.story({
   args: { onClick: fn() },
   render: ({ onClick }) => (
     <Button asChild loading variant="link" onClick={onClick}>
@@ -133,9 +131,9 @@ export const LoadingAsChild: Story = {
     await userEvent.click(link)
     await expect(args.onClick).not.toHaveBeenCalled()
   },
-}
+})
 
-export const Disabled: Story = {
+export const Disabled = meta.story({
   args: {
     disabled: true,
     children: "disabled",
@@ -147,4 +145,4 @@ export const Disabled: Story = {
     await userEvent.click(button)
     await expect(args.onClick).not.toHaveBeenCalled()
   },
-}
+})

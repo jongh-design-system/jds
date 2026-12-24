@@ -1,17 +1,9 @@
-import type { Meta, StoryObj } from "@storybook/react-vite"
 import { useState } from "react"
 import { expect, userEvent, within } from "storybook/test"
 
 import * as Tabs from "@/component/tabs"
 
-const meta = {
-  title: "Base/Tabs",
-  tags: ["autodocs"],
-  component: Tabs.Root,
-} satisfies Meta<typeof Tabs.Root>
-
-export default meta
-type Story = StoryObj<typeof meta>
+import preview from "../../.storybook/preview"
 
 const data = [
   { value: "1", label: "Tab 1", content: "1번" },
@@ -19,7 +11,9 @@ const data = [
   { value: "3", label: "Tab 3", content: "3번" },
 ]
 
-export const Primary: Story = {
+const meta = preview.meta({
+  title: "Base/Tabs",
+  component: Tabs.Root,
   render: (args) => {
     return (
       <Tabs.Root {...args}>
@@ -39,6 +33,9 @@ export const Primary: Story = {
       </Tabs.Root>
     )
   },
+})
+
+export const Primary = meta.story({
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
 
@@ -55,18 +52,17 @@ export const Primary: Story = {
     await user.keyboard("{ArrowLeft}")
     expect(document.activeElement).toBe(canvas.getByText("Tab 1"))
   },
-}
+})
 
-export const Pill: Story = {
+export const Pill = meta.story({
   args: {
     variant: "pill",
     defaultValue: "1",
   },
-  render: Primary.render,
-}
+})
 
 // 제어 컴포넌트 예시
-export const Controlled: Story = {
+export const Controlled = meta.story({
   render: (args) => {
     const [value, setValue] = useState("2")
     return (
@@ -87,4 +83,4 @@ export const Controlled: Story = {
       </Tabs.Root>
     )
   },
-}
+})

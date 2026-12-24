@@ -1,4 +1,3 @@
-import type { Meta, StoryObj } from "@storybook/react-vite"
 import { useState } from "react"
 import {
   expect,
@@ -9,14 +8,13 @@ import {
 
 import * as Accordion from "@/component/accordion"
 
-export default {
+import preview from "../../.storybook/preview"
+
+const meta = preview.meta({
   title: "Base/Accordion",
-  tags: ["autodocs"],
-} satisfies Meta<typeof Accordion>
+})
 
-type Story = StoryObj<typeof Accordion>
-
-export const Primary: Story = {
+export const Primary = meta.story({
   render: () => {
     return (
       <div style={{ width: "500px" }}>
@@ -57,7 +55,7 @@ export const Primary: Story = {
 
     expect(canvas.queryByText("내용1")).toBeNull()
   },
-}
+})
 
 const ControlledAccordion = () => {
   const [value, setValue] = useState<string[]>(["1"])
@@ -75,7 +73,7 @@ const ControlledAccordion = () => {
   )
 }
 
-export const Controlled: Story = {
+export const Controlled = meta.story({
   render: () => <ControlledAccordion />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
@@ -96,9 +94,9 @@ export const Controlled: Story = {
     expect(canvas.queryByText("내용1")).toBeNull()
     expect(canvas.getByText("내용2")).toBeVisible()
   },
-}
+})
 
-export const ControlledState: Story = {
+export const ControlledState = meta.story({
   render: () => {
     return (
       <Accordion.Root type="multiple" value={["1"]} onValueChange={() => {}}>
@@ -119,4 +117,4 @@ export const ControlledState: Story = {
     // 내용이 보이는지 확인
     expect(canvas.getByText("내용1")).toBeVisible()
   },
-}
+})

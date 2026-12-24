@@ -1,14 +1,14 @@
-import type { Meta, StoryObj } from "@storybook/react-vite"
 import { motion } from "motion/react"
 import { type ReactNode, useMemo, useState } from "react"
 
 import { AnimateText } from "@/component/animateText"
 import { Button } from "@/component/button"
 
-const meta = {
+import preview from "../../.storybook/preview"
+
+const meta = preview.meta({
   title: "Animation/AnimateText",
   component: AnimateText,
-  tags: ["autodocs"],
   parameters: {
     docs: {
       description: {
@@ -146,61 +146,13 @@ AnimateText 컴포넌트는 텍스트나 엘리먼트에 애니메이션 효과�
       },
     },
   },
-  argTypes: {
-    by: {
-      control: "select",
-      options: ["words", "chars", "lines"],
-      description: "텍스트를 애니메이션화할 단위를 선택합니다.",
-      table: {
-        type: { summary: "'words' | 'chars' | 'lines'" },
-        defaultValue: { summary: "lines" },
-      },
-    },
-    animation: {
-      control: "select",
-      options: ["fadeUp", "fadeDown", "fadeLeft", "fadeRight"],
-      description: "애니메이션 효과의 종류를 선택합니다.",
-      table: {
-        type: { summary: "'fadeUp' | 'fadeDown' | 'fadeLeft' | 'fadeRight'" },
-        defaultValue: { summary: "fadeUp" },
-      },
-    },
-    staggerDelay: {
-      control: { type: "number" },
-      description: "각 애니메이션 요소 간의 지연 시간(초)을 설정합니다.",
-      table: {
-        type: { summary: "number" },
-        defaultValue: { summary: "0.1" },
-      },
-    },
-    itemDelay: {
-      control: { type: "number" },
-      description: "전체 애니메이션 시작 전 대기 시간(초)을 설정합니다.",
-      table: {
-        type: { summary: "number" },
-        defaultValue: { summary: "0" },
-      },
-    },
-    duration: {
-      control: { type: "number" },
-      description: "각 애니메이션의 지속 시간(초)을 설정합니다.",
-      table: {
-        type: { summary: "number" },
-        defaultValue: { summary: "0.6" },
-      },
-    },
-  },
-} satisfies Meta<typeof AnimateText>
-
-export default meta
-
-type Story = StoryObj<typeof meta>
+})
 
 const Text = ({ children }: { children: ReactNode }) => {
   return <h1 style={{ fontSize: "100px" }}>{children}</h1>
 }
 
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {
     by: "words",
     animation: "fadeUp",
@@ -208,9 +160,9 @@ export const Primary: Story = {
     duration: 0.8,
     children: "안녕하세요 AnimateText 컴포넌트입니다",
   },
-}
+})
 
-export const CharacterAnimation: Story = {
+export const CharacterAnimation = meta.story({
   args: {
     by: "chars",
     animation: "fadeLeft",
@@ -218,9 +170,9 @@ export const CharacterAnimation: Story = {
     duration: 0.8,
     children: "Character by Character",
   },
-}
+})
 
-export const LineByLineAnimation: Story = {
+export const LineByLineAnimation = meta.story({
   args: {
     animation: "fadeUp",
     staggerDelay: 0.035,
@@ -235,9 +187,9 @@ export const LineByLineAnimation: Story = {
       </AnimateText>
     )
   },
-}
+})
 
-export const WordByWordAnimation: Story = {
+export const WordByWordAnimation = meta.story({
   args: {
     by: "words",
     animation: "fadeUp",
@@ -245,9 +197,9 @@ export const WordByWordAnimation: Story = {
     duration: 0.8,
     children: "각 단어가 개별적으로 애니메이션됩니다",
   },
-}
+})
 
-export const WordsWithLongSentence: Story = {
+export const WordsWithLongSentence = meta.story({
   args: {
     by: "words",
     animation: "fadeLeft",
@@ -263,9 +215,9 @@ export const WordsWithLongSentence: Story = {
       </div>
     ),
   ],
-}
+})
 
-export const WordsWithDifferentAnimations: Story = {
+export const WordsWithDifferentAnimations = meta.story({
   render: () => {
     const [count, setCount] = useState(0)
 
@@ -332,9 +284,9 @@ export const WordsWithDifferentAnimations: Story = {
       </div>
     )
   },
-}
+})
 
-export const WordsWithSpaces: Story = {
+export const WordsWithSpaces = meta.story({
   args: {
     by: "words",
     animation: "fadeUp",
@@ -342,9 +294,9 @@ export const WordsWithSpaces: Story = {
     duration: 0.6,
     children: "단어 사이에 여러 공백이 있어도 보존됩니다",
   },
-}
+})
 
-export const WithMemo: Story = {
+export const WithMemo = meta.story({
   render: () => {
     const [count, setCount] = useState(0)
 
@@ -373,9 +325,9 @@ export const WithMemo: Story = {
       </div>
     )
   },
-}
+})
 
-export const EdgeCaseWithLongText: Story = {
+export const EdgeCaseWithLongText = meta.story({
   args: {
     by: "words",
     animation: "fadeUp",
@@ -397,4 +349,4 @@ export const EdgeCaseWithLongText: Story = {
       </div>
     ),
   ],
-}
+})

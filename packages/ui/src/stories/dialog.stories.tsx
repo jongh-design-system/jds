@@ -1,4 +1,3 @@
-import type { Meta, StoryObj } from "@storybook/react-vite"
 import {
   expect,
   screen,
@@ -11,16 +10,13 @@ import { Button } from "@/component/button"
 import * as Dialog from "@/component/dialog"
 import { TextField } from "@/component/textfield"
 
-const meta = {
+import preview from "../../.storybook/preview"
+
+const meta = preview.meta({
   title: "Base/Dialog",
-  tags: ["autodocs"],
-} satisfies Meta<typeof Dialog>
+})
 
-export default meta
-
-type Story = StoryObj<typeof meta>
-
-export const Primary: Story = {
+export const Primary = meta.story({
   render: () => {
     return (
       <Dialog.Root>
@@ -49,9 +45,9 @@ export const Primary: Story = {
     await waitForElementToBeRemoved(CloseElement)
     expect(CloseElement).not.toBeInTheDocument()
   },
-}
+})
 
-export const LongText: Story = {
+export const LongText = meta.story({
   render: () => {
     return (
       <>
@@ -139,9 +135,9 @@ export const LongText: Story = {
       </>
     )
   },
-}
+})
 
-export const SR: Story = {
+export const SR = meta.story({
   render: () => {
     return (
       <>
@@ -165,4 +161,4 @@ export const SR: Story = {
       </>
     )
   },
-}
+})

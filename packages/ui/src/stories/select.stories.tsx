@@ -1,18 +1,16 @@
-import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, within } from "storybook/test"
 
 import * as Select from "@/component/select"
 
-export default {
-  title: "Base/Select",
-  tags: ["autodocs"],
-} satisfies Meta<typeof Select>
+import preview from "../../.storybook/preview"
 
-type Story = StoryObj<typeof Select>
+const meta = preview.meta({
+  title: "Base/Select",
+})
 
 const arr = Array.from({ length: 100 }, (_, i) => i)
 //부모 요소의 width 고정값 or Trigger의 width 고정값 필요
-export const Primary: Story = {
+export const Primary = meta.story({
   render: () => {
     return (
       <div style={{ width: "300px" }}>
@@ -39,4 +37,4 @@ export const Primary: Story = {
     await expect(trigger).toHaveTextContent("Select a fruit")
     await expect(trigger.querySelector("svg")).toBeVisible()
   },
-}
+})

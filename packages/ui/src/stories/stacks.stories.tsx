@@ -1,17 +1,16 @@
-import type { Meta, StoryObj } from "@storybook/react-vite"
 import type { CSSProperties } from "react"
 import { expect, within } from "storybook/test"
 
 import { HStack } from "@/component/h-stack"
 import { VStack } from "@/component/v-stack"
 
-export default {
+import preview from "../../.storybook/preview"
+
+const meta = preview.meta({
   title: "Layout/Stacks",
-} as Meta
+})
 
-type Story = StoryObj
-
-export const Responsive: Story = {
+export const Responsive = meta.story({
   render: () => (
     <div
       data-testid="breakpoint-scope"
@@ -76,4 +75,4 @@ export const Responsive: Story = {
     await expect(getComputedStyle(vStack).gap).toBe("16px")
     await expect(getComputedStyle(hStack).gap).toBe("16px")
   },
-}
+})

@@ -1,4 +1,3 @@
-import type { Meta, StoryObj } from "@storybook/react-vite"
 import { type FormEvent, useCallback, useState } from "react"
 import { useController, useForm } from "react-hook-form"
 import { expect, userEvent, within } from "storybook/test"
@@ -6,74 +5,14 @@ import { expect, userEvent, within } from "storybook/test"
 import { Button } from "@/component/button"
 import { Checkbox } from "@/component/checkbox"
 
-const meta = {
+import preview from "../../.storybook/preview"
+
+const meta = preview.meta({
   title: "Base/Checkbox",
   component: Checkbox,
-  tags: ["autodocs"],
-  argTypes: {
-    variant: {
-      control: "select",
-      options: ["square", "ghost"],
-      description: "체크박스의 스타일 변형을 선택합니다.",
-      table: {
-        type: { summary: "'square' | 'ghost'" },
-        defaultValue: { summary: "square" },
-      },
-    },
-    size: {
-      control: "radio",
-      options: ["md", "lg"],
-      description: "체크박스의 크기를 설정합니다.",
-      table: {
-        type: { summary: "'md' | 'lg'" },
-        defaultValue: { summary: "md" },
-      },
-    },
-    disabled: {
-      control: "boolean",
-      description:
-        "체크박스를 비활성화 상태로 만듭니다. 비활성화 시 상호작용이 불가능합니다.",
-      table: {
-        type: { summary: "boolean" },
-        defaultValue: { summary: "false" },
-      },
-    },
-    checked: {
-      control: "boolean",
-      description: "체크박스의 선택 상태를 제어합니다.",
-      table: {
-        type: { summary: "boolean" },
-      },
-    },
-    indeterminate: {
-      control: "boolean",
-      description:
-        "체크박스의 불확정(indeterminate) 상태를 설정합니다. 일부 선택된 상태를 나타낼 때 사용합니다.",
-      table: {
-        type: { summary: "boolean" },
-        defaultValue: { summary: "false" },
-      },
-    },
-    label: {
-      control: "text",
-      description: "체크박스에 표시될 텍스트 레이블입니다.",
-      table: {
-        type: { summary: "string" },
-      },
-    },
-    onCheckedChange: {
-      description: "체크박스 상태가 변경될 때 호출되는 콜백 함수입니다.",
-      table: {
-        type: { summary: "(checked: boolean) => void" },
-      },
-    },
-  },
-} satisfies Meta<typeof Checkbox>
+})
 
-export default meta
-type Story = StoryObj<typeof meta>
-
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {
     size: "md",
     variant: "square",
@@ -90,9 +29,9 @@ export const Primary: Story = {
     await userEvent.click(checkbox)
     await expect(checkbox).toBeChecked()
   },
-}
+})
 
-export const Variants: Story = {
+export const Variants = meta.story({
   render: () => (
     <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
       <Checkbox variant="square" label="Square 변형 (기본)" />
@@ -101,9 +40,9 @@ export const Variants: Story = {
       <Checkbox variant="ghost" size="lg" label="Ghost 변형 (Large)" />
     </div>
   ),
-}
+})
 
-export const Disabled: Story = {
+export const Disabled = meta.story({
   render: () => <Checkbox disabled label="비활성화 상태" />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
@@ -111,9 +50,9 @@ export const Disabled: Story = {
     await userEvent.click(checkbox)
     await expect(checkbox).not.toBeChecked()
   },
-}
+})
 
-export const Indeterminate: Story = {
+export const Indeterminate = meta.story({
   render: () => {
     const [indeterminate, setIndeterminate] = useState(true)
     const [checked, setChecked] = useState(false)
@@ -142,9 +81,9 @@ export const Indeterminate: Story = {
       </div>
     )
   },
-}
+})
 
-export const States: Story = {
+export const States = meta.story({
   render: () => (
     <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
       <Checkbox label="기본 상태" />
@@ -153,9 +92,9 @@ export const States: Story = {
       <Checkbox label="선택된 비활성화 상태" checked={true} disabled={true} />
     </div>
   ),
-}
+})
 
-export const WithReactHookForm: Story = {
+export const WithReactHookForm = meta.story({
   render: () => {
     const POSSIBLE_FRUIT_VALUES = ["사과", "바나나", "포도"] as const
 
@@ -225,9 +164,9 @@ export const WithReactHookForm: Story = {
     //3. check apple checkbox is not checked
     await expect(appleCheckbox).not.toBeChecked()
   },
-}
+})
 
-export const LongText: Story = {
+export const LongText = meta.story({
   args: {
     label:
       "매우 긴 텍스트가 있는 체크박스입니다. 체크박스 레이블이 길어도 레이아웃이 깨지지 않고 자연스럽게 줄바꿈되는지 확인합니다. Lorem ipsum, dolor sit amet consectetur adipisicing elit. Enim laboriosam eos atque consectetur, nemo, incidunt dolorum asperiores dicta magni nihil iusto libero quibusdam? Repellendus tenetur in ipsa placeat. A, laboriosam?",
@@ -241,4 +180,4 @@ export const LongText: Story = {
       </div>
     )
   },
-}
+})
