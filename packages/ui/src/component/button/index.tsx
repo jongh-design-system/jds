@@ -17,6 +17,16 @@ export type ButtonProps = ComponentPropsWithoutRef<typeof Primitive.button> &
     loading?: boolean
   }
 
+/**
+ * 사용자가 화면에서 직접 작업을 실행할 수 있게 합니다.
+ *
+ * @usage 누른 뒤의 결과를 예상할 수 있도록 ‘변경 사항 저장’처럼 실행할 동작을 구체적으로 적습니다.
+ * @usage 저장과 취소를 함께 제공한다면 저장을 `primary`로 강조하고 취소에는 `secondary`를 쓸 수 있습니다.
+ * 삭제처럼 되돌리기 어려운 동작을 구분하려면 `destructive`를 사용합니다.
+ * @state `loading` — 요청을 처리하는 동안 버튼에 진행 표시가 나타나고 다시 누를 수 없습니다.
+ * @state `disabled` — 현재 실행할 수 없는 동작입니다. 먼저 해야 할 일이 있다면 버튼 옆에 안내합니다.
+ * @alternative 다른 페이지로 이동하는 것이 목적이라면 목적지 주소가 있는 링크를 사용합니다.
+ */
 export const Button = forwardRef<
   ComponentRef<typeof Primitive.button>,
   ButtonProps

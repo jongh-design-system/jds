@@ -72,6 +72,14 @@ export interface CalendarRangeProps
   onRangeChange?: (range: RangeDate) => void // range 변경 시 콜백
 }
 
+/**
+ * 달력에서 요일과 앞뒤 날짜를 살펴보며 하루 또는 연속된 기간을 고를 수 있습니다.
+ *
+ * @usage 방문일처럼 하루를 정할 때는 `type="single"`을 사용합니다. 다른 달을 둘러봐도 새 날짜를 고르기 전까지 기존 선택이 유지됩니다.
+ * @usage 시작일과 종료일을 정할 때는 `type="range"`를 사용합니다. 시작일과 같은 날이나 이후 날짜를 고르면 기간이 정해집니다.
+ * 시작일보다 이른 날짜를 고르면 그날이 새 시작일이 됩니다.
+ * @alternative 생년월일처럼 이미 아는 날짜를 입력할 때는 여러 달을 넘기지 않고 직접 입력할 수 있는 TextField (base-textfield)를 고려합니다.
+ */
 export const Root = (props: CalendarRootProps | CalendarRangeProps) => {
   const { type = "single", ...rest } = props
   const singleProps = rest as CalendarRootProps

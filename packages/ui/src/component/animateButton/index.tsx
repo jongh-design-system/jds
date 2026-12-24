@@ -54,6 +54,11 @@ const variants = {
   },
 } satisfies Variants
 
+/**
+ * 버튼에 적용할 애니메이션과 재생 시점을 선택할 수 있습니다.
+ *
+ * @usage 사용자의 시선을 버튼으로 유도할 때 사용합니다.
+ */
 export const AnimateButton = forwardRef<
   ComponentRef<typeof Button>,
   AnimateButtonProps

@@ -18,6 +18,14 @@ export type TextFieldProps = Omit<
   id: string
 } & TextfieldRecipeVariantProps
 
+/**
+ * 한 줄의 텍스트를 직접 입력하고 수정할 수 있습니다.
+ *
+ * @usage 입력을 시작하면 `placeholder`가 사라집니다. 입력 중에도 확인해야 하는 항목 이름은 라벨에, 형식과 길이 제한은 입력란 아래에 적습니다.
+ * @state `normal` — 오류를 표시하지 않는 기본 상태입니다. 아직 검증하지 않은 값에도 사용합니다.
+ * @state `negative` — 입력값을 수정해야 할 때 사용합니다. ‘숫자 6자리를 입력해 주세요’처럼 무엇을 고쳐야 하는지 안내합니다.
+ * @alternative 미리 정해진 값 중 하나만 입력할 수 있다면 Select (base-select)를 사용합니다.
+ */
 export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
   (props, ref) => {
     const [variantProps, componentProps] =

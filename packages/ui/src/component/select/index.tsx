@@ -26,6 +26,15 @@ const BaseTrigger = forwardRef<
 
 BaseTrigger.displayName = SelectPrimitive.Trigger.displayName
 
+/**
+ * 목록을 펼쳐 정해진 선택지 중 하나를 고르는 입력 요소입니다.
+ *
+ * @usage 평소에는 현재 값만 확인하고 바꿀 때만 다른 선택지를 살펴보는 경우에 적합합니다.
+ * @usage 선택지를 그룹으로 나누었다면 목록을 닫은 뒤에도 선택한 값의 의미가 분명한지 확인합니다.
+ * 서로 다른 그룹에 이름이 같은 항목이 있다면 그룹 이름도 함께 표시합니다.
+ * @alternative 여러 항목을 함께 고를 수 있어야 한다면 Checkbox (base-checkbox)를 사용합니다.
+ * @alternative 목록에 없는 값도 직접 입력할 수 있어야 한다면 TextField (base-textfield)를 사용합니다.
+ */
 export const Root = withRootProvider(SelectPrimitive.Root)
 export const Group = SelectPrimitive.Group
 export const Value = SelectPrimitive.Value

@@ -208,19 +208,13 @@ export function AnimateTextBase({
     </MotionContainer>
   )
 }
+
 /**
- * Children constraints depend on the 'by' prop value.
+ * 문구를 줄, 단어 또는 글자 단위로 나누어 순서대로 보여 줍니다.
  *
- * ```tsx
- * // by="lines": Array of React elements
- * <AnimateText by="lines">
- * <div>First line</div>
- * <div>Second line</div>
- * </AnimateText>
- *
- * // by="words" | "chars": String or single element containing string
- * <AnimateText by="words">Split by words</AnimateText>
- * <AnimateText by="chars"><p>Split by characters</p></AnimateText>
- * ```
+ * @usage 문장을 하나씩 보여 주려면 `by="lines"`로 지정하고 각 문장을 별도의 요소로 감쌉니다.
+ * 화면이 좁아져 한 문장이 두 줄로 나뉘어도 두 줄이 함께 나타납니다.
+ * @usage 띄어쓰기 단위로 보여 주려면 `by="words"`, 한 글자씩 보여 주려면 `by="chars"`로 지정하고 문자열을 전달합니다.
+ * @alternative 오류 안내처럼 사용자가 곧바로 읽고 대응해야 하는 문구는 처음부터 전체를 보여 줍니다.
  */
 export const AnimateText = memo(AnimateTextBase)

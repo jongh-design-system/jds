@@ -15,15 +15,6 @@ import preview from "../../.storybook/preview"
 
 const meta = preview.meta({
   title: "Base/Toast",
-  parameters: {
-    docs: {
-      description: {
-        component: `Toast는 사용자가 하던 일을 이어가면서 읽을 수 있는 짧은 안내에 사용합니다. \`toast.add({ message: "링크를 복사했어요" })\`처럼 메시지만 전달하면 배지와 닫기 버튼이 함께 표시됩니다.
-
-기본 표시 시간은 3초입니다. 사용자가 그 안에 반응할 필요가 없도록 닫기 버튼만 제공합니다.`,
-      },
-    },
-  },
 })
 
 export const Primary = meta.story({
