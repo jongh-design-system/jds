@@ -19,7 +19,7 @@
     "@types/react": "catalog:react18",
     "@typescript/native": "catalog:ts7",
     "eslint-plugin-simple-import-sort": "^12.1.1",
-    "eslint-plugin-storybook": "10.5.10",
+    "eslint-plugin-storybook": "11.0.7",
     "oxlint": "1.97.0",
     "typescript": "catalog:ts6"
   }

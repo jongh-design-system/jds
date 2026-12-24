@@ -25,6 +25,20 @@ export type CheckboxProps = CheckboxInputProps &
   CheckboxRecipeVariantProps &
   CheckboxLabelProps
 
+/**
+ * 각 항목을 독립적으로 선택하거나 해제할 수 있습니다.
+ *
+ * @usage 동의 여부를 묻거나 여러 선택지 중 해당하는 항목을 모두 고를 때 사용합니다.
+ * @usage 선택하기 전에도 체크할 자리를 분명히 보여 주려면 `square`를 사용합니다. `ghost`는 테두리 없이 체크 표시의 색으로 선택 여부를 구분합니다.
+ * @usage 여러 항목을 한 번에 선택하거나 해제하려면 목록에 ‘전체 선택’ 체크박스를 둘 수 있습니다.
+ * 이때 ‘전체 선택’을 체크하면 모든 항목이 선택되고, 체크를 풀면 모두 해제되도록 연결합니다.
+ * 개별 항목의 선택이 바뀌면 ‘전체 선택’의 표시도 바꿉니다.
+ * 선택한 항목이 없으면 `unchecked`, 일부만 선택했으면 `indeterminate`, 모두 선택했으면 `checked`로 표시합니다.
+ * @state `unchecked` — 항목을 선택하지 않은 상태입니다.
+ * @state `checked` — 항목을 선택한 상태입니다.
+ * @state `indeterminate` — 선택한 항목과 선택하지 않은 항목이 섞여 있음을 가로선(−)으로 표시합니다.
+ * @alternative 목록을 펼쳐 여러 항목 중 하나만 고르게 하려면 Select (base-select)를 사용합니다.
+ */
 export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
   (props, ref) => {
     const [variantProps, componentProps] =

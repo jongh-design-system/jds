@@ -12,30 +12,19 @@ function symbolFor(checker: ts.Checker, node: ast.Node) {
     : symbol
 }
 
-function storyObject(
-  expression: ast.Expression,
-  checker: ts.Checker,
-): ast.ObjectLiteralExpression | undefined {
-  while (
-    ast.isSatisfiesExpression(expression) ||
-    ast.isAsExpression(expression) ||
-    ast.isParenthesizedExpression(expression)
+function factoryCall(decl: ast.VariableDeclaration, method: "meta" | "story") {
+  const call = decl.initializer
+  if (
+    call &&
+    ast.isCallExpression(call) &&
+    ast.isPropertyAccessExpression(call.expression) &&
+    call.expression.name.getText() === method
   )
-    expression = expression.expression
-  if (ast.isIdentifier(expression)) {
-    const decl = symbolFor(checker, expression)?.valueDeclaration?.resolve()
-    if (
-      decl &&
-      ast.isVariableDeclaration(decl) &&
-      decl.initializer &&
-      !ast.isIdentifier(decl.initializer)
-    )
-      return storyObject(decl.initializer, checker)
-  }
-  return ast.isObjectLiteralExpression(expression) ? expression : undefined
+    return call
 }
 
-function property(object: ast.ObjectLiteralExpression, name: string) {
+function property(object: ast.Expression | undefined, name: string) {
+  if (!object || !ast.isObjectLiteralExpression(object)) return
   for (const prop of object.properties) {
     if (ast.isPropertyAssignment(prop) && prop.name.getText() === name)
       return prop.initializer
@@ -133,30 +122,19 @@ export function addStoryExamples(
   uiRoot: string,
 ) {
   for (const file of files) {
-    const assignment = file.statements.find(ast.isExportAssignment)
-    if (!assignment) continue
-    const meta = storyObject(assignment.expression, checker)
+    const meta = file.statements
+      .filter(ast.isVariableStatement)
+      .flatMap((statement) => statement.declarationList.declarations)
+      .map((decl) => factoryCall(decl, "meta"))
+      .find(Boolean)?.arguments[0]
     if (!meta) continue
     const component = property(meta, "component")
-    const owners = new Set<string>()
-    const register = (node: ast.Node) => {
-      const symbol = symbolFor(checker, node)
-      const name = symbol && publicNames.get(symbol)
-      if (name && Object.hasOwn(guide, name)) owners.add(name)
-    }
-    if (component) register(component)
-    else {
-      // A namespace such as Select can be the subject of Meta<typeof Select>.
-      const metaExpression = ast.isIdentifier(assignment.expression)
-        ? symbolFor(checker, assignment.expression)?.valueDeclaration?.resolve()
-        : assignment.expression
-      function findSubject(node: ast.Node) {
-        if (ast.isTypeQueryNode(node)) register(node.exprName)
-        else node.forEachChild(findSubject)
-      }
-      if (metaExpression) findSubject(metaExpression)
-    }
-    if (component && !owners.size) continue
+    const symbol = component && symbolFor(checker, component)
+    const componentName = symbol && publicNames.get(symbol)
+    if (component && !componentName) continue
+    const title = property(meta, "title")
+    const subject =
+      title && ast.isStringLiteral(title) && title.text.split("/").at(-1)
 
     for (const statement of file.statements) {
       if (
@@ -167,9 +145,9 @@ export function addStoryExamples(
       )
         continue
       for (const decl of statement.declarationList.declarations) {
-        if (!decl.initializer) continue
-        const story = storyObject(decl.initializer, checker)
-        if (!story) continue
+        const call = factoryCall(decl, "story")
+        if (!call) continue
+        const story = call.arguments[0]
         const args = [property(meta, "args"), property(story, "args")].filter(
           (node): node is ast.Expression => !!node,
         )
@@ -217,7 +195,11 @@ export function addStoryExamples(
             internalImports: [...internalImports],
           }),
         }
-        for (const owner of owners.size ? owners : rendered) {
+        // Compound stories can render other components alongside the one named in the title.
+        const primary =
+          componentName ??
+          (subject && rendered.has(subject) ? subject : undefined)
+        for (const owner of primary ? [primary] : rendered) {
           if (Object.hasOwn(guide, owner))
             (guide[owner].examples ??= []).push(example)
         }

@@ -1,4 +1,3 @@
-import type { Meta, StoryObj } from "@storybook/react-vite"
 import { useState } from "react"
 import { expect, screen, userEvent, waitFor, within } from "storybook/test"
 
@@ -8,17 +7,14 @@ import { Popover } from "@/component/popover"
 import { TextField } from "@/component/textfield"
 import { VStack } from "@/component/v-stack"
 
-const meta: Meta<typeof Popover> = {
+import preview from "../../.storybook/preview"
+
+const meta = preview.meta({
   title: "Base/Popover",
   component: Popover,
-  tags: ["autodocs"],
-  argTypes: { children: { control: false }, content: { control: false } },
-}
+})
 
-export default meta
-type Story = StoryObj<typeof meta>
-
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {
     children: <Button variant="outline">열 선택</Button>,
     title: "표시할 열",
@@ -50,9 +46,9 @@ export const Primary: Story = {
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument(),
     )
   },
-}
+})
 
-export const DefaultOpen: Story = {
+export const DefaultOpen = meta.story({
   args: {
     children: (
       <Button variant="outline" id="search-trigger">
@@ -83,9 +79,9 @@ export const DefaultOpen: Story = {
     await userEvent.keyboard("{Enter}")
     await waitFor(() => expect(screen.getByRole("dialog")).toBeVisible())
   },
-}
+})
 
-export const Controlled: Story = {
+export const Controlled = meta.story({
   render: () => {
     const [open, setOpen] = useState(false)
 
@@ -115,4 +111,4 @@ export const Controlled: Story = {
     await waitFor(() => expect(panel).not.toBeInTheDocument())
     await expect(trigger).toHaveAttribute("aria-expanded", "false")
   },
-}
+})

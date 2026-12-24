@@ -1,4 +1,3 @@
-import type { Meta, StoryObj } from "@storybook/react-vite"
 import { type CSSProperties, useState } from "react"
 import { expect, userEvent, within } from "storybook/test"
 
@@ -10,6 +9,8 @@ import {
   IconEyeLine,
 } from "@/icon"
 
+import preview from "../../.storybook/preview"
+
 const iconButtonStyle = {
   background: "none",
   border: "none",
@@ -19,17 +20,13 @@ const iconButtonStyle = {
   padding: 0,
 } satisfies CSSProperties
 
-const meta: Meta<typeof TextField> = {
+const meta = preview.meta({
   title: "Base/TextField",
-  tags: ["autodocs"],
   component: TextField,
-}
-
-export default meta
-type Story = StoryObj<typeof meta>
+})
 
 // 기본 TextField
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     label: "이름",
     helperText: "이름을 입력하세요",
@@ -42,20 +39,20 @@ export const Default: Story = {
     const input = await canvas.findByLabelText("이름")
     await userEvent.type(input, "홍길동")
   },
-}
+})
 
 // 활성화된 상태의 TextField
-export const Active: Story = {
+export const Active = meta.story({
   args: {
     label: "이메일",
     value: "example@email.com",
     helperText: "이메일을 입력하세요",
     id: "active-field",
   },
-}
+})
 
 // 성공 상태의 TextField
-export const Positive: Story = {
+export const Positive = meta.story({
   args: {
     label: "이메일",
     value: "example@email.com",
@@ -63,10 +60,10 @@ export const Positive: Story = {
     helperText: "유효한 이메일 형식입니다",
     id: "positive-field",
   },
-}
+})
 
 // 음성 상태(오류 상태)의 TextField
-export const Negative: Story = {
+export const Negative = meta.story({
   args: {
     label: "이메일",
     value: "invalid-email",
@@ -74,10 +71,10 @@ export const Negative: Story = {
     helperText: "유효하지 않은 이메일 형식입니다",
     id: "negative-field",
   },
-}
+})
 
 // 비활성화된 TextField
-export const Disabled: Story = {
+export const Disabled = meta.story({
   args: {
     label: "비활성화된 필드",
     value: "수정할 수 없는 값",
@@ -92,9 +89,9 @@ export const Disabled: Story = {
     await userEvent.type(input, "홍길동")
     expect(input).toHaveValue("수정할 수 없는 값")
   },
-}
+})
 
-export const WithTrailingButton: Story = {
+export const WithTrailingButton = meta.story({
   render: () => {
     const [isPasswordVisible, setIsPasswordVisible] = useState(false)
     const handleClick = () => {
@@ -130,8 +127,8 @@ export const WithTrailingButton: Story = {
       />
     )
   },
-}
-export const Validation: Story = {
+})
+export const Validation = meta.story({
   render: () => {
     const [input, setInput] = useState("")
     const status = input.length < 10 ? "negative" : "normal"
@@ -150,10 +147,10 @@ export const Validation: Story = {
       />
     )
   },
-}
+})
 
 // 모든 상태를 보여주는 TextField 모음
-export const AllVariants: Story = {
+export const AllVariants = meta.story({
   render: () => (
     <div
       style={{
@@ -215,4 +212,4 @@ export const AllVariants: Story = {
       />
     </div>
   ),
-}
+})

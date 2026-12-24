@@ -43,7 +43,6 @@ export default defineConfig({
           // https://vitest.dev/config/#isolate
           // Consider removing this if you have flaky tests
           isolate: false,
-          setupFiles: ["./.storybook/vitest.setup.ts"],
         },
       },
     ],

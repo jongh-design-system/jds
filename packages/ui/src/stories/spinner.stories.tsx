@@ -1,28 +1,25 @@
-import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, waitFor, within } from "storybook/test"
 
 import { HStack } from "@/component/h-stack"
 import { Spinner } from "@/component/spinner"
 
-const meta = {
+import preview from "../../.storybook/preview"
+
+const meta = preview.meta({
   title: "Base/Spinner",
   component: Spinner,
-  tags: ["autodocs"],
-} satisfies Meta<typeof Spinner>
+})
 
-export default meta
-type Story = StoryObj<typeof meta>
-
-export const Default: Story = {
+export const Default = meta.story({
   play: async ({ canvasElement }) => {
     const status = within(canvasElement).getByRole("status", {
       name: "로딩 중",
     })
     await expect(status).toBeVisible()
   },
-}
+})
 
-export const Sizes: Story = {
+export const Sizes = meta.story({
   render: () => (
     <HStack gap="3" align="center">
       <Spinner size="sm" aria-label="댓글 불러오는 중" />
@@ -37,13 +34,13 @@ export const Sizes: Story = {
       return expect(sizes).toEqual([14, 16, 20])
     })
   },
-}
+})
 
-export const WithText: Story = {
+export const WithText = meta.story({
   render: () => (
     <HStack role="status" align="center" gap="2" color="fg.brand">
       <Spinner aria-hidden="true" />
       파일 업로드 중
     </HStack>
   ),
-}
+})

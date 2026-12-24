@@ -1,17 +1,16 @@
-import type { Meta, StoryObj } from "@storybook/react-vite"
-import type { ComponentProps, CSSProperties } from "react"
+import type { CSSProperties } from "react"
 import { expect, within } from "storybook/test"
 
 import { Grid } from "@/component/grid"
 
-export default {
+import preview from "../../.storybook/preview"
+
+const meta = preview.meta({
   title: "Layout/Grid",
   component: Grid,
-} as Meta<typeof Grid>
+})
 
-type Story = StoryObj<ComponentProps<typeof Grid>>
-
-export const Responsive: Story = {
+export const Responsive = meta.story({
   args: {
     children: [1, 2].map((item) => <span key={item}>{item}</span>),
     columns: { base: 1, md: 2 },
@@ -64,4 +63,4 @@ export const Responsive: Story = {
 
     await expect(style.gridTemplateColumns).toBe("112px 112px")
   },
-}
+})

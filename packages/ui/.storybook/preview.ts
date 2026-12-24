@@ -1,9 +1,13 @@
-import type { Preview, ReactRenderer } from "@storybook/react-vite"
+import addonA11y from "@storybook/addon-a11y"
+import addonDocs from "@storybook/addon-docs"
+import addonLinks from "@storybook/addon-links"
 import { withThemeByClassName } from "@storybook/addon-themes"
+import { definePreview, type ReactRenderer } from "@storybook/react-vite"
 import { getTheme, injectTheme } from "@styled-system/themes"
 import "./index.css"
 
-const preview: Preview = {
+export default definePreview({
+  tags: ["autodocs"],
   async beforeAll() {
     injectTheme(document.documentElement, await getTheme("default"))
   },
@@ -33,6 +37,5 @@ const preview: Preview = {
       defaultTheme: "light",
     }),
   ],
-}
-
-export default preview
+  addons: [addonLinks(), addonA11y(), addonDocs()],
+})

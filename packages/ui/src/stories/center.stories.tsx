@@ -1,18 +1,16 @@
-import type { Meta, StoryObj } from "@storybook/react-vite"
-import type { ComponentProps, CSSProperties } from "react"
+import type { CSSProperties } from "react"
 import { expect, within } from "storybook/test"
 
 import { Center } from "@/component/center"
 
-export default {
+import preview from "../../.storybook/preview"
+
+const meta = preview.meta({
   title: "Layout/Center",
-  tags: ["autodocs"],
   component: Center,
-} as Meta<typeof Center>
+})
 
-type Story = StoryObj<ComponentProps<typeof Center>>
-
-export const BothAxes: Story = {
+export const BothAxes = meta.story({
   args: {
     children: "Centered content",
   },
@@ -24,9 +22,9 @@ export const BothAxes: Story = {
     await expect(style.alignItems).toBe("center")
     await expect(style.justifyContent).toBe("center")
   },
-}
+})
 
-export const HorizontalAxis: Story = {
+export const HorizontalAxis = meta.story({
   args: {
     axis: "horizontal",
     children: "Horizontally centered content",
@@ -39,9 +37,9 @@ export const HorizontalAxis: Story = {
     await expect(style.alignItems).toBe("normal")
     await expect(style.justifyContent).toBe("center")
   },
-}
+})
 
-export const VerticalAxis: Story = {
+export const VerticalAxis = meta.story({
   args: {
     axis: "vertical",
     children: "Vertically centered content",
@@ -54,9 +52,9 @@ export const VerticalAxis: Story = {
     await expect(style.alignItems).toBe("center")
     await expect(style.justifyContent).toBe("normal")
   },
-}
+})
 
-export const Inline: Story = {
+export const Inline = meta.story({
   args: {
     children: "Inline centered content",
     isInline: true,
@@ -66,9 +64,9 @@ export const Inline: Story = {
 
     await expect(getComputedStyle(element).display).toBe("inline-flex")
   },
-}
+})
 
-export const TokenPaddingPrecedence: Story = {
+export const TokenPaddingPrecedence = meta.story({
   args: {
     children: "Padded content",
     padding: "4",
@@ -86,9 +84,9 @@ export const TokenPaddingPrecedence: Story = {
     await expect(style.paddingBottom).toBe("12px")
     await expect(style.paddingLeft).toBe("8px")
   },
-}
+})
 
-export const SizingAndStyleOverride: Story = {
+export const SizingAndStyleOverride = meta.story({
   args: {
     children: "Sized content",
     height: "100vh",
@@ -107,9 +105,9 @@ export const SizingAndStyleOverride: Story = {
     await expect(element.style.height).toBe("50px")
     await expect(style.height).toBe("50px")
   },
-}
+})
 
-export const AsChild: Story = {
+export const AsChild = meta.story({
   args: {
     asChild: true,
     children: (
@@ -126,9 +124,9 @@ export const AsChild: Story = {
     await expect(element.tagName).toBe("SECTION")
     await expect(element.parentElement).toBe(canvasElement)
   },
-}
+})
 
-export const UtilityOverride: Story = {
+export const UtilityOverride = meta.story({
   args: {
     children: "Overridden content",
     className: "consumer-center-override",
@@ -156,9 +154,9 @@ export const UtilityOverride: Story = {
     await expect(style.paddingLeft).toBe("0px")
     await expect(style.width).toBe("160px")
   },
-}
+})
 
-export const ResponsivePadding: Story = {
+export const ResponsivePadding = meta.story({
   args: {
     children: "Responsive content",
     padding: { base: "2", md: "40px" },
@@ -186,9 +184,9 @@ export const ResponsivePadding: Story = {
 
     await expect(getComputedStyle(element).paddingTop).toBe("40px")
   },
-}
+})
 
-export const ResponsiveLayoutProps: Story = {
+export const ResponsiveLayoutProps = meta.story({
   args: {
     children: (
       <>
@@ -220,4 +218,4 @@ export const ResponsiveLayoutProps: Story = {
     await expect(getComputedStyle(element).flexDirection).toBe("row")
     await expect(getComputedStyle(element).gap).toBe("16px")
   },
-}
+})

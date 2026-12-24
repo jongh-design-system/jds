@@ -1,25 +1,23 @@
-import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, within } from "storybook/test"
 
 import { Icon, IconChevronDownLine, IconCircleArrowDownLine } from "@/icon"
 
+import preview from "../../.storybook/preview"
+
 const sizes = [12, 16, 20, 24] as const
 
-const meta = {
+const meta = preview.meta({
   title: "Base/Icon",
   component: Icon,
   args: {
     svg: IconCircleArrowDownLine,
     size: 24,
   },
-} satisfies Meta<typeof Icon>
+})
 
-export default meta
-type Story = StoryObj<typeof meta>
+export const Default = meta.story()
 
-export const Default: Story = {}
-
-export const Sizes: Story = {
+export const Sizes = meta.story({
   render: () => (
     <div style={{ alignItems: "center", display: "flex", gap: 12 }}>
       {sizes.map((size) => (
@@ -46,9 +44,9 @@ export const Sizes: Story = {
       await expect(icon).toHaveAttribute("focusable", "false")
     }
   },
-}
+})
 
-export const SemanticColor: Story = {
+export const SemanticColor = meta.story({
   args: {
     color: "fg.critical",
   },
@@ -58,4 +56,4 @@ export const SemanticColor: Story = {
 
     await expect(icon.style.color).toBe("var(--colors-fg-critical)")
   },
-}
+})

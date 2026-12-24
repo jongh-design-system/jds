@@ -15,6 +15,14 @@ import {
 
 const { withContext, withProvider } = createSlotRecipeContext(tabsRecipe)
 
+/**
+ * 같은 화면에서 탭을 바꿔 가며 관련 정보를 한 주제씩 살펴볼 수 있습니다.
+ *
+ * @usage 상품 상세 정보와 후기처럼 원하는 내용을 순서에 관계없이 골라 볼 수 있는 경우에 적합합니다.
+ * @usage 탭을 바꿔도 계속 확인해야 하는 정보는 전환되는 영역 밖에 둡니다.
+ * @alternative 여러 부분을 함께 펼쳐 놓고 비교하려면 Accordion (base-accordion)의 `type="multiple"`을 사용합니다.
+ * @alternative 선택한 값을 양식에 제출하는 것이 목적이라면 Select (base-select)를 사용합니다.
+ */
 export const Root = withProvider(TabsPrimitive.Root, "root")
 
 export const List = withContext(TabsPrimitive.List, "list")

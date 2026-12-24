@@ -1,15 +1,12 @@
-import type { Meta, StoryObj } from "@storybook/react-vite"
-
 import * as Slider from "@/component/slider"
 
-export default {
+import preview from "../../.storybook/preview"
+
+const meta = preview.meta({
   title: "Base/Slider",
-  tags: ["autodocs"],
-} satisfies Meta<typeof Slider>
+})
 
-type Story = StoryObj<typeof Slider>
-
-export const Primary: Story = {
+export const Primary = meta.story({
   render: () => {
     return (
       <Slider.Root
@@ -25,4 +22,4 @@ export const Primary: Story = {
       </Slider.Root>
     )
   },
-}
+})

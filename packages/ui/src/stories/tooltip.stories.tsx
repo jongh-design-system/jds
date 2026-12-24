@@ -1,20 +1,16 @@
-import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, screen, userEvent, waitFor, within } from "storybook/test"
 
 import { Button } from "@/component/button"
 import { Tooltip } from "@/component/tooltip"
 
-const meta = {
+import preview from "../../.storybook/preview"
+
+const meta = preview.meta({
   title: "Base/Tooltip",
   component: Tooltip,
-  tags: ["autodocs"],
-  argTypes: { children: { control: false } },
-} satisfies Meta<typeof Tooltip>
+})
 
-export default meta
-type Story = StoryObj<typeof meta>
-
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {
     message: "변경한 내용을 저장합니다",
     children: <Button>저장</Button>,
@@ -39,9 +35,9 @@ export const Primary: Story = {
       expect(screen.queryByRole("tooltip")).not.toBeInTheDocument(),
     )
   },
-}
+})
 
-export const Click: Story = {
+export const Click = meta.story({
   args: {
     message: "버튼을 다시 누르면 툴팁이 닫힙니다.",
     trigger: "click",
@@ -71,9 +67,9 @@ export const Click: Story = {
       expect(screen.queryByRole("tooltip")).not.toBeInTheDocument(),
     )
   },
-}
+})
 
-export const DefaultOpen: Story = {
+export const DefaultOpen = meta.story({
   args: {
     message: "새로운 기능을 확인해 보세요",
     trigger: "click",
@@ -85,4 +81,4 @@ export const DefaultOpen: Story = {
     await userEvent.click(canvasElement)
     await waitFor(() => expect(tooltip).not.toBeInTheDocument())
   },
-}
+})

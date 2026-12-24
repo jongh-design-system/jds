@@ -1,15 +1,12 @@
-import type { Meta, StoryObj } from "@storybook/react-vite"
-
 import * as Avatar from "@/component/avatar"
 
-export default {
+import preview from "../../.storybook/preview"
+
+const meta = preview.meta({
   title: "Base/Avatar",
-  tags: ["autodocs"],
-} satisfies Meta<typeof Avatar>
+})
 
-type Story = StoryObj<typeof Avatar>
-
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {},
   render: () => {
     return (
@@ -21,9 +18,9 @@ export const Primary: Story = {
       </Avatar.Root>
     )
   },
-}
+})
 
-export const Fallback: Story = {
+export const Fallback = meta.story({
   args: {},
   render: () => {
     return (
@@ -33,4 +30,4 @@ export const Fallback: Story = {
       </Avatar.Root>
     )
   },
-}
+})
