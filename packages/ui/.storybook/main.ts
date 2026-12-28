@@ -6,6 +6,10 @@ import { defineMain } from "@storybook/react-vite/node"
 const require = createRequire(import.meta.url)
 
 export default defineMain({
+  experimental_docgenProvider: (providers = []) => [
+    ...providers,
+    { moduleSpecifier: join(import.meta.dirname, "docgen.ts") },
+  ],
   stories: ["../src/**/*.mdx", "../src/**/*.stories.@(js|jsx|mjs|ts|tsx)"],
   addons: [
     getAbsolutePath("@storybook/addon-links"),
