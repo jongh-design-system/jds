@@ -6,14 +6,24 @@ import {
   within,
 } from "storybook/test"
 
-import { Button } from "@/component/button"
-import * as Dialog from "@/component/dialog"
-import { TextField } from "@/component/textfield"
+import { Button, Dialog, TextField } from "@/index"
 
 import preview from "../../.storybook/preview"
 
 const meta = preview.meta({
   title: "Base/Dialog",
+  component: Dialog.Root,
+  subcomponents: {
+    Trigger: Dialog.Trigger,
+    Portal: Dialog.Portal,
+    Overlay: Dialog.Overlay,
+    Content: Dialog.Content,
+    Header: Dialog.Header,
+    Title: Dialog.Title,
+    Description: Dialog.Description,
+    Footer: Dialog.Footer,
+    Close: Dialog.Close,
+  },
 })
 
 export const Primary = meta.story({

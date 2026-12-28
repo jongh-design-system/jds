@@ -1,0 +1,23 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+
+<Meta title="Token/lineHeights" />
+
+# lineHeights
+
+## Scale
+
+`t1`–`t14`는 텍스트 한 줄의 높이입니다. 숫자가 클수록 한 줄이 차지하는 공간이 커집니다. 각 단계는 같은 번호의 글자 크기와 짝을 이룹니다.
+
+## Unit
+
+- `DEFAULT` — 단계 이름만 쓰면 적용되는 `rem` 값입니다. 줄 높이가 루트 글자 크기에 비례합니다.
+- `static` — 줄 높이를 `px`로 고정합니다.
+
+## 사용 기준
+
+- 글자 크기와 줄 높이를 직접 조합할 때는 같은 번호에서 시작합니다.
+- `article.body`와 `article.note`는 여러 줄의 글을 읽기 쉽도록 글자 크기보다 한 단계 높은 줄 높이를 씁니다. 이 스타일을 적용할 때는 지정된 줄 높이를 유지합니다.
+
+## 토큰 목록
+
+{/* @tokens lineHeights */}

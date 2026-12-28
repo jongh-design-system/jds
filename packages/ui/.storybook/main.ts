@@ -2,11 +2,27 @@
 import { createRequire } from "node:module"
 import { dirname, join } from "node:path"
 import { defineMain } from "@storybook/react-vite/node"
+import { runnerImport } from "vite"
 
 const require = createRequire(import.meta.url)
 
 export default defineMain({
-  stories: ["../src/**/*.mdx", "../src/**/*.stories.@(js|jsx|mjs|ts|tsx)"],
+  experimental_docgenProvider: (providers = []) => [
+    ...providers,
+    { moduleSpecifier: join(import.meta.dirname, "docgen.ts") },
+  ],
+  stories: async () => {
+    const {
+      module: { tokenDocs },
+    } = await runnerImport<typeof import("../build/docs/tokens")>(
+      "./build/docs/tokens.ts",
+    )
+    return [
+      ...(await tokenDocs()),
+      "../src/**/*.mdx",
+      "../src/**/*.stories.@(js|jsx|mjs|ts|tsx)",
+    ]
+  },
   addons: [
     getAbsolutePath("@storybook/addon-links"),
     getAbsolutePath("@chromatic-com/storybook"),

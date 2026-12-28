@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { expect, userEvent, within } from "storybook/test"
 
-import * as Tabs from "@/component/tabs"
+import { Tabs } from "@/index"
 
 import preview from "../../.storybook/preview"
 
@@ -14,6 +14,12 @@ const data = [
 const meta = preview.meta({
   title: "Base/Tabs",
   component: Tabs.Root,
+  subcomponents: {
+    List: Tabs.List,
+    Trigger: Tabs.Trigger,
+    Indicator: Tabs.Indicator,
+    Content: Tabs.Content,
+  },
   render: (args) => {
     return (
       <Tabs.Root {...args}>

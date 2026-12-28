@@ -2,13 +2,7 @@ import { defineSlotRecipe } from "../../../panda/component"
 
 export const avatarRecipe = defineSlotRecipe({
   className: "avatar",
-  description:
-    "사람이나 계정을 이미지로 식별합니다. 이미지를 표시할 수 없을 때는 Fallback이 그 자리를 채웁니다.",
-  bestPractices: {
-    do: [
-      "이미지가 없어도 누구인지 구분할 수 있도록 Fallback에 이름이나 이니셜을 넣습니다.",
-    ],
-  },
+  description: "이미지와 대체 콘텐츠를 같은 크기의 원 안에 표시합니다.",
   slots: ["root", "image", "fallback"],
   base: {
     root: {

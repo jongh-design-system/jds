@@ -1,8 +1,8 @@
 import { defineConfig } from "@pandacss/dev"
 
-import { values } from "./panda/values"
 import { breakpoints } from "./src/layout"
 import { recipes, slotRecipes } from "./src/recipes"
+import * as values from "./src/token"
 import { colorThemes, rawColors } from "./src/token/color"
 
 export default defineConfig({

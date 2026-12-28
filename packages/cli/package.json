@@ -8,7 +8,6 @@
     "build": "tsdown",
     "build:registry": "tsx src/build-script.ts --all",
     "lint": "oxlint --deny-warnings --no-error-on-unmatched-pattern",
-    "prepack": "pnpm build",
     "check-type": "tsc --noEmit",
     "test:unit": "vitest run"
   },

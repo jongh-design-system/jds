@@ -1,0 +1,29 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+
+<Meta title="Token/textStyles" />
+
+# textStyles
+
+텍스트 스타일 하나에 `fontSize`, `lineHeight`, `fontWeight`가 함께 정해져 있습니다.
+
+## Role
+
+- `screen.title` — 한 화면을 대표하는 제목입니다.
+- `article.body` — 여러 문장으로 이어지는 본문입니다.
+- `article.note` — 본문을 보충하는 주석이나 참고 사항입니다.
+
+## Scale
+
+`t1`–`t14`의 각 단계에는 `regular`, `medium`, `bold`가 있습니다. 아래는 같은 단계와 굵기를 고른 예입니다.
+
+- `t5.regular` — 글자 크기와 줄 높이가 모두 루트 글자 크기에 비례합니다.
+- `t5.static.regular` — 글자 크기와 줄 높이를 모두 `px`로 고정합니다.
+
+## 사용 기준
+
+- 화면 제목·본문·주석처럼 역할이 정해진 글에는 해당 역할의 스타일을 사용합니다.
+- 그 밖의 텍스트는 필요한 크기 단계와 굵기를 조합해 선택합니다.
+
+## 토큰 목록
+
+{/* @tokens textStyles */}

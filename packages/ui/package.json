@@ -9,7 +9,6 @@
     "generate:icons": "node scripts/generate-icons.mjs && oxfmt --write src/icon/generated/*",
     "lint": "oxlint --deny-warnings --no-error-on-unmatched-pattern",
     "prepare": "pnpm codegen && pnpm generate:icons",
-    "prepack": "pnpm build",
     "test:unit": "vitest run --project=unit",
     "test:browser": "vitest run --project=browser",
     "storybook": "storybook dev -p 6006",

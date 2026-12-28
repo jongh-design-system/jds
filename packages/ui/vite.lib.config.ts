@@ -17,8 +17,11 @@ export default defineConfig({
   plugins: [
     {
       name: "ui-docs",
-      async buildStart() {
-        for (const [path, source] of await buildDocs(import.meta.dirname)) {
+      async generateBundle(_options, bundle) {
+        const entry = bundle["index.js"]
+        if (entry?.type !== "chunk") this.error("Missing UI entry chunk")
+        const docs = await buildDocs(import.meta.dirname, entry.exports)
+        for (const [path, source] of docs) {
           this.emitFile({ type: "asset", fileName: `docs/${path}`, source })
         }
       },

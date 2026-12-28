@@ -4,6 +4,7 @@ dist-ssr
 .turbo
 **/styled-system/
 packages/ui/src/icon/generated/
+packages/ui/docs/**/*.generated.mdx
 styled-system
 styled-system-static
 panda
