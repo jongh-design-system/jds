@@ -18,7 +18,7 @@ export const Primary = meta.story({
       <Avatar.Root>
         <Avatar.Image
           src="https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcSDvLC5bOMlnrUBoojLDYnfS0S8G6kuUgQfcFq6d60TsnCmfNGimIc4pIgCmTHdnLaIgxGHBcdNeJ6FAoE"
-          alt="프로필 이미지"
+          alt="게시글 작성자"
         />
       </Avatar.Root>
     )
