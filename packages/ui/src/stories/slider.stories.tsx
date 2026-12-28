@@ -1,9 +1,15 @@
-import * as Slider from "@/component/slider"
+import { Slider } from "@/index"
 
 import preview from "../../.storybook/preview"
 
 const meta = preview.meta({
   title: "Base/Slider",
+  component: Slider.Root,
+  subcomponents: {
+    Track: Slider.Track,
+    Range: Slider.Range,
+    Thumb: Slider.Thumb,
+  },
 })
 
 export const Primary = meta.story({

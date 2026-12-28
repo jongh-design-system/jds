@@ -6,12 +6,19 @@ import {
   within,
 } from "storybook/test"
 
-import * as Accordion from "@/component/accordion"
+import { Accordion } from "@/index"
 
 import preview from "../../.storybook/preview"
 
 const meta = preview.meta({
   title: "Base/Accordion",
+  subcomponents: {
+    Root: Accordion.Root,
+    Item: Accordion.Item,
+    Header: Accordion.Header,
+    Trigger: Accordion.Trigger,
+    Content: Accordion.Content,
+  },
 })
 
 export const Primary = meta.story({

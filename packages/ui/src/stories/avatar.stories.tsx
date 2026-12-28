@@ -1,9 +1,14 @@
-import * as Avatar from "@/component/avatar"
+import { Avatar } from "@/index"
 
 import preview from "../../.storybook/preview"
 
 const meta = preview.meta({
   title: "Base/Avatar",
+  component: Avatar.Root,
+  subcomponents: {
+    Image: Avatar.Image,
+    Fallback: Avatar.Fallback,
+  },
 })
 
 export const Primary = meta.story({

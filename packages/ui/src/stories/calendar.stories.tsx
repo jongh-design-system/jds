@@ -2,8 +2,9 @@ import type { CSSProperties } from "react"
 import { useState } from "react"
 import { expect, userEvent, within } from "storybook/test"
 
+import { Calendar } from "@/index"
+
 import preview from "../../.storybook/preview"
-import * as Calendar from "../component/calendar"
 import {
   type CalendarDay,
   useCalendarState,
@@ -11,6 +12,12 @@ import {
 
 const meta = preview.meta({
   title: "Base/Calendar",
+  component: Calendar.Root,
+  subcomponents: {
+    Header: Calendar.Header,
+    Weekday: Calendar.Weekday,
+    Days: Calendar.Days,
+  },
 })
 
 export const VisualStates = meta.story({

@@ -7,14 +7,17 @@ import {
   within,
 } from "storybook/test"
 
-import { Button } from "@/component/button"
-import { HStack } from "@/component/h-stack"
-import * as Toast from "@/component/toast"
+import { Button, HStack, Toast } from "@/index"
 
 import preview from "../../.storybook/preview"
 
 const meta = preview.meta({
   title: "Base/Toast",
+  component: Toast.Provider,
+  subcomponents: {
+    Portal: Toast.Portal,
+    Viewport: Toast.Viewport,
+  },
 })
 
 export const Primary = meta.story({
