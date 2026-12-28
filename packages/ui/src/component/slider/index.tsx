@@ -17,4 +17,5 @@ export const Track = withContext(SliderPrimitive.Track, "track")
 
 export const Range = withContext(SliderPrimitive.Range, "range")
 
+/** @prop {string} [aria-label] - 손잡이가 조절하는 값의 이름입니다. 구간을 지정할 때는 하한과 상한을 구분합니다. */
 export const Thumb = withContext(SliderPrimitive.Thumb, "thumb")

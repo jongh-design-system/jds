@@ -27,6 +27,7 @@ export const Root = withProvider(TabsPrimitive.Root, "root")
 
 export const List = withContext(TabsPrimitive.List, "list")
 
+/** @prop {boolean} [disabled] - 이 탭을 선택할 수 없게 합니다. */
 export const Trigger = withContext(TabsPrimitive.Trigger, "trigger")
 
 const IndicatorPrimitive = forwardRef<
