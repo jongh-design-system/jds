@@ -1,7 +1,7 @@
 import { glob, readFile, writeFile } from "node:fs/promises"
 
-import { values as groups } from "../../panda/values"
-import { colors } from "../../src/token/color"
+import * as groups from "../../src/token"
+import { colorSchemes } from "../../src/token/color"
 
 function tokenList(name: string) {
   if (!Object.hasOwn(groups, name)) {
@@ -32,7 +32,7 @@ function tokenList(name: string) {
 
   collect(groups[name as keyof typeof groups], [])
   if (name === "colors") {
-    for (const theme of Object.values(colors.themes)) collect(theme, [])
+    for (const theme of Object.values(colorSchemes)) collect(theme, [])
   }
 
   return Array.from(

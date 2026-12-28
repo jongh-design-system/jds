@@ -1,2 +1,2 @@
 export { rawColors } from "./raw"
-export { colors, colorThemes } from "./semantic"
+export { colors, colorSchemes, colorThemes } from "./semantic"
