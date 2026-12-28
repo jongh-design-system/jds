@@ -52,10 +52,18 @@ export default function App() {
 
 ## 사용 가이드
 
-`@jongh/ui`를 설치하면 해당 버전의 사용 가이드가 함께 제공됩니다. 아래 파일을 열면 컴포넌트별 API와 예제, 디자인 토큰, 화면 패턴을 확인할 수 있습니다.
-
 ```text
-node_modules/@jongh/ui/dist/docs/index.md
+node_modules/@jongh/ui/dist/docs/
+├── components/
+│   ├── Button/
+│   │   ├── docgen.json      # 사용 기준과 API
+│   │   └── stories.json     # 사용 예제
+│   └── …
+├── tokens/                  # 토큰 선택 기준과 목록
+│   ├── colors.mdx
+│   ├── spacing.mdx
+│   └── …
+└── patterns/                # 화면 패턴
 ```
 
 ## AI 에이전트
@@ -63,8 +71,7 @@ node_modules/@jongh/ui/dist/docs/index.md
 AI 에이전트가 설치된 버전의 가이드를 참고하도록 프로젝트의 `AGENTS.md` 또는 `CLAUDE.md`에 다음 내용을 추가하세요.
 
 ```md
-@jongh/ui로 UI를 구현하거나 수정할 때는 `node_modules/@jongh/ui/dist/docs/index.md`를 먼저 읽으세요.
-목차에서 작업에 필요한 문서를 열고 해당 API와 예제를 참고하세요.
+@jongh/ui로 UI를 구현하거나 수정할 때는 `node_modules/@jongh/ui/dist/docs/`에서 관련 문서를 읽으세요.
 ```
 
 ## 테마
