@@ -7,6 +7,10 @@
       "dependsOn": ["^build"],
       "outputs": ["dist/**"]
     },
+    "@jongh/ui#build": {
+      "dependsOn": ["^build", "build:storybook"],
+      "outputs": ["dist/**"]
+    },
     "build:storybook": {
       "outputs": ["storybook-static/**"]
     },
