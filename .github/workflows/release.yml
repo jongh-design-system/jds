@@ -65,5 +65,8 @@ jobs:
           registry-url: https://registry.npmjs.org
           package-manager-cache: false
 
+      - name: Build workspace
+        run: pnpm exec turbo run build
+
       - name: Publish with Changesets
         uses: changesets/action/publish@v2.1.1
