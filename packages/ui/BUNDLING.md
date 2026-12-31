@@ -70,7 +70,7 @@ styled-system/recipes/accordion-recipe.mjs
 styled-system/recipes/create-recipe.mjs
   → panda-runtime
 
-src/icon/Icon.tsx
+src/icon/index.tsx
 src/icon/generated/IconChevronDownLine.tsx
   → icon-runtime
 ```

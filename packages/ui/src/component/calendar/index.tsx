@@ -11,9 +11,9 @@ import {
   useMemo,
 } from "react"
 
+import { Icon } from "@/icon"
 import IconChevronLeftLine from "@/icon/generated/IconChevronLeftLine"
 import IconChevronRightLine from "@/icon/generated/IconChevronRightLine"
-import { Icon } from "@/icon/Icon"
 
 type DateFormat = {
   year: number

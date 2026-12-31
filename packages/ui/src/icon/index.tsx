@@ -40,3 +40,5 @@ export const Icon = ({
     }}
   />
 )
+
+export * from "./generated"

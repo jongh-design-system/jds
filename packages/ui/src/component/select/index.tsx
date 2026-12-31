@@ -7,8 +7,8 @@ import {
   forwardRef,
 } from "react"
 
+import { Icon } from "@/icon"
 import IconChevronDownLine from "@/icon/generated/IconChevronDownLine"
-import { Icon } from "@/icon/Icon"
 
 const { withContext, withRootProvider } = createSlotRecipeContext(selectRecipe)
 

@@ -4,8 +4,8 @@ import { createSlotRecipeContext } from "@styled-system/jsx"
 import { toastRecipe } from "@styled-system/recipes"
 import { type ComponentPropsWithoutRef, forwardRef } from "react"
 
+import { Icon } from "@/icon"
 import IconXLine from "@/icon/generated/IconXLine"
-import { Icon } from "@/icon/Icon"
 
 import { badgeIcons } from "./icons"
 import * as ToastPrimitive from "./primitive"

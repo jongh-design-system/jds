@@ -3,8 +3,8 @@ import { accordionRecipe } from "@styled-system/recipes"
 import { Accordion as AccordionPrimitive } from "radix-ui"
 import { type ComponentPropsWithoutRef, ElementRef, forwardRef } from "react"
 
+import { Icon } from "@/icon"
 import IconChevronDownLine from "@/icon/generated/IconChevronDownLine"
-import { Icon } from "@/icon/Icon"
 
 const { withContext, withProvider } = createSlotRecipeContext(accordionRecipe)
 

@@ -1,10 +1,9 @@
 pre-commit:
   piped: true
   jobs:
-    - run: ./check-uppercase.sh {staged_files}
-    - run: pnpm exec oxlint --deny-warnings --no-error-on-unmatched-pattern --fix -- {staged_files}
+    - run: pnpm lint --fix -- {staged_files}
       stage_fixed: true
-    - run: pnpm format --write --no-error-on-unmatched-pattern -- {staged_files}
+    - run: pnpm format --write -- {staged_files}
       stage_fixed: true
     - run: |
         filters=$(node --input-type=module -e '

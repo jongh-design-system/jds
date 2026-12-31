@@ -9,8 +9,8 @@
     "build": "turbo run build",
     "check-type": "turbo run check-type",
     "test": "turbo run test:unit test:browser test:consumer",
-    "lint": "turbo run lint",
-    "format": "oxfmt",
+    "lint": "oxlint --deny-warnings --no-error-on-unmatched-pattern",
+    "format": "oxfmt --no-error-on-unmatched-pattern",
     "preinstall": "npx only-allow pnpm"
   },
   "devDependencies": {

@@ -4,8 +4,8 @@ import { dialogRecipe } from "@styled-system/recipes"
 import { Dialog } from "radix-ui"
 import { forwardRef } from "react"
 
+import { Icon } from "@/icon"
 import IconXLine from "@/icon/generated/IconXLine"
-import { Icon } from "@/icon/Icon"
 
 const { withContext, withRootProvider } = createSlotRecipeContext(dialogRecipe)
 
