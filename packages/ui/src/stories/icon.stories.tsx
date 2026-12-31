@@ -4,7 +4,7 @@ import { Icon, IconChevronDownLine, IconCircleArrowDownLine } from "@/icon"
 
 import preview from "../../.storybook/preview"
 
-const sizes = [12, 16, 20, 24] as const
+const sizes = [16, 24] as const
 
 const meta = preview.meta({
   title: "Base/Icon",
