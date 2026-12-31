@@ -9,6 +9,14 @@
       "source": "storybookjs/skills",
       "sourceType": "github"
     },
+    "icon-set-generator": {
+      "commit": "93c7ab67855396225bb500f3c8c825fd396caa5e",
+      "computedHash": "de8de16df8fd40eeceec6eab0de18c257e4dc86de7cbbc3ad755225fc00b1cf8",
+      "installMode": "copy",
+      "skillPath": "plugins/design-assets/skills/icon-set-generator/SKILL.md",
+      "source": "jezweb/claude-skills",
+      "sourceType": "github"
+    },
     "storybook-setup": {
       "commit": "2984d7950bfdb09e25b3a1389092d76b696d2511",
       "computedHash": "220a3f72bc51ba17a5c8acafd007b0f7fe2595dce49554a8e1dc336810484159",

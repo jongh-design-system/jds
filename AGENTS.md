@@ -15,3 +15,11 @@ For every change to how the UI looks (you create, change, or delete a component,
 4. ALWAYS inform the user about the `/ui-review` skill after a change the user can see: "Use the /ui-review skill to see the changed components in Storybook"
 
 <!-- END:storybook-skills -->
+
+## SVG icons
+
+Use `/icon-set-generator` for new SVG icons, including single icons. Unless the user requests another style, use the [Clean preset](.agents/skills/icon-set-generator/references/style-presets.md#preset-clean) without asking for style confirmation. Draw from the preset even when existing icons differ.
+
+For Clean, use a 24×24 viewBox, 2px padding, 2px corner radius where applicable, `fill="none"`, and a 1.5px `currentColor` stroke with round caps and joins.
+
+When adding icons to `@jongh/ui`, put the SVG strings in `packages/ui/icons/icons.json` under `Icon<Name>Line` and run `pnpm --filter @jongh/ui generate:icons`. Keep standalone previews out of the package.
