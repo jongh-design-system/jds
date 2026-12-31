@@ -6,6 +6,7 @@ import { HStack } from "@/component/h-stack"
 import preview from "../../../.storybook/preview"
 
 const meta = preview.meta({
+  title: "stories/layout/HStack",
   component: HStack,
 })
 

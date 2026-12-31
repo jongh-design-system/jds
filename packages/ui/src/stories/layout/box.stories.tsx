@@ -2,7 +2,10 @@ import { Box } from "@/component/box"
 
 import preview from "../../../.storybook/preview"
 
-const meta = preview.meta({ component: Box })
+const meta = preview.meta({
+  title: "stories/layout/Box",
+  component: Box,
+})
 
 export const Padding = meta.story({
   args: {
