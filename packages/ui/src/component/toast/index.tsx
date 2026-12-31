@@ -43,7 +43,7 @@ const ViewportPrimitive = forwardRef<
       <Root key={toast.id} toast={toast}>
         {toast.badge !== false && (
           <Badge data-slot="badge" data-type={toast.type} aria-hidden="true">
-            <Icon svg={badgeIcons[toast.type]} size={20} />
+            <Icon svg={badgeIcons[toast.type]} />
           </Badge>
         )}
         <Message>{toast.message}</Message>

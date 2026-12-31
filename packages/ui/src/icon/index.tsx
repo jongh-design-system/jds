@@ -8,7 +8,7 @@ export type IconProps = Omit<
   "children" | "color" | "height" | "width"
 > & {
   svg: ComponentType<SvgProps>
-  size?: 12 | 16 | 20 | 24
+  size?: 16 | 24
   color?: Extract<ColorToken, `fg.${string}`>
 }
 
